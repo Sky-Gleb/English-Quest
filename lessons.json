@@ -9,6 +9,33 @@
       "file": "lesson-01.html",
       "revision": 1,
       "minutes": 20
+    },
+    {
+      "id": "lesson-02",
+      "title": "The Lost Diamond",
+      "description": "Yksi ja monta, a / an, am / is / are ja lauseet.",
+      "icon": "💎",
+      "minutes": 20,
+      "file": "lesson-02.html",
+      "revision": 1
+    },
+    {
+      "id": "lesson-03",
+      "title": "The School Portal",
+      "description": "Koulu, viikonpäivät, kysymykset ja mieltymykset.",
+      "icon": "🌀",
+      "minutes": 20,
+      "file": "lesson-03.html",
+      "revision": 1
+    },
+    {
+      "id": "lesson-04",
+      "title": "The Broken Robot",
+      "description": "Kehonosat, omistaminen, whose ja aiempien taitojen kertaus.",
+      "icon": "🤖",
+      "minutes": 20,
+      "file": "lesson-04.html",
+      "revision": 1
     }
   ]
 }
