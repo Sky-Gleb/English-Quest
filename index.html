@@ -5,6 +5,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#182c25">
 <title>English Quest – Seikkailut</title>
+<!-- The manifest describes the installable app; the icon is used by iOS. -->
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="English Quest">
+<script defer src="app.js"></script>
 <style>
 /* Mobile layout and game colours. */
 
@@ -148,6 +154,15 @@ h2 {
 }
 
 
+/* Installation controls are deliberately separate from the learning activity. */
+.app-tools {margin:24px 0 0;padding:16px;border:1px solid var(--edge);border-radius:14px;background:var(--panel)}
+.app-tools summary {cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center;gap:8px}
+.app-tools summary::before {content:'▸';color:var(--green)}
+.app-tools[open] summary::before {content:'▾'}
+.app-tools button {width:100%;margin:8px 0 0}
+.app-tools p {margin:8px 0}
+.app-tools [hidden] {display:none!important}
+@media (display-mode:standalone) {header #full {display:none}}
 </style>
 </head>
 <body>
@@ -155,11 +170,201 @@ h2 {
 <header><span class="brand">▦ ENGLISH QUEST</span><button id="full" type="button">⛶ Koko näyttö</button>
 </header>
 <section class="hero"><svg viewBox="0 0 400 150" role="img" aria-label="Palikkamaailma"><path fill="#8ac6cc" d="M0 0h400v150H0z"/><path fill="#ffe19a" d="M330 12h30v30h-30z"/><path fill="#edf4ec" d="M22 22h68v12h20v12H12V34h10zM220 18h60v14h18v12h-88V30h10z"/><path fill="#68964c" d="M0 86h55V66h45v20h50v16h65V72h60v18h50v14h75v46H0z"/><path fill="#805738" d="M0 122h400v28H0z"/><path fill="#92bd60" d="M0 112h400v10H0z"/><path fill="#b78a54" d="M153 65h94v47h-94z"/><path fill="#61432e" d="M140 65V55h13V45h13V35h15V25h38v10h15v10h13v10h13v10zM190 79h20v33h-20z"/><path fill="#a8d7dc" stroke="#75543a" stroke-width="4" d="M162 76h18v18h-18zM220 76h18v18h-18z"/><path fill="#755037" d="M65 64h12v48H65z"/><path fill="#39783e" d="M45 32h52v40H45z"/><path fill="#4d9144" d="M55 22h32v56H55z"/><path fill="#8b592c" stroke="#55361d" stroke-width="3" d="M305 86h36v26h-36z"/><path fill="#ffe19a" d="M319 94h8v10h-8z"/></svg><div class="hero-copy"><p class="kicker">Oma englannin seikkailusi</p><h1>English Quest</h1><p class="muted">Valitse seikkailu. Saat yrittää uudelleen ja käyttää vihjeitä niin paljon kuin haluat.</p></div></section><h2>Seikkailut</h2>
-<section id="lessons" class="lessons" aria-label="Seikkailut"></section><div class="status-row"><p id="status" class="muted" role="status" aria-live="polite">Tarkistetaan seikkailuja…</p><button id="refresh" type="button">↻ Päivitä</button></div><p class="foot">Oma tahti • Ei pisteitä • Ei aikarajaa</p><p class="foot"><a href="parent.html" style="color:var(--muted)">Vanhemmalle / Parent area</a></p></main>
+<section id="lessons" class="lessons" aria-label="Seikkailut"></section><div class="status-row"><p id="status" class="muted" role="status" aria-live="polite">Tarkistetaan seikkailuja…</p><button id="refresh" type="button">↻ Päivitä</button></div><p class="foot">Oma tahti • Ei pisteitä • Ei aikarajaa</p><details class="app-tools" id="app-tools"><summary>📱 Sovelluksen asetukset / App settings</summary>
+<p class="muted" id="install-info">Asenna English Quest aloitusnäyttöön selaimen valikosta.</p>
+<button id="install-app" type="button" hidden>Asenna English Quest</button>
+<p class="muted">Offline: tallenna kaikki nykyiset seikkailut laitteelle internetyhteyden aikana.</p>
+<button id="offline-download" type="button" disabled>↓ Tallenna seikkailut offlineen</button>
+<p class="muted" id="app-status" role="status" aria-live="polite">Tarkistetaan offline-tukea…</p>
+</details><p class="foot"><a href="parent.html" style="color:var(--muted)">Vanhemmalle / Parent area</a></p></main>
 <script>
 'use strict';
 // Local fallback: these adventures still appear if the catalogue cannot be fetched.
-const fallback = { "schema": 1, "lessons": [{ "id": "lesson-01", "title": "The Breakfast Mission", "description": "Ruokasanat, am / is / are, mieltymykset ja oikeinkirjoitus.", "icon": "🍎", "file": "lesson-01.html", "revision": 2, "minutes": 20 }, { "id": "lesson-02", "title": "The Lost Diamond", "description": "Yksi ja monta, a / an, am / is / are ja lauseet.", "icon": "💎", "minutes": 20, "file": "lesson-02.html", "revision": 2 }, { "id": "lesson-03", "title": "The School Portal", "description": "Koulu, viikonpäivät, kysymykset ja mieltymykset.", "icon": "🌀", "minutes": 20, "file": "lesson-03.html", "revision": 2 }, { "id": "lesson-04", "title": "The Broken Robot", "description": "Kehonosat, omistaminen, whose ja aiempien taitojen kertaus.", "icon": "🤖", "minutes": 20, "file": "lesson-04.html", "revision": 2 }] };
+const fallback = {
+  "schema": 1,
+  "lessons": [
+    {
+      "id": "lesson-01",
+      "title": "The Breakfast Mission",
+      "description": "Ruokasanat, am / is / are, mieltymykset ja oikeinkirjoitus.",
+      "icon": "🍎",
+      "file": "lesson-01.html",
+      "revision": 2,
+      "minutes": 20
+    },
+    {
+      "id": "lesson-02",
+      "title": "The Lost Diamond",
+      "description": "Yksi ja monta, a / an, am / is / are ja lauseet.",
+      "icon": "💎",
+      "minutes": 20,
+      "file": "lesson-02.html",
+      "revision": 2
+    },
+    {
+      "id": "lesson-03",
+      "title": "The School Portal",
+      "description": "Koulu, viikonpäivät, kysymykset ja mieltymykset.",
+      "icon": "🌀",
+      "minutes": 20,
+      "file": "lesson-03.html",
+      "revision": 2
+    },
+    {
+      "id": "lesson-04",
+      "title": "The Broken Robot",
+      "description": "Kehonosat, omistaminen, whose ja aiempien taitojen kertaus.",
+      "icon": "🤖",
+      "minutes": 20,
+      "file": "lesson-04.html",
+      "revision": 2
+    },
+    {
+      "id": "lesson-05",
+      "title": "The Village Café",
+      "description": "Ruokasanat, mieltymykset ja kysymykset.",
+      "icon": "🍞",
+      "minutes": 20,
+      "file": "lesson-05.html",
+      "revision": 1
+    },
+    {
+      "id": "lesson-06",
+      "title": "The Missing Backpack",
+      "description": "Omistussanat, kenen ja a/an.",
+      "icon": "🎒",
+      "minutes": 20,
+      "file": "lesson-06.html",
+      "revision": 1
+    },
+    {
+      "id": "lesson-07",
+      "title": "The Animal Rescue",
+      "description": "Lemmikit, verbit ja can/can’t.",
+      "icon": "🐾",
+      "minutes": 20,
+      "file": "lesson-07.html",
+      "revision": 1
+    },
+    {
+      "id": "lesson-08",
+      "title": "The Clock Tower",
+      "description": "Kellonajat, verbit ja can-kertaus.",
+      "icon": "🕰️",
+      "minutes": 20,
+      "file": "lesson-08.html",
+      "revision": 1
+    },
+    {
+      "id": "lesson-09",
+      "title": "The Forest Rules",
+      "description": "Luonto, käskyt, kiellot ja kehotukset.",
+      "icon": "🌳",
+      "minutes": 20,
+      "file": "lesson-09.html",
+      "revision": 1
+    },
+    {
+      "id": "lesson-10",
+      "title": "The Hidden Fox",
+      "description": "Metsän eläimet, where ja paikan ilmaukset.",
+      "icon": "🦊",
+      "minutes": 20,
+      "file": "lesson-10.html",
+      "revision": 1
+    },
+    {
+      "id": "lesson-11",
+      "title": "The Woodland Challenge",
+      "description": "Eläimet, can, käskyt ja sijainti.",
+      "icon": "🏕️",
+      "minutes": 20,
+      "file": "lesson-11.html",
+      "revision": 1
+    },
+    {
+      "id": "lesson-12",
+      "title": "The Dream House",
+      "description": "Huoneet, huonekalut ja have.",
+      "icon": "🏠",
+      "minutes": 20,
+      "file": "lesson-12.html",
+      "revision": 1
+    },
+    {
+      "id": "lesson-13",
+      "title": "The Empty Room",
+      "description": "Huonekalut ja don’t have.",
+      "icon": "🛋️",
+      "minutes": 20,
+      "file": "lesson-13.html",
+      "revision": 1
+    },
+    {
+      "id": "lesson-14",
+      "title": "The Charger Quest",
+      "description": "Tietokonesanat ja Do you have?",
+      "icon": "🔌",
+      "minutes": 20,
+      "file": "lesson-14.html",
+      "revision": 1
+    },
+    {
+      "id": "lesson-15",
+      "title": "The Moon Station",
+      "description": "Kulkuneuvot, paikat ja kysymyssanat.",
+      "icon": "🚀",
+      "minutes": 20,
+      "file": "lesson-15.html",
+      "revision": 1
+    },
+    {
+      "id": "lesson-16",
+      "title": "The Map of Mysteries",
+      "description": "Paikat, where, what, who ja whose.",
+      "icon": "🗺️",
+      "minutes": 20,
+      "file": "lesson-16.html",
+      "revision": 1
+    },
+    {
+      "id": "lesson-17",
+      "title": "The Family Festival",
+      "description": "Perhe, am/is/are, omistaminen ja monikko.",
+      "icon": "🎪",
+      "minutes": 20,
+      "file": "lesson-17.html",
+      "revision": 1
+    },
+    {
+      "id": "lesson-18",
+      "title": "The Potion Kitchen",
+      "description": "Ruoka, a/an, monikko ja like.",
+      "icon": "🧪",
+      "minutes": 20,
+      "file": "lesson-18.html",
+      "revision": 1
+    },
+    {
+      "id": "lesson-19",
+      "title": "The Mystery Arcade",
+      "description": "Koulu, tietokoneet, kysymykset ja kielteiset lauseet.",
+      "icon": "🎮",
+      "minutes": 20,
+      "file": "lesson-19.html",
+      "revision": 1
+    },
+    {
+      "id": "lesson-20",
+      "title": "The Great Quest",
+      "description": "Kaikkien aiempien taitojen kertaus.",
+      "icon": "🏆",
+      "minutes": 20,
+      "file": "lesson-20.html",
+      "revision": 1
+    }
+  ]
+};
 const list = document.querySelector('#lessons'), status = document.querySelector('#status'), refresh = document.querySelector('#refresh'), full = document.querySelector('#full');
 let catalog = fallback, busy = false, shown = '';
 // Validate the downloaded catalogue before displaying links.
@@ -195,7 +400,7 @@ async function check() { if (busy)
         throw Error('network');
     catalog = validate(await r.json());
     render();
-    status.textContent = '✓ Seikkailut ajan tasalla';
+    status.textContent = r.headers.get('X-Quest-Offline') === '1' ? 'Offline – viimeksi tallennetut seikkailut' : '✓ Seikkailut ajan tasalla';
 }
 catch {
     status.textContent = 'Päivitys ei onnistu juuri nyt. Voit yrittää uudelleen.';
