@@ -1,0 +1,824 @@
+<!doctype html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#182c25">
+<title>English Quest – The Lost Diamond</title>
+<style>
+/* Mobile layout and game colours. */
+
+:root {
+  color-scheme:dark;
+  --bg:#182c25;
+  --panel:#273d32;
+  --edge:#476451;
+  --light:#f5f3df;
+  --muted:#c0d0bf;
+  --gold:#ffdf8a;
+  --green:#a6e583}
+* {
+  box-sizing:border-box}
+body {
+  margin:0;
+  background:linear-gradient(180deg,#223d35,#182c25 55%,#13231d);
+  color:var(--light);
+  font-family:system-ui,-apple-system,sans-serif;
+  min-height:100vh;
+  min-height:100dvh}
+button,input {
+  font:inherit}
+button {
+  cursor:pointer;
+  touch-action:manipulation;
+  min-height:48px;
+  color:var(--light);
+  background:#344e3e;
+  border:2px solid #68816b;
+  border-radius:12px;
+  padding:12px 16px;
+  font-weight:650}
+button:active {
+  transform:translateY(2px)}
+button:focus-visible,input:focus-visible {
+  outline:3px solid var(--gold);
+  outline-offset:3px}
+button.primary {
+  color:#193022;
+  background:var(--green);
+  border-color:#d1f6b6;
+  box-shadow:0 4px 0 #56894c}
+button.secondary {
+  background:transparent;
+  border-color:var(--edge);
+  color:var(--muted)}
+button[disabled] {
+  opacity:.6;
+  cursor:default}
+#app {
+  max-width:640px;
+  margin:auto;
+  padding:max(12px,env(safe-area-inset-top)) 16px max(20px,env(safe-area-inset-bottom));
+  display:flex;
+  flex-direction:column;
+  min-height:100vh;
+  min-height:100dvh}
+header {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  padding:5px 0 12px}
+.brand {
+  font-weight:900;
+  letter-spacing:1.6px;
+  color:var(--green);
+  font-size:14px}
+#full {
+  font-size:13px;
+  min-height:44px;
+  padding:6px 12px}
+#screen {
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  gap:14px}
+.card {
+  background:var(--panel);
+  border:2px solid var(--edge);
+  border-radius:20px;
+  padding:clamp(16px,4vw,27px);
+  box-shadow:0 7px 0 #0f2018}
+.scene {
+  height:110px;
+  position:relative;
+  overflow:hidden;
+  border-radius:13px;
+  background:linear-gradient(#8ac6cc 0 65%,#8cba62 65% 73%,#6b5038 73%);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:15px}
+.scene:before,.scene:after {
+  content:'';
+  position:absolute;
+  bottom:28%;
+  width:40px;
+  height:30px;
+  background:#416f42;
+  box-shadow:0 -16px #416f42,16px -16px #416f42,16px 0 #416f42,8px 26px -7px #805a3b;
+  left:8%}
+.scene:after {
+  left:auto;
+  right:9%}
+.icon {
+  font-size:52px;
+  line-height:1.2;
+  position:relative;
+  z-index:1;
+  filter:drop-shadow(0 4px 0 #0002)}
+h1,h2,p {
+  margin:0}
+h1 {
+  font-size:clamp(32px,8vw,48px);
+  line-height:1.1}
+h2 {
+  font-size:clamp(23px,6vw,32px);
+  line-height:1.2}
+.kicker {
+  color:var(--gold);
+  font-size:13px;
+  letter-spacing:1px;
+  font-weight:800;
+  text-transform:uppercase}
+.muted {
+  color:var(--muted);
+  font-size:15px;
+  line-height:1.5}
+.prompt {
+  font-size:clamp(21px,5.5vw,29px);
+  font-weight:750;
+  line-height:1.35;
+  margin:14px 0;
+  overflow-wrap:anywhere}
+.choices {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px;
+  margin-top:12px}
+.choices button {
+  font-size:18px;
+  min-height:56px}
+.stack {
+  display:grid;
+  gap:10px}
+.controls {
+  display:flex;
+  gap:10px;
+  justify-content:space-between;
+  flex-wrap:wrap}
+.controls button {
+  flex:1}
+.feedback {
+  color:var(--green);
+  line-height:1.5;
+  min-height:24px;
+  margin-top:12px}
+.hint {
+  border-left:4px solid var(--gold);
+  padding:10px 12px;
+  background:#20372b;
+  color:#ffe7a9;
+  line-height:1.5;
+  margin-top:12px;
+  border-radius:5px}
+.path {
+  display:flex;
+  gap:6px}
+.path span {
+  flex:1;
+  height:8px;
+  background:#3e5947;
+  border-radius:3px}
+.path .done {
+  background:#80b86d}
+.path .active {
+  background:var(--gold)}
+.row {
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  align-items:center}
+.word {
+  font-size:34px;
+  letter-spacing:2px;
+  font-weight:800;
+  text-align:center;
+  padding:15px;
+  background:#172b22;
+  border-radius:10px;
+  margin:12px 0}
+input {
+  width:100%;
+  padding:14px;
+  color:var(--light);
+  background:#14271e;
+  border:2px solid #68816b;
+  border-radius:10px;
+  font-size:23px;
+  margin:10px 0}
+input::placeholder {
+  color:#a1b3a5}
+.story {
+  background:#192d24;
+  padding:15px;
+  border-radius:10px;
+  line-height:1.6;
+  font-size:19px;
+  margin-top:12px}
+.big {
+  font-size:20px;
+  padding:16px}
+.selected {
+  border-color:var(--gold);
+  background:#455641}
+.footer-note {
+  text-align:center;
+  color:var(--muted);
+  font-size:12px;
+  margin:12px 0 0}
+.finish {
+  font-size:72px;
+  text-align:center}
+.hide {
+  display:none!important}
+@media(max-height:530px) and (orientation:landscape) {
+  #screen {
+  justify-content:flex-start}
+.scene {
+  height:65px}
+}
+@media(prefers-reduced-motion:reduce) {
+  * {
+  scroll-behavior:auto!important;
+  transition:none!important}
+}
+
+
+.spell-answer {
+  min-height:54px;
+  padding:10px 12px;
+  border:2px solid #68816b;
+  background:#14271e;
+  border-radius:10px;
+  font-size:clamp(22px,6vw,29px);
+  font-weight:750;
+  letter-spacing:2px;
+  overflow-wrap:anywhere;
+  display:flex;
+  align-items:center;
+  margin:8px 0 10px}
+.spell-answer:empty:before {
+  content:'Valitse kirjaimia';
+  font-size:15px;
+  letter-spacing:0;
+  font-weight:400;
+  color:#a1b3a5}
+.keyboard {
+  display:grid;
+  grid-template-columns:repeat(7,minmax(0,1fr));
+  gap:5px;
+  margin:8px 0}
+.keyboard button {
+  min-width:0;
+  min-height:44px;
+  padding:4px 0;
+  font-size:21px;
+  border-radius:8px}
+.keyboard-tools {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:6px;
+  margin:6px 0 10px}
+.keyboard-tools button {
+  min-width:0;
+  padding:7px 4px;
+  min-height:44px;
+  font-size:14px}
+.spell-check {
+  width:100%;
+  min-height:48px}
+.spell-card .word {
+  font-size:29px;
+  padding:8px;
+  margin:8px 0}
+.spell-card .prompt {
+  margin:8px 0}
+.spell-card .feedback {
+  margin-top:8px}
+.spell-card {
+  padding:clamp(12px,3vw,20px)}
+@media(max-width:360px) {
+  .keyboard {
+  gap:4px}
+.keyboard button {
+  font-size:19px}
+.spell-card {
+  padding:10px}
+}
+
+.library-link {
+  color:var(--green);
+  font-size:13px;
+  font-weight:700;
+  text-decoration:none;
+  padding:10px 0;
+  display:inline-block}
+ .header-left {
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start}
+
+.tile-bank {
+  display:flex;
+  flex-wrap:wrap;
+  gap:7px;
+  margin:12px 0}
+.tile-bank button {
+  flex:1 0 auto;
+  padding:10px 12px}
+.sentence {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:6px;
+  min-height:60px;
+  background:#172b22;
+  border:2px solid #68816b;
+  border-radius:10px;
+  padding:8px;
+  margin:10px 0}
+.sentence button {
+  min-height:42px;
+  padding:7px 10px}
+.sentence:empty:before {
+  content:'Valitse sanat';
+  color:#a1b3a5;
+  font-size:15px}
+.reference {
+  background:#20372b;
+  border-radius:8px;
+  padding:9px 12px;
+  color:#d4e5cf;
+  font-size:14px;
+  line-height:1.45;
+  margin:10px 0}
+.scene.mine {
+  background:linear-gradient(#26324d 0 60%,#57515d 60% 75%,#37343f 75%)}
+.scene.portal {
+  background:linear-gradient(#493864 0 65%,#75608a 65% 75%,#393049 75%)}
+.scene.robot {
+  background:linear-gradient(#688b95 0 65%,#667c81 65% 75%,#3c4b50 75%)}
+.choices.long {
+  grid-template-columns:1fr}
+.word {
+  overflow-wrap:anywhere}
+.controls {
+  margin-top:4px}
+
+
+</style>
+</head>
+<body>
+<main id="app">
+<header><div class="header-left"><span class="brand">▦ ENGLISH QUEST</span><a class="library-link" href="./index.html">← Seikkailut</a></div><button id="full" class="secondary" type="button">⛶ Koko näyttö</button>
+</header><div id="screen"></div><p class="footer-note" id="note">Oma tahti • Vihjeitä saa käyttää • Ei pisteitä</p></main>
+<!-- Shared reporting code: runs locally, without sending data anywhere. -->
+<script src="tracking.js?v=4"></script>
+<script src="vocabulary.js?v=54"></script>
+<script src="grammar-bank.js?v=54"></script>
+<script src="grammar.js?v=54"></script>
+<script src="skills.js?v=4"></script>
+<script>
+'use strict';
+// LESSON CONTENT: edit prompts, answers, choices and hints here.
+const L = {
+  "id": "lesson-02",
+  "title": "The Lost Diamond",
+  "description": "Yksi ja monta, a / an, am / is / are ja lauseet.",
+  "icon": "💎",
+  "minutes": 20,
+  "scene": [
+    "⛏️",
+    "💎",
+    "🧰"
+  ],
+  "intro": "Kylän aarrearkusta on kadonnut timantti. Etsi se viiden pienen englannin tehtävän avulla.",
+  "missions": [
+    {
+      "title": "Read the clues",
+      "desc": "Lue englanninkielinen sana ja valitse oikea suomennos.",
+      "questions": [
+        {
+          "type": "choice",
+          "prompt": "Brother",
+          "answer": "veli",
+          "options": [
+            "sisko",
+            "veli",
+            "äiti"
+          ],
+          "hint": "Brother = veli."
+        },
+        {
+          "type": "choice",
+          "prompt": "Toy",
+          "answer": "lelu",
+          "options": [
+            "lelu",
+            "kirja",
+            "huone"
+          ],
+          "hint": "Toy = lelu."
+        },
+        {
+          "type": "choice",
+          "prompt": "Tired",
+          "answer": "väsynyt",
+          "options": [
+            "iloinen",
+            "vihainen",
+            "väsynyt"
+          ],
+          "hint": "Tired = väsynyt."
+        },
+        {
+          "type": "choice",
+          "prompt": "Apple",
+          "answer": "omena",
+          "options": [
+            "maito",
+            "omena",
+            "leipä"
+          ],
+          "hint": "Apple = omena."
+        },
+        {
+          "type": "choice",
+          "prompt": "Room",
+          "answer": "huone",
+          "options": [
+            "huone",
+            "koulu",
+            "peli"
+          ],
+          "hint": "Room = huone."
+        }
+      ],
+      "story": null,
+      "ref": null
+    },
+    {
+      "title": "Pack the chest",
+      "desc": "Valitse oikea muoto. Yksi vai monta?",
+      "questions": [
+        {
+          "type": "choice",
+          "prompt": "One: apples",
+          "answer": "an apple",
+          "options": [
+            "a apple",
+            "an apple",
+            "apple s"
+          ],
+          "hint": "An ennen vokaaliäännettä: an apple."
+        },
+        {
+          "type": "choice",
+          "prompt": "Many: a toy",
+          "answer": "toys",
+          "options": [
+            "toy",
+            "toys",
+            "a toys"
+          ],
+          "hint": "Monikossa usein -s. Ei a tai an."
+        },
+        {
+          "type": "choice",
+          "prompt": "One: books",
+          "answer": "a book",
+          "options": [
+            "an book",
+            "books",
+            "a book"
+          ],
+          "hint": "A book = yksi kirja."
+        },
+        {
+          "type": "choice",
+          "prompt": "One: eggs",
+          "answer": "an egg",
+          "options": [
+            "an egg",
+            "a egg",
+            "eggs"
+          ],
+          "hint": "An egg = yksi kananmuna."
+        },
+        {
+          "type": "choice",
+          "prompt": "Many: a red hat",
+          "answer": "red hats",
+          "options": [
+            "reds hat",
+            "red hat",
+            "red hats"
+          ],
+          "hint": "Lisää -s vain substantiiviin: hats."
+        }
+      ],
+      "story": null,
+      "ref": "a book • an apple • two books"
+    },
+    {
+      "title": "Build the bridge",
+      "desc": "Kokoa englanninkielinen lause sanapainikkeilla. Valitse sanat oikeassa järjestyksessä.",
+      "questions": [
+        {
+          "type": "tiles",
+          "prompt": "Minä olen väsynyt.",
+          "answer": "I am tired",
+          "tiles": [
+            "tired",
+            "I",
+            "am"
+          ],
+          "hint": "I am tired."
+        },
+        {
+          "type": "tiles",
+          "prompt": "He ovat iloisia.",
+          "answer": "They are happy",
+          "tiles": [
+            "happy",
+            "are",
+            "They"
+          ],
+          "hint": "They are happy."
+        },
+        {
+          "type": "tiles",
+          "prompt": "Tämä on minun huoneeni.",
+          "answer": "This is my room",
+          "tiles": [
+            "room",
+            "This",
+            "my",
+            "is"
+          ],
+          "hint": "This is my room."
+        },
+        {
+          "type": "tiles",
+          "prompt": "Minun äitini ja isäni ovat kotona.",
+          "answer": "My mom and dad are home",
+          "tiles": [
+            "are",
+            "dad",
+            "My",
+            "home",
+            "and",
+            "mom"
+          ],
+          "hint": "My mom and dad are home."
+        }
+      ],
+      "story": null,
+      "ref": "I am • he / she / it is • you / we / they are"
+    },
+    {
+      "title": "Secret words",
+      "desc": "Katso sanaa, piilota se ja kokoa se muistista kirjainpainikkeilla.",
+      "questions": [
+        {
+          "type": "spell",
+          "prompt": "sinä",
+          "answer": "you",
+          "hint": "Sana on you. Saat katsoa uudelleen."
+        },
+        {
+          "type": "spell",
+          "prompt": "he",
+          "answer": "they",
+          "hint": "Sana on they. Saat katsoa uudelleen."
+        },
+        {
+          "type": "spell",
+          "prompt": "veli",
+          "answer": "brother",
+          "hint": "Sana on brother. Saat katsoa uudelleen."
+        },
+        {
+          "type": "spell",
+          "prompt": "tämä",
+          "answer": "this",
+          "hint": "Sana on this. Saat katsoa uudelleen."
+        },
+        {
+          "type": "spell",
+          "prompt": "omena",
+          "answer": "apple",
+          "hint": "Sana on apple. Saat katsoa uudelleen."
+        }
+      ],
+      "story": null,
+      "ref": null
+    },
+    {
+      "title": "The diamond chest",
+      "desc": "Lue tarina ja valitse oikein tai väärin.",
+      "questions": [
+        {
+          "type": "choice",
+          "prompt": "Alex on väsynyt.",
+          "answer": "Oikein",
+          "options": [
+            "Oikein",
+            "Väärin"
+          ],
+          "hint": "Alex is tired."
+        },
+        {
+          "type": "choice",
+          "prompt": "Arkussa on kolme omenaa.",
+          "answer": "Väärin",
+          "options": [
+            "Oikein",
+            "Väärin"
+          ],
+          "hint": "Two apples = kaksi omenaa."
+        },
+        {
+          "type": "choice",
+          "prompt": "Steve ja Alex ovat iloisia.",
+          "answer": "Oikein",
+          "options": [
+            "Oikein",
+            "Väärin"
+          ],
+          "hint": "They are happy."
+        }
+      ],
+      "story": [
+        "Alex is tired.",
+        "Steve is in the room.",
+        "The chest has two apples and a diamond.",
+        "Steve and Alex are happy."
+      ],
+      "ref": null
+    }
+  ]
+};
+// Preserve original spelling targets before the random draws.
+const originalGrammar = L.missions.map((mission, mi)=>mission.questions.map((question, qi)=>({...question, skill:question.skill || QuestSkills[L.id]?.[mi]?.[qi] || mission.title})));
+const originalSpelling = L.missions[3].questions.map(q => ({ en: q.answer, fi: q.prompt }));
+const screen = document.querySelector('#screen'), full = document.querySelector('#full');
+// Each question gets a human-readable topic for the parent report.
+function reportQuestion() {
+    const mission = L.missions[m];
+    const question = mission.questions[q];
+    const group = QuestSkills[L.id]?.[m];
+    const skill = Array.isArray(group) ? group[q] : group;
+    return { mission: mission.title, skill: question.skill || skill || mission.title,
+        prompt: question.prompt, expected: question.answer, graded: true };
+}
+// Game state: current mission, question, screen and answer.
+let m = 0, q = 0, mode = 'home', hint = false, feedback = '', correct = false, covered = false, typed = '', chosen = null, selected = [];
+// Escape text before putting it into HTML.
+const E = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+function button(label, act, cls = '', attrs = '') { return `<button type="button" class="${cls}" data-action="${E(act)}" ${attrs}>${E(label)}</button>`; }
+function path() { return `<div class="path" aria-label="Tehtävä ${m + 1} / ${L.missions.length}">${L.missions.map((_, i) => `<span class="${i < m ? 'done' : i === m ? 'active' : ''}"></span>`).join('')}</div>`; }
+// Reset the temporary answer state between questions.
+function clear() { hint = false; feedback = ''; correct = false; covered = false; typed = ''; chosen = null; selected = []; }
+// Move forward and mark the report finished on the last question.
+function next() { q++; clear(); if (q >= L.missions[m].questions.length) {
+    m++;
+    q = 0;
+    mode = m === L.missions.length ? 'end' : 'intro';
+    if (mode === 'end')
+        QuestTracker.finish();
+} render(); }
+function controls(canHint = true) { return `<div class="controls">${!correct && canHint ? button(hint ? 'Piilota vihje' : '💡 Vihje', 'hint', 'secondary') : ''}${!correct ? button('Ohita', 'skip', 'secondary') : button('Jatka →', 'next', 'primary')}</div>`; }
+function scene() { return `<div class="scene ${['mine', 'portal', 'robot'][Number(L.id.slice(-2)) - 2]}" aria-hidden="true">${L.scene.map(i => `<span class="icon">${i}</span>`).join('')}</div>`; }
+// Draw the current screen; visiting a question is recorded only once.
+function render() {
+    if (mode === 'play')
+        QuestTracker.visit(m, q, reportQuestion());
+    let html = '';
+    if (mode === 'home') {
+        html = scene() + `<div class="card stack"><p class="kicker">Seikkailu ${L.id.slice(-2)}</p><h1>${E(L.title)}</h1><p>${E(L.intro)}</p><p class="muted">Saat yrittää uudelleen, pyytää vihjeen tai ohittaa tehtävän. Ääneen puhuminen ei ole pakollista.</p>${button('Aloita seikkailu →', 'start', 'primary big')}</div>`;
+    }
+    else if (mode === 'end') {
+        html = `<div class="card stack"><div class="finish" aria-hidden="true">${L.icon}</div><p class="kicker">Seikkailu päättyi</p><h1>Well done!</h1><p>Harjoittelit englantia omassa tahdissasi. Jokainen yritys auttaa oppimaan.</p><a class="library-link" href="./index.html">← Takaisin seikkailuihin</a>${button('Pelaa uudelleen', 'restart', 'primary')}</div>`;
+    }
+    else {
+        const M = L.missions[m], Q = M.questions[q];
+        html = path();
+        if (mode === 'intro') {
+            html += `<div class="card stack"><p class="kicker">Tehtävä ${m + 1} / ${L.missions.length}</p><h2>${E(M.title)}</h2><p class="muted">${E(M.desc)}</p>${M.ref ? `<div class="reference">${E(M.ref)}</div>` : ''}${button('Aloita →', 'play', 'primary big')}</div>`;
+        }
+        else {
+            let body = `${M.story ? `<div class="story" lang="en">${M.story.map(E).join('<br>')}</div>` : ''}<div class="prompt">${E(Q.prompt)}</div>`;
+            if (Q.type === 'choice') {
+                body += `<div class="choices ${Q.options.some(x => x.length > 16) ? 'long' : ''}">${Q.options.map((x, i) => button(x, 'answer:' + i, chosen === i ? 'selected' : '', correct ? 'disabled' : '')).join('')}</div>`;
+            }
+            if (Q.type === 'spell') {
+                body += `<div class="word" lang="en">${!covered || correct || hint ? E(Q.answer) : '•••••'}</div>${!covered && !correct ? button('Piilota sana', 'cover', 'primary') : ''}${covered && !correct ? `<div class="spell-answer" role="status" aria-label="Koottu sana" lang="en">${E(typed)}</div><div class="keyboard" role="group" aria-label="Kirjaimet">${[...'abcdefghijklmnopqrstuvwxyz'].map(c => button(c, 'letter:' + c, '', typed.length >= 24 ? 'disabled' : '')).join('')}</div><div class="keyboard-tools">${button('⌫ Poista kirjain', 'backspace', 'secondary', typed ? '' : 'disabled')}${button('Tyhjennä', 'erase', 'secondary', typed ? '' : 'disabled')}</div>${button('Tarkista', 'check', 'primary spell-check', typed ? '' : 'disabled')}` : ''}`;
+            }
+            if (Q.type === 'tiles') {
+                body += `<div class="sentence" aria-label="Koottu lause" lang="en">${selected.map((i, j) => button(Q.tiles[i], 'remove:' + j, '', correct ? 'disabled' : '')).join('')}</div>${correct ? '' : `<div class="tile-bank">${Q.tiles.map((x, i) => button(x, 'tile:' + i, '', selected.includes(i) ? 'disabled' : '')).join('')}</div><div class="keyboard-tools">${button('⌫ Poista sana', 'backspace', 'secondary', selected.length ? '' : 'disabled')}${button('Tyhjennä', 'erase', 'secondary', selected.length ? '' : 'disabled')}</div>${button('Tarkista', 'check', 'primary spell-check', selected.length ? '' : 'disabled')}`}`;
+            }
+            html += `<div class="card ${Q.type === 'spell' ? 'spell-card' : ''}"><div class="row"><p class="kicker">Tehtävä ${m + 1} / ${L.missions.length}</p><p class="muted">${q + 1} / ${M.questions.length}</p></div><h2>${E(M.title)}</h2><p class="muted">${E(M.desc)}</p>${M.ref ? `<div class="reference">${E(M.ref)}</div>` : ''}${body}${hint ? `<div class="hint">${E(Q.hint)}</div>` : ''}<div class="feedback" role="status" aria-live="polite">${E(feedback)}</div></div>` + controls(Q.type !== 'spell' || covered);
+        }
+    }
+    screen.innerHTML = html;
+}
+function check(a, Q) { QuestTracker.attempt(a, a === Q.answer); if (a === Q.answer) {
+    correct = true;
+    feedback = ['Hyvä!', 'Hyvin huomattu!', 'Juuri niin!'][q % 3] + (Q.type === 'tiles' ? ' ' + Q.answer + (Q.prompt.endsWith('?') ? '?' : '.') : '');
+}
+else
+    feedback = 'Hyvä yritys! Voit kokeilla uudelleen tai käyttää vihjettä.'; }
+// Handle button taps (one listener for all dynamically created buttons).
+screen.addEventListener('click', e => { const b = e.target.closest('button[data-action]'); if (!b || b.disabled)
+    return; const act = b.dataset.action; if (act === 'start' || act === 'restart') {
+    // Randomize vocabulary and spelling only at the start of a new play.
+    QuestVocabulary.prepare(L, originalSpelling);
+    QuestGrammar.prepare(L, originalGrammar);
+    QuestTracker.start(L.id, L.title, L.missions.reduce((sum, mission) => sum + mission.questions.length, 0));
+    m = 0;
+    q = 0;
+    clear();
+    mode = 'intro';
+    render();
+    return;
+} if (act === 'play') {
+    mode = 'play';
+    render();
+    return;
+} if (mode !== 'play')
+    return; if (act === 'skip' || act === 'next') {
+    QuestTracker.leave(act === 'skip');
+    next();
+    return;
+} if (correct)
+    return; const Q = L.missions[m].questions[q]; if (act === 'hint') {
+    hint = !hint;
+    if (hint)
+        QuestTracker.hint();
+} if (act === 'cover') {
+    covered = true;
+    hint = false;
+} if (act.startsWith('answer:') && Q.type === 'choice') {
+    chosen = Number(act.slice(7));
+    check(Q.options[chosen], Q);
+} if (Q.type === 'spell' && covered) {
+    if (act.startsWith('letter:') && typed.length < 24) {
+        typed += act.slice(7);
+        feedback = '';
+    }
+    if (act === 'backspace') {
+        typed = typed.slice(0, -1);
+        feedback = '';
+    }
+    if (act === 'erase') {
+        typed = '';
+        feedback = '';
+    }
+    if (act === 'check' && typed)
+        check(typed, Q);
+} if (Q.type === 'tiles') {
+    if (act.startsWith('tile:')) {
+        let i = Number(act.slice(5));
+        if (!selected.includes(i))
+            selected.push(i);
+        feedback = '';
+    }
+    if (act.startsWith('remove:')) {
+        selected.splice(Number(act.slice(7)), 1);
+        feedback = '';
+    }
+    if (act === 'backspace') {
+        selected.pop();
+        feedback = '';
+    }
+    if (act === 'erase') {
+        selected = [];
+        feedback = '';
+    }
+    if (act === 'check' && selected.length)
+        check(selected.map(i => Q.tiles[i]).join(' '), Q);
+} render(); });
+// Optional fullscreen controls; unsupported browsers still work.
+function fsLabel() { full.textContent = document.fullscreenElement ? '⛶ Poistu koko näytöstä' : '⛶ Koko näyttö'; }
+full.addEventListener('click', async () => { try {
+    if (document.fullscreenElement) {
+        await document.exitFullscreen();
+    }
+    else if (document.documentElement.requestFullscreen) {
+        await document.documentElement.requestFullscreen();
+    }
+    else {
+        throw Error('unsupported');
+    }
+}
+catch (e) {
+    document.querySelector('#note').textContent = 'Selain ei tue koko näyttöä tässä näkymässä. Voit silti pelata normaalisti.';
+} fsLabel(); });
+document.addEventListener('fullscreenchange', fsLabel);
+render();
+</script>
+</body>
+</html>

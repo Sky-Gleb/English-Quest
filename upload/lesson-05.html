@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="fi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#182c25">
+  <title>English Quest – The Village Café</title>
+  <!-- Shared appearance; update once to change all new lessons. -->
+  <link rel="stylesheet" href="quest-game.css?v=1">
+</head>
+<body>
+  <main id="app">
+    <header>
+      <div class="header-left"><span class="brand">▦ ENGLISH QUEST</span>
+        <a class="library-link" href="./index.html">← Seikkailut</a></div>
+      <button id="full" class="secondary" type="button">⛶ Koko näyttö</button>
+    </header>
+    <div id="screen"></div>
+    <p class="footer-note" id="note">Oma tahti • Vihjeitä saa käyttää • Ei pisteitä</p>
+  </main>
+  <!-- Existing v4 tracker: no server, accounts or network transmission. -->
+  <script src="tracking.js?v=4"></script>
+<script src="vocabulary.js?v=54"></script>
+<script src="grammar-bank.js?v=54"></script>
+<script src="grammar.js?v=54"></script>
+  <script>
+    // LESSON CONTENT: edit this object to change exercises.
+    // choice: options and answer; tiles: word bank and ordered answer;
+    // spell: lowercase English answer. Each skill appears in parent reports.
+    // Keep id stable so reports stay associated with the right lesson.
+    const L = {
+  "id": "lesson-05",
+  "title": "The Village Café",
+  "description": "Ruokasanat, mieltymykset ja kysymykset.",
+  "icon": "🍞",
+  "minutes": 20,
+  "theme": "forest",
+  "scene": [
+    "🍞"
+  ],
+  "intro": "Kylän kahvila tarvitsee uuden ruokalistan. Auta kokkia!",
+  "missions": [
+    {
+      "title": "Word chest",
+      "desc": "Lue englanninkielinen sana ja valitse oikea suomennos.",
+      "questions": [
+        {
+          "type": "choice",
+          "prompt": "Bread",
+          "answer": "leipä",
+          "options": [
+            "puuro",
+            "kananmuna",
+            "leipä"
+          ],
+          "hint": "Bread = leipä.",
+          "skill": "Vocabulary: Food and likes"
+        },
+        {
+          "type": "choice",
+          "prompt": "Cheese",
+          "answer": "juusto",
+          "options": [
+            "kananmuna",
+            "puuro",
+            "juusto"
+          ],
+          "hint": "Cheese = juusto.",
+          "skill": "Vocabulary: Food and likes"
+        },
+        {
+          "type": "choice",
+          "prompt": "Egg",
+          "answer": "kananmuna",
+          "options": [
+            "juusto",
+            "maito",
+            "kananmuna"
+          ],
+          "hint": "Egg = kananmuna.",
+          "skill": "Vocabulary: Food and likes"
+        },
+        {
+          "type": "choice",
+          "prompt": "Milk",
+          "answer": "maito",
+          "options": [
+            "maito",
+            "puuro",
+            "leipä"
+          ],
+          "hint": "Milk = maito.",
+          "skill": "Vocabulary: Food and likes"
+        },
+        {
+          "type": "choice",
+          "prompt": "Porridge",
+          "answer": "puuro",
+          "options": [
+            "puuro",
+            "juusto",
+            "leipä"
+          ],
+          "hint": "Porridge = puuro.",
+          "skill": "Vocabulary: Food and likes"
+        }
+      ],
+      "story": null,
+      "ref": null
+    },
+    {
+      "title": "Grammar gate",
+      "desc": "Valitse oikea vaihtoehto.",
+      "questions": [
+        {
+          "type": "choice",
+          "prompt": "I ___ bread. (pidän)",
+          "answer": "like",
+          "options": [
+            "likes",
+            "like",
+            "am"
+          ],
+          "skill": "Likes: I like",
+          "hint": "I like = minä pidän."
+        },
+        {
+          "type": "choice",
+          "prompt": "I ___ like milk. (en pidä)",
+          "answer": "don't",
+          "options": [
+            "don't",
+            "am",
+            "is"
+          ],
+          "skill": "Negatives: don’t like",
+          "hint": "I don't like = en pidä."
+        },
+        {
+          "type": "choice",
+          "prompt": "___ you like eggs?",
+          "answer": "Do",
+          "options": [
+            "Is",
+            "Do",
+            "Are"
+          ],
+          "skill": "Questions: do you like",
+          "hint": "Do you like = pidätkö?"
+        },
+        {
+          "type": "choice",
+          "prompt": "Yes, I ___.",
+          "answer": "do",
+          "options": [
+            "do",
+            "is",
+            "am"
+          ],
+          "skill": "Questions: do you like",
+          "hint": "Yes, I do."
+        },
+        {
+          "type": "choice",
+          "prompt": "My mom and dad ___ hungry.",
+          "answer": "are",
+          "options": [
+            "are",
+            "is",
+            "am"
+          ],
+          "skill": "Grammar: am/is/are",
+          "hint": "Kaksi ihmistä = they are."
+        }
+      ],
+      "story": null,
+      "ref": "I like = pidän • I don’t like = en pidä • Do you like…? = pidätkö?"
+    },
+    {
+      "title": "Build the bridge",
+      "desc": "Kokoa englanninkielinen lause sanapainikkeilla.",
+      "questions": [
+        {
+          "type": "tiles",
+          "prompt": "Pidän juustosta.",
+          "answer": "I like cheese",
+          "tiles": [
+            "cheese",
+            "I",
+            "like"
+          ],
+          "hint": "I like cheese.",
+          "skill": "Sentence order: I like"
+        },
+        {
+          "type": "tiles",
+          "prompt": "En pidä puurosta.",
+          "answer": "I don't like porridge",
+          "tiles": [
+            "like",
+            "porridge",
+            "I",
+            "don't"
+          ],
+          "hint": "I don't like porridge.",
+          "skill": "Sentence order: don’t like"
+        },
+        {
+          "type": "tiles",
+          "prompt": "Pidätkö maidosta?",
+          "answer": "Do you like milk",
+          "tiles": [
+            "milk",
+            "like",
+            "you",
+            "Do"
+          ],
+          "hint": "Do you like milk?",
+          "skill": "Sentence order: do you like"
+        },
+        {
+          "type": "tiles",
+          "prompt": "He ovat nälkäisiä.",
+          "answer": "They are hungry",
+          "tiles": [
+            "are",
+            "hungry",
+            "They"
+          ],
+          "hint": "They are hungry.",
+          "skill": "Sentence order: they are"
+        }
+      ],
+      "story": null,
+      "ref": null
+    },
+    {
+      "title": "Secret words",
+      "desc": "Katso sanaa, piilota se ja kokoa se muistista kirjainpainikkeilla.",
+      "questions": [
+        {
+          "type": "spell",
+          "prompt": "leipä",
+          "answer": "bread",
+          "hint": "Sana on bread. Saat katsoa uudelleen.",
+          "skill": "Spelling"
+        },
+        {
+          "type": "spell",
+          "prompt": "maito",
+          "answer": "milk",
+          "hint": "Sana on milk. Saat katsoa uudelleen.",
+          "skill": "Spelling"
+        },
+        {
+          "type": "spell",
+          "prompt": "juusto",
+          "answer": "cheese",
+          "hint": "Sana on cheese. Saat katsoa uudelleen.",
+          "skill": "Spelling"
+        },
+        {
+          "type": "spell",
+          "prompt": "he",
+          "answer": "they",
+          "hint": "Sana on they. Saat katsoa uudelleen.",
+          "skill": "Spelling"
+        },
+        {
+          "type": "spell",
+          "prompt": "sinä",
+          "answer": "you",
+          "hint": "Sana on you. Saat katsoa uudelleen.",
+          "skill": "Spelling"
+        }
+      ],
+      "story": null,
+      "ref": null
+    },
+    {
+      "title": "Adventure story",
+      "desc": "Lue tarina ja valitse oikein tai väärin.",
+      "questions": [
+        {
+          "type": "choice",
+          "prompt": "Alex on nälkäinen.",
+          "answer": "Oikein",
+          "options": [
+            "Oikein",
+            "Väärin"
+          ],
+          "hint": "Alex is hungry.",
+          "skill": "Reading comprehension"
+        },
+        {
+          "type": "choice",
+          "prompt": "Steve pitää kananmunista.",
+          "answer": "Oikein",
+          "options": [
+            "Oikein",
+            "Väärin"
+          ],
+          "hint": "Steve likes eggs.",
+          "skill": "Reading comprehension"
+        },
+        {
+          "type": "choice",
+          "prompt": "Alex pitää puurosta.",
+          "answer": "Väärin",
+          "options": [
+            "Oikein",
+            "Väärin"
+          ],
+          "hint": "She doesn’t like porridge.",
+          "skill": "Reading comprehension"
+        }
+      ],
+      "story": [
+        "Alex is hungry.",
+        "She likes bread and cheese. She doesn’t like porridge.",
+        "Steve likes eggs.",
+        "They are at the café."
+      ],
+      "ref": null
+    }
+  ]
+};
+  </script>
+  <!-- Shared engine reads L and draws the adventure. -->
+  <script src="quest-game.js?v=54"></script>
+</body>
+</html>

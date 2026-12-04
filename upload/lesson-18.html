@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="fi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#182c25">
+  <title>English Quest – The Potion Kitchen</title>
+  <!-- Shared appearance; update once to change all new lessons. -->
+  <link rel="stylesheet" href="quest-game.css?v=1">
+</head>
+<body>
+  <main id="app">
+    <header>
+      <div class="header-left"><span class="brand">▦ ENGLISH QUEST</span>
+        <a class="library-link" href="./index.html">← Seikkailut</a></div>
+      <button id="full" class="secondary" type="button">⛶ Koko näyttö</button>
+    </header>
+    <div id="screen"></div>
+    <p class="footer-note" id="note">Oma tahti • Vihjeitä saa käyttää • Ei pisteitä</p>
+  </main>
+  <!-- Existing v4 tracker: no server, accounts or network transmission. -->
+  <script src="tracking.js?v=4"></script>
+<script src="vocabulary.js?v=54"></script>
+<script src="grammar-bank.js?v=54"></script>
+<script src="grammar.js?v=54"></script>
+  <script>
+    // LESSON CONTENT: edit this object to change exercises.
+    // choice: options and answer; tiles: word bank and ordered answer;
+    // spell: lowercase English answer. Each skill appears in parent reports.
+    // Keep id stable so reports stay associated with the right lesson.
+    const L = {
+  "id": "lesson-18",
+  "title": "The Potion Kitchen",
+  "description": "Ruoka, a/an, monikko ja like.",
+  "icon": "🧪",
+  "minutes": 20,
+  "theme": "portal",
+  "scene": [
+    "🧪"
+  ],
+  "intro": "Taikakeittiössä tarvitaan oikeat ainekset. Valitse sanat ja rakenna lauseet.",
+  "missions": [
+    {
+      "title": "Word chest",
+      "desc": "Lue englanninkielinen sana ja valitse oikea suomennos.",
+      "questions": [
+        {
+          "type": "choice",
+          "prompt": "Apple",
+          "answer": "omena",
+          "options": [
+            "omena",
+            "kananmuna",
+            "leipä"
+          ],
+          "hint": "Apple = omena.",
+          "skill": "Vocabulary: Revision: food and articles"
+        },
+        {
+          "type": "choice",
+          "prompt": "Orange",
+          "answer": "appelsiini",
+          "options": [
+            "leipä",
+            "appelsiini",
+            "omena"
+          ],
+          "hint": "Orange = appelsiini.",
+          "skill": "Vocabulary: Revision: food and articles"
+        },
+        {
+          "type": "choice",
+          "prompt": "Banana",
+          "answer": "banaani",
+          "options": [
+            "kananmuna",
+            "omena",
+            "banaani"
+          ],
+          "hint": "Banana = banaani.",
+          "skill": "Vocabulary: Revision: food and articles"
+        },
+        {
+          "type": "choice",
+          "prompt": "Egg",
+          "answer": "kananmuna",
+          "options": [
+            "banaani",
+            "kananmuna",
+            "appelsiini"
+          ],
+          "hint": "Egg = kananmuna.",
+          "skill": "Vocabulary: Revision: food and articles"
+        },
+        {
+          "type": "choice",
+          "prompt": "Bread",
+          "answer": "leipä",
+          "options": [
+            "leipä",
+            "kananmuna",
+            "appelsiini"
+          ],
+          "hint": "Bread = leipä.",
+          "skill": "Vocabulary: Revision: food and articles"
+        }
+      ],
+      "story": null,
+      "ref": null
+    },
+    {
+      "title": "Grammar gate",
+      "desc": "Valitse oikea vaihtoehto.",
+      "questions": [
+        {
+          "type": "choice",
+          "prompt": "One: apples",
+          "answer": "an apple",
+          "options": [
+            "a apple",
+            "an apple",
+            "apples"
+          ],
+          "skill": "Articles: a/an",
+          "hint": "An ennen vokaaliäännettä."
+        },
+        {
+          "type": "choice",
+          "prompt": "One: bananas",
+          "answer": "a banana",
+          "options": [
+            "bananas",
+            "a banana",
+            "an banana"
+          ],
+          "skill": "Articles: a/an",
+          "hint": "A banana."
+        },
+        {
+          "type": "choice",
+          "prompt": "Two: an egg",
+          "answer": "eggs",
+          "options": [
+            "an eggs",
+            "eggs",
+            "egg"
+          ],
+          "skill": "Regular plurals",
+          "hint": "Egg → eggs."
+        },
+        {
+          "type": "choice",
+          "prompt": "I ___ like oranges. (en pidä)",
+          "answer": "don’t",
+          "options": [
+            "am",
+            "is",
+            "don’t"
+          ],
+          "skill": "Negatives: don’t like",
+          "hint": "I don’t like."
+        },
+        {
+          "type": "choice",
+          "prompt": "___ you like bread?",
+          "answer": "Do",
+          "options": [
+            "Do",
+            "Are",
+            "Is"
+          ],
+          "skill": "Questions: do you like",
+          "hint": "Do you like?"
+        }
+      ],
+      "story": null,
+      "ref": "a banana • an apple • kaksi tai enemmän: apples • I like / I don’t like"
+    },
+    {
+      "title": "Build the bridge",
+      "desc": "Kokoa englanninkielinen lause sanapainikkeilla.",
+      "questions": [
+        {
+          "type": "tiles",
+          "prompt": "Minulla on omena.",
+          "answer": "I have an apple",
+          "tiles": [
+            "apple",
+            "an",
+            "I",
+            "have"
+          ],
+          "hint": "I have an apple.",
+          "skill": "Sentence order: have"
+        },
+        {
+          "type": "tiles",
+          "prompt": "Pidän banaaneista.",
+          "answer": "I like bananas",
+          "tiles": [
+            "like",
+            "bananas",
+            "I"
+          ],
+          "hint": "I like bananas.",
+          "skill": "Sentence order: I like"
+        },
+        {
+          "type": "tiles",
+          "prompt": "En pidä kananmunista.",
+          "answer": "I don’t like eggs",
+          "tiles": [
+            "I",
+            "like",
+            "eggs",
+            "don’t"
+          ],
+          "hint": "I don’t like eggs.",
+          "skill": "Sentence order: don’t like"
+        },
+        {
+          "type": "tiles",
+          "prompt": "Pidätkö leivästä?",
+          "answer": "Do you like bread",
+          "tiles": [
+            "bread",
+            "Do",
+            "you",
+            "like"
+          ],
+          "hint": "Do you like bread?",
+          "skill": "Sentence order: do you like"
+        }
+      ],
+      "story": null,
+      "ref": null
+    },
+    {
+      "title": "Secret words",
+      "desc": "Katso sanaa, piilota se ja kokoa se muistista kirjainpainikkeilla.",
+      "questions": [
+        {
+          "type": "spell",
+          "prompt": "omena",
+          "answer": "apple",
+          "hint": "Sana on apple. Saat katsoa uudelleen.",
+          "skill": "Spelling"
+        },
+        {
+          "type": "spell",
+          "prompt": "appelsiini",
+          "answer": "orange",
+          "hint": "Sana on orange. Saat katsoa uudelleen.",
+          "skill": "Spelling"
+        },
+        {
+          "type": "spell",
+          "prompt": "kananmuna",
+          "answer": "egg",
+          "hint": "Sana on egg. Saat katsoa uudelleen.",
+          "skill": "Spelling"
+        },
+        {
+          "type": "spell",
+          "prompt": "leipä",
+          "answer": "bread",
+          "hint": "Sana on bread. Saat katsoa uudelleen.",
+          "skill": "Spelling"
+        },
+        {
+          "type": "spell",
+          "prompt": "iloinen",
+          "answer": "happy",
+          "hint": "Sana on happy. Saat katsoa uudelleen.",
+          "skill": "Spelling"
+        }
+      ],
+      "story": null,
+      "ref": null
+    },
+    {
+      "title": "Adventure story",
+      "desc": "Lue tarina ja valitse oikein tai väärin.",
+      "questions": [
+        {
+          "type": "choice",
+          "prompt": "Alexilla on omena.",
+          "answer": "Oikein",
+          "options": [
+            "Oikein",
+            "Väärin"
+          ],
+          "hint": "Alex has an apple and two eggs.",
+          "skill": "Reading comprehension"
+        },
+        {
+          "type": "choice",
+          "prompt": "Stevellä on kaksi banaania.",
+          "answer": "Väärin",
+          "options": [
+            "Oikein",
+            "Väärin"
+          ],
+          "hint": "Steve has three bananas.",
+          "skill": "Reading comprehension"
+        },
+        {
+          "type": "choice",
+          "prompt": "Steve ei pidä kananmunista.",
+          "answer": "Oikein",
+          "options": [
+            "Oikein",
+            "Väärin"
+          ],
+          "hint": "Steve doesn’t like eggs.",
+          "skill": "Reading comprehension"
+        }
+      ],
+      "story": [
+        "Alex has an apple and two eggs.",
+        "Steve has three bananas.",
+        "Alex likes bread.",
+        "Steve doesn’t like eggs."
+      ],
+      "ref": null
+    }
+  ]
+};
+  </script>
+  <!-- Shared engine reads L and draws the adventure. -->
+  <script src="quest-game.js?v=54"></script>
+</body>
+</html>

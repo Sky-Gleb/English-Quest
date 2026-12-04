@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="fi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#182c25">
+  <title>English Quest – The Empty Room</title>
+  <!-- Shared appearance; update once to change all new lessons. -->
+  <link rel="stylesheet" href="quest-game.css?v=1">
+</head>
+<body>
+  <main id="app">
+    <header>
+      <div class="header-left"><span class="brand">▦ ENGLISH QUEST</span>
+        <a class="library-link" href="./index.html">← Seikkailut</a></div>
+      <button id="full" class="secondary" type="button">⛶ Koko näyttö</button>
+    </header>
+    <div id="screen"></div>
+    <p class="footer-note" id="note">Oma tahti • Vihjeitä saa käyttää • Ei pisteitä</p>
+  </main>
+  <!-- Existing v4 tracker: no server, accounts or network transmission. -->
+  <script src="tracking.js?v=4"></script>
+<script src="vocabulary.js?v=54"></script>
+<script src="grammar-bank.js?v=54"></script>
+<script src="grammar.js?v=54"></script>
+  <script>
+    // LESSON CONTENT: edit this object to change exercises.
+    // choice: options and answer; tiles: word bank and ordered answer;
+    // spell: lowercase English answer. Each skill appears in parent reports.
+    // Keep id stable so reports stay associated with the right lesson.
+    const L = {
+  "id": "lesson-13",
+  "title": "The Empty Room",
+  "description": "Huonekalut ja don’t have.",
+  "icon": "🛋️",
+  "minutes": 20,
+  "theme": "robot",
+  "scene": [
+    "🛋️"
+  ],
+  "intro": "Uudesta huoneesta puuttuu tavaroita. Selvitä, mitä siellä on ja mitä ei ole.",
+  "missions": [
+    {
+      "title": "Word chest",
+      "desc": "Lue englanninkielinen sana ja valitse oikea suomennos.",
+      "questions": [
+        {
+          "type": "choice",
+          "prompt": "Sofa",
+          "answer": "sohva",
+          "options": [
+            "sohva",
+            "ikkuna",
+            "ovi"
+          ],
+          "hint": "Sofa = sohva.",
+          "skill": "Vocabulary: Furniture and negatives"
+        },
+        {
+          "type": "choice",
+          "prompt": "Door",
+          "answer": "ovi",
+          "options": [
+            "lamppu",
+            "sohva",
+            "ovi"
+          ],
+          "hint": "Door = ovi.",
+          "skill": "Vocabulary: Furniture and negatives"
+        },
+        {
+          "type": "choice",
+          "prompt": "Window",
+          "answer": "ikkuna",
+          "options": [
+            "ovi",
+            "tuoli",
+            "ikkuna"
+          ],
+          "hint": "Window = ikkuna.",
+          "skill": "Vocabulary: Furniture and negatives"
+        },
+        {
+          "type": "choice",
+          "prompt": "Lamp",
+          "answer": "lamppu",
+          "options": [
+            "ovi",
+            "ikkuna",
+            "lamppu"
+          ],
+          "hint": "Lamp = lamppu.",
+          "skill": "Vocabulary: Furniture and negatives"
+        },
+        {
+          "type": "choice",
+          "prompt": "Chair",
+          "answer": "tuoli",
+          "options": [
+            "ovi",
+            "sohva",
+            "tuoli"
+          ],
+          "hint": "Chair = tuoli.",
+          "skill": "Vocabulary: Furniture and negatives"
+        }
+      ],
+      "story": null,
+      "ref": null
+    },
+    {
+      "title": "Grammar gate",
+      "desc": "Valitse oikea vaihtoehto.",
+      "questions": [
+        {
+          "type": "choice",
+          "prompt": "I ___ have a sofa. (minulla ei ole)",
+          "answer": "don't",
+          "options": [
+            "have",
+            "am",
+            "don't"
+          ],
+          "skill": "Possession: don’t have",
+          "hint": "I don’t have = minulla ei ole."
+        },
+        {
+          "type": "choice",
+          "prompt": "We ___ a lamp. (meillä on)",
+          "answer": "have",
+          "options": [
+            "don't have",
+            "have",
+            "are"
+          ],
+          "skill": "Possession: have",
+          "hint": "We have = meillä on."
+        },
+        {
+          "type": "choice",
+          "prompt": "They ___ have a table. (heillä ei ole)",
+          "answer": "don't",
+          "options": [
+            "don't",
+            "are",
+            "is"
+          ],
+          "skill": "Possession: don’t have",
+          "hint": "They don’t have = heillä ei ole."
+        },
+        {
+          "type": "choice",
+          "prompt": "The lamp is ___ the table. (päällä)",
+          "answer": "on",
+          "options": [
+            "under",
+            "on",
+            "in"
+          ],
+          "skill": "Place: in/on/under",
+          "hint": "On = päällä."
+        },
+        {
+          "type": "choice",
+          "prompt": "One: windows",
+          "answer": "a window",
+          "options": [
+            "windows",
+            "an window",
+            "a window"
+          ],
+          "skill": "Articles: a/an",
+          "hint": "A window."
+        }
+      ],
+      "story": null,
+      "ref": "I have = minulla on • I don’t have = minulla ei ole"
+    },
+    {
+      "title": "Build the bridge",
+      "desc": "Kokoa englanninkielinen lause sanapainikkeilla.",
+      "questions": [
+        {
+          "type": "tiles",
+          "prompt": "Minulla ei ole sohvaa.",
+          "answer": "I don't have a sofa",
+          "tiles": [
+            "sofa",
+            "I",
+            "don't",
+            "have",
+            "a"
+          ],
+          "hint": "I don't have a sofa.",
+          "skill": "Sentence order: don’t have"
+        },
+        {
+          "type": "tiles",
+          "prompt": "Meillä on lamppu.",
+          "answer": "We have a lamp",
+          "tiles": [
+            "We",
+            "have",
+            "lamp",
+            "a"
+          ],
+          "hint": "We have a lamp.",
+          "skill": "Sentence order: have"
+        },
+        {
+          "type": "tiles",
+          "prompt": "Lamppu on pöydällä.",
+          "answer": "The lamp is on the table",
+          "tiles": [
+            "table",
+            "the",
+            "is",
+            "The",
+            "lamp",
+            "on"
+          ],
+          "hint": "The lamp is on the table.",
+          "skill": "Sentence order: place"
+        },
+        {
+          "type": "tiles",
+          "prompt": "Heillä ei ole tuolia.",
+          "answer": "They don't have a chair",
+          "tiles": [
+            "chair",
+            "They",
+            "a",
+            "have",
+            "don't"
+          ],
+          "hint": "They don't have a chair.",
+          "skill": "Sentence order: don’t have"
+        }
+      ],
+      "story": null,
+      "ref": null
+    },
+    {
+      "title": "Secret words",
+      "desc": "Katso sanaa, piilota se ja kokoa se muistista kirjainpainikkeilla.",
+      "questions": [
+        {
+          "type": "spell",
+          "prompt": "ikkuna",
+          "answer": "window",
+          "hint": "Sana on window. Saat katsoa uudelleen.",
+          "skill": "Spelling"
+        },
+        {
+          "type": "spell",
+          "prompt": "ovi",
+          "answer": "door",
+          "hint": "Sana on door. Saat katsoa uudelleen.",
+          "skill": "Spelling"
+        },
+        {
+          "type": "spell",
+          "prompt": "lamppu",
+          "answer": "lamp",
+          "hint": "Sana on lamp. Saat katsoa uudelleen.",
+          "skill": "Spelling"
+        },
+        {
+          "type": "spell",
+          "prompt": "tuoli",
+          "answer": "chair",
+          "hint": "Sana on chair. Saat katsoa uudelleen.",
+          "skill": "Spelling"
+        },
+        {
+          "type": "spell",
+          "prompt": "tämä",
+          "answer": "this",
+          "hint": "Sana on this. Saat katsoa uudelleen.",
+          "skill": "Spelling"
+        }
+      ],
+      "story": null,
+      "ref": null
+    },
+    {
+      "title": "Adventure story",
+      "desc": "Lue tarina ja valitse oikein tai väärin.",
+      "questions": [
+        {
+          "type": "choice",
+          "prompt": "Huoneessa on lamppu.",
+          "answer": "Oikein",
+          "options": [
+            "Oikein",
+            "Väärin"
+          ],
+          "hint": "We have a lamp and a table.",
+          "skill": "Reading comprehension"
+        },
+        {
+          "type": "choice",
+          "prompt": "Heillä on sohva.",
+          "answer": "Väärin",
+          "options": [
+            "Oikein",
+            "Väärin"
+          ],
+          "hint": "We don’t have a sofa.",
+          "skill": "Reading comprehension"
+        },
+        {
+          "type": "choice",
+          "prompt": "Lamppu on pöydällä.",
+          "answer": "Oikein",
+          "options": [
+            "Oikein",
+            "Väärin"
+          ],
+          "hint": "The lamp is on the table.",
+          "skill": "Reading comprehension"
+        }
+      ],
+      "story": [
+        "We have a room.",
+        "We have a lamp and a table.",
+        "We don’t have a sofa.",
+        "The lamp is on the table."
+      ],
+      "ref": null
+    }
+  ]
+};
+  </script>
+  <!-- Shared engine reads L and draws the adventure. -->
+  <script src="quest-game.js?v=54"></script>
+</body>
+</html>
