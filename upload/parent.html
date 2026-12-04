@@ -5,13 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>English Quest – Parent dashboard</title>
   <link rel="stylesheet" href="parent.css?v=54">
-  <script defer src="tracking.js?v=4"></script>
+  <script defer src="tracking.js?v=55"></script>
   <script defer src="vocabulary.js?v=54"></script>
   <script defer src="grammar-bank.js?v=54"></script>
   <script defer src="grammar.js?v=54"></script>
-  <script defer src="sync.js?v=54"></script>
-  <script defer src="parent.js?v=54"></script>
-  <script defer src="sync-ui.js?v=54"></script>
+  <script defer src="sync.js?v=55"></script>
+  <script defer src="audio-memory.js?v=55"></script>
+  <script defer src="parent.js?v=55"></script>
+  <script defer src="audio-parent.js?v=55"></script>
+  <script defer src="sync-ui.js?v=55"></script>
 </head>
 <body>
 <main>
@@ -48,6 +50,19 @@
     </div>
   </section>
   <section aria-labelledby="grammarTitle"><h2 id="grammarTitle">Grammar memory</h2><p class="muted">Rule-level familiarity, not a grade. Sentence construction is tracked separately.</p><div class="panel" id="grammarMemory"></div></section>
+  <section class="panel" aria-labelledby="audioTitle">
+    <h2 id="audioTitle">Listening and speaking practice</h2>
+    <p class="muted">Listening checks comprehension. Speech results indicate whether a machine recognised an expected word or phrase, not pronunciation quality. Microphone/permission failures are not marked wrong; recordings and raw transcripts are not stored. Button responses and self-recording are participation only.</p>
+    <div id="audioMetrics" class="metrics"></div>
+    <details><summary>Word-level audio practice</summary><div id="audioWords"></div></details>
+    <details><summary>Adult settings: microphone and speech recognition</summary>
+      <p class="muted">On-device recognition is preferred. If it is unavailable, the child can record and replay locally or answer with buttons. This page is not password-protected.</p>
+      <button id="installSpeechPack" disabled>Install English on-device language pack</button><p class="muted" id="speechPackStatus" role="status"></p>
+      <label><input id="speechConsent" type="checkbox"> Allow browser/provider speech recognition when local recognition is not available.</label>
+      <p class="muted">This may send microphone audio to the browser or device provider. Only enable after reviewing its privacy policy and deciding it is appropriate for your child. This setting stays on this device. Disable anytime. Text-to-speech may use a provider to read public lesson words.</p>
+      <p id="speechSettingStatus" class="muted" role="status"></p>
+    </details>
+  </section>
   <section class="panel" aria-labelledby="syncTitle">
     <h2 id="syncTitle">Cross-device synchronisation</h2>
     <p class="muted">Optional: connect your own private Supabase project and the same parent account on each device. Learning records will be sent to that project. No cloud requests are made until you explicitly sign in. The account session stays on this device. Do not connect on shared devices.</p>
@@ -62,7 +77,8 @@
       </form>
     </details>
     <p id="syncStatus" role="status" class="muted">Not connected. Local practice works normally.</p>
-    <div class="actions"><button id="syncNow" disabled>Sync now</button><button id="syncDisconnect" disabled>Disconnect this device</button></div>
+    <div class="actions"><button id="syncNow" disabled>Sync now</button><button id="verifyCloud" disabled>Verify connection</button><button id="syncDisconnect" disabled>Disconnect this device</button></div>
+    <p id="cloudVerification" class="muted" role="status"></p>
     <h3>Manual transfer / backup (no cloud required)</h3><p class="muted">Export a complete JSON backup on one device and import it on another. Matching session IDs are merged without double counting. Keep the file private.</p>
     <div class="actions"><button id="backupAll">Download full backup</button><label for="importReport">Import JSON backup</label><input id="importReport" type="file" accept=".json,application/json"></div>
     <p id="importStatus" role="status" class="muted"></p>

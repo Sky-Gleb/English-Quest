@@ -10,9 +10,9 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="English Quest">
-<script defer src="app.js?v=54"></script>
-<script defer src="tracking.js?v=4"></script>
-<script defer src="sync.js?v=54"></script>
+<script defer src="app.js?v=55"></script>
+<script defer src="tracking.js?v=55"></script>
+<script defer src="sync.js?v=55"></script>
 <style>
 /* Mobile layout and game colours. */
 
@@ -183,7 +183,14 @@ h2 {
 <p class="muted" id="install-info" role="status" aria-live="polite" hidden></p>
 <noscript><p class="muted">Avaa selaimen valikko ja valitse Asenna sovellus tai Lisää aloitusnäyttöön.</p></noscript>
 </section>
-<p style="margin:16px 0"><a href="#revision-heading" style="color:var(--text);font-weight:600">📚 Harjoitushuoneet / Kertaus ↓</a></p>
+<p style="margin:16px 0"><a href="#revision-heading" style="color:var(--green);font-weight:600">📚 Harjoitushuoneet / Kertaus ↓</a></p>
+<h2>Kuuntele ja puhu</h2>
+<!-- Audio practice is separate from lessons; it cannot unlock later vocabulary. -->
+<section class="lessons" aria-label="Puhe- ja kuunteluharjoitukset">
+<a class="lesson" href="audio-training.html?room=echo"><span class="tile" aria-hidden="true">🎙️</span><div><p class="kicker">Ääntäminen</p><p class="lesson-title">The Echo Cave</p><p class="muted">Kuuntele ja toista sanoja. Puhu omaan tahtiisi.</p><p class="meta">8 sanaa · noin 5 min</p></div><span class="arrow" aria-hidden="true">→</span></a>
+<a class="lesson" href="audio-training.html?room=listen"><span class="tile" aria-hidden="true">👂</span><div><p class="kicker">Kuunteleminen</p><p class="lesson-title">The Listening Tower</p><p class="muted">Kuuntele sana ja valitse suomennos.</p><p class="meta">8 sanaa · noin 5 min</p></div><span class="arrow" aria-hidden="true">→</span></a>
+<a class="lesson" href="audio-training.html?room=dragon"><span class="tile" aria-hidden="true">🐉</span><div><p class="kicker">Puhuminen</p><p class="lesson-title">The Talking Dragon</p><p class="muted">Vastaa lohikäärmeen kysymyksiin puhumalla tai painamalla.</p><p class="meta">5 vuoroa · noin 5 min</p></div><span class="arrow" aria-hidden="true">→</span></a>
+</section>
 <h2>Seikkailut</h2>
 <section id="lessons" class="lessons" aria-label="Seikkailut"></section><h2 id="revision-heading">Harjoitushuoneet</h2><p class="muted">Kertaa aiempien seikkailujen sanoja ja kielioppia.</p><section id="revision-rooms" class="lessons" aria-label="Harjoitushuoneet"></section><div class="status-row"><p id="status" class="muted" role="status" aria-live="polite">Tarkistetaan seikkailuja…</p><button id="refresh" type="button">↻ Päivitä</button></div><p class="foot">Oma tahti • Ei pisteitä • Ei aikarajaa</p><details class="app-tools" id="app-tools"><summary>📱 Sovelluksen asetukset / App settings</summary>
 <p class="muted">Offline: tallenna kaikki nykyiset seikkailut laitteelle internetyhteyden aikana.</p>

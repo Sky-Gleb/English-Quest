@@ -80,8 +80,8 @@ window.QuestSync = (() => {
         const c=config(url,key);
         const data=await request(c,'/auth/v1/token?grant_type=password',{method:'POST',body:{email,password}});
         const auth=withSession(c,data);
-        // Confirm that the table is readable before enabling uploads.
-        await request(auth,'/rest/v1/quest_reports?select=session_id&limit=1',{token:auth.access});
+        // Verify the live connection BEFORE allowing the first report upload.
+        await verifyAuth(auth);
         set(auth);return sync();
     }
     async function token(c) {
@@ -127,6 +127,31 @@ window.QuestSync = (() => {
         running=(navigator.locks?.request?navigator.locks.request('english-quest-cloud-sync',work):work()).catch(e=>{notify(e.message||'Sync failed; local progress is safe.');throw e;}).finally(()=>{running=null;});
         return running;
     }
+    // A read-only / empty-RPC connection smoke test. Never sends a real
+    // report or synthetic student data. This does not prove all RLS policies.
+    async function verifyAuth(c) {
+            const privateRows=await request(c,'/rest/v1/quest_reports?select=owner,session_id&limit=1',{token:c.access});
+            if(!Array.isArray(privateRows)||privateRows.some(row=>row.owner!==c.userId))throw Error('Unexpected account data. Disconnect and review RLS.');
+            // No other account's rows should be visible. An empty table is not
+            // a complete proof of cross-account isolation; run the SQL audit too.
+            const otherRows=await request(c,'/rest/v1/quest_reports?select=session_id&owner=neq.'+encodeURIComponent(c.userId)+'&limit=1',{token:c.access});
+            if(!Array.isArray(otherRows)||otherRows.length)throw Error('Cross-account access detected. Disconnect immediately.');
+            await request(c,'/rest/v1/rpc/quest_merge_reports',{method:'POST',token:c.access,body:{reports:[]}});
+            async function denied(path,options={}) {
+                try { await request(c,path,options); }
+                catch(e) { if(e.status===401||e.status===403)return true; throw e; }
+                return false;
+            }
+            const readDenied=await denied('/rest/v1/quest_reports?select=session_id&limit=1');
+            const rpcDenied=await denied('/rest/v1/rpc/quest_merge_reports',{method:'POST',body:{reports:[]}});
+            if(!readDenied||!rpcDenied)throw Error('Anonymous access was not explicitly denied. Review database permissions before syncing.');
+            return 'Passed: signed-in read, empty merge RPC, no other-owner rows returned, anonymous read and RPC denied. Still verify RLS in SQL and test a two-device transfer.';
+    }
+    async function verifyConnection() {
+        if (running) await running;
+        const check=async()=>{let c=get();if(!c)throw Error('Connect a parent account first.');return verifyAuth(await token(c));};
+        return navigator.locks?.request ? navigator.locks.request('english-quest-cloud-sync',check) : check();
+    }
     function disconnect(){localStorage.removeItem(CONFIG);notify('Disconnected. Local reports are retained.');}
     function auto(){if(!document.hidden&&get())sync().catch(()=>{});}
     // Sync only on library/dashboard screens. Offline answers stay local;
@@ -135,5 +160,5 @@ window.QuestSync = (() => {
     window.addEventListener('online',auto);
     document.addEventListener('visibilitychange',auto);
     setInterval(auto,60000);
-    return {get,connect,disconnect,sync,backup,importFile,merge,validate,version,compare};
+    return {get,connect,disconnect,sync,verifyConnection,backup,importFile,merge,validate,version,compare};
 })();

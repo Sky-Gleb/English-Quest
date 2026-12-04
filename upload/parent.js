@@ -13,6 +13,9 @@ function element(tag, text, className) {
   if (className) node.className = className;
   return node;
 }
+// Speech matches are kept out of the normal answer/grammar metrics. The
+// recogniser can mishear even correctly pronounced words.
+function speechQuestion(q) { return q.skill === 'Audio: speech recognition' || q.skill === 'Audio: conversation recognition'; }
 function wrong(question) {
   return question.attempts.filter(attempt => attempt.correct === false).length;
 }
@@ -30,9 +33,11 @@ function date(value) {
   return new Date(value).toLocaleString();
 }
 function questionLine(q) {
+  if (speechQuestion(q)) return `${q.prompt} → ${q.expected} | ${q.outcome === 'correct' ? 'recogniser matched' : q.outcome === 'responded' ? 'participated without assessment' : q.outcome} | machine non-matches: ${wrong(q)}`;
   return `${q.prompt} → ${q.expected ?? 'ungraded preference'} | ${q.outcome} | wrong: ${wrong(q)}, hints: ${q.hints}`;
 }
 function attemptsLine(q) {
+  if (speechQuestion(q)) return q.attempts.length ? 'Recognition outcomes: ' + q.attempts.map(a=>a.answer).join(' → ') : 'No automatic speech assessment.';
   if (!q.graded) return 'Preference exercise (answer not stored).';
   return q.attempts.length ? 'Submitted: ' + q.attempts.map(a => `${a.answer} (${a.correct ? 'correct' : 'incorrect'})`).join(' → ') : 'No submitted answers.';
 }
@@ -40,7 +45,7 @@ function attemptsLine(q) {
 // Summaries count question occurrences across play-throughs, not unique questions.
 function summarize(sessions) {
   const entries = sessions.flatMap(session => session.questions.map(question => ({ session, question })));
-  const graded = entries.filter(e => e.question.graded);
+  const graded = entries.filter(e => e.question.graded && !speechQuestion(e.question));
   const topics = new Map();
   graded.forEach(({ question: q }) => {
     if (!topics.has(q.skill)) topics.set(q.skill, { skill: q.skill, seen: 0, independent: 0, correct: 0, wrong: 0, hints: 0, skipped: 0, unfinished: 0, review: 0 });
@@ -68,7 +73,8 @@ function summarize(sessions) {
       ['Hints opened (all)', entries.reduce((n, e) => n + e.question.hints, 0)],
       ['Skipped (all)', entries.filter(e => e.question.outcome === 'skipped').length],
       ['Unfinished (seen)', entries.filter(e => e.question.outcome === 'unfinished').length],
-      ['Ungraded questions seen', entries.length - graded.length]
+      ['Ungraded questions seen', entries.filter(e=>!e.question.graded).length],
+      ['Speech prompts seen (separate)', entries.filter(e=>speechQuestion(e.question)).length]
     ]
   };
 }
@@ -132,6 +138,7 @@ function textReport(sessions) {
   });
   lines.push('', 'ADAPTIVE GRAMMAR', ...QuestGrammar.progress(sessions).map(r=>`${r.rule}: ${r.status}; ${r.independent}/${r.seen} independent; ${r.wrong} wrong; ${r.hints} hints; ${r.skipped} skips`));
   lines.push('', 'ADAPTIVE VOCABULARY (selected sessions)', ...vocabularyReport(sessions));
+  lines.push('', 'AUDIO PRACTICE (machine recognition, NOT pronunciation grades)', ...QuestAudioMemory.progress(sessions).map(r=>`${r.en} — ${r.fi} | ${r.skill}; ${r.correct}/${r.seen} matched; ${r.retries} retries; ${r.skipped} skips; ${r.hints} hints`));
   lines.push('', 'Use this report to suggest what to revisit. Do not equate retries with a learning diagnosis.');
   return lines.join('\n');
 }
@@ -190,7 +197,7 @@ $('vocabFilter').addEventListener('change',renderVocabulary);
 $('filter').addEventListener('change', render);
 $('refresh').addEventListener('click', refresh);
 $('exportText').addEventListener('click', () => download(textReport(selectedRecords()), 'txt', 'text/plain;charset=utf-8'));
-$('exportJson').addEventListener('click', () => download(JSON.stringify({schema:1, exportedAt:new Date().toISOString(), sessions:selectedRecords(), grammar:QuestGrammar.progress(selectedRecords()), vocabulary:QuestVocabulary.progress(selectedRecords()).filter(row => row.recognition.seen || row.spelling.seen)}, null, 2), 'json', 'application/json'));
+$('exportJson').addEventListener('click', () => download(JSON.stringify({schema:1, exportedAt:new Date().toISOString(), sessions:selectedRecords(), audio:QuestAudioMemory.progress(selectedRecords()), grammar:QuestGrammar.progress(selectedRecords()), vocabulary:QuestVocabulary.progress(selectedRecords()).filter(row => row.recognition.seen || row.spelling.seen)}, null, 2), 'json', 'application/json'));
 $('copy').addEventListener('click', async () => {
   try { await navigator.clipboard.writeText(textReport(selectedRecords())); $('status').textContent = 'Report copied.'; }
   catch { $('status').textContent = 'Clipboard unavailable. Use Download report instead.'; }

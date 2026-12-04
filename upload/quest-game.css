@@ -1,0 +1,369 @@
+
+/* Mobile layout and game colours. */
+
+:root {
+  color-scheme:dark;
+  --bg:#182c25;
+  --panel:#273d32;
+  --edge:#476451;
+  --light:#f5f3df;
+  --muted:#c0d0bf;
+  --gold:#ffdf8a;
+  --green:#a6e583}
+* {
+  box-sizing:border-box}
+body {
+  margin:0;
+  background:linear-gradient(180deg,#223d35,#182c25 55%,#13231d);
+  color:var(--light);
+  font-family:system-ui,-apple-system,sans-serif;
+  min-height:100vh;
+  min-height:100dvh}
+button,input {
+  font:inherit}
+button {
+  cursor:pointer;
+  touch-action:manipulation;
+  min-height:48px;
+  color:var(--light);
+  background:#344e3e;
+  border:2px solid #68816b;
+  border-radius:12px;
+  padding:12px 16px;
+  font-weight:650}
+button:active {
+  transform:translateY(2px)}
+button:focus-visible,input:focus-visible {
+  outline:3px solid var(--gold);
+  outline-offset:3px}
+button.primary {
+  color:#193022;
+  background:var(--green);
+  border-color:#d1f6b6;
+  box-shadow:0 4px 0 #56894c}
+button.secondary {
+  background:transparent;
+  border-color:var(--edge);
+  color:var(--muted)}
+button[disabled] {
+  opacity:.6;
+  cursor:default}
+#app {
+  max-width:640px;
+  margin:auto;
+  padding:max(12px,env(safe-area-inset-top)) 16px max(20px,env(safe-area-inset-bottom));
+  display:flex;
+  flex-direction:column;
+  min-height:100vh;
+  min-height:100dvh}
+header {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  padding:5px 0 12px}
+.brand {
+  font-weight:900;
+  letter-spacing:1.6px;
+  color:var(--green);
+  font-size:14px}
+#full {
+  font-size:13px;
+  min-height:44px;
+  padding:6px 12px}
+#screen {
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  gap:14px}
+.card {
+  background:var(--panel);
+  border:2px solid var(--edge);
+  border-radius:20px;
+  padding:clamp(16px,4vw,27px);
+  box-shadow:0 7px 0 #0f2018}
+.scene {
+  height:110px;
+  position:relative;
+  overflow:hidden;
+  border-radius:13px;
+  background:linear-gradient(#8ac6cc 0 65%,#8cba62 65% 73%,#6b5038 73%);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:15px}
+.scene:before,.scene:after {
+  content:'';
+  position:absolute;
+  bottom:28%;
+  width:40px;
+  height:30px;
+  background:#416f42;
+  box-shadow:0 -16px #416f42,16px -16px #416f42,16px 0 #416f42,8px 26px -7px #805a3b;
+  left:8%}
+.scene:after {
+  left:auto;
+  right:9%}
+.icon {
+  font-size:52px;
+  line-height:1.2;
+  position:relative;
+  z-index:1;
+  filter:drop-shadow(0 4px 0 #0002)}
+h1,h2,p {
+  margin:0}
+h1 {
+  font-size:clamp(32px,8vw,48px);
+  line-height:1.1}
+h2 {
+  font-size:clamp(23px,6vw,32px);
+  line-height:1.2}
+.kicker {
+  color:var(--gold);
+  font-size:13px;
+  letter-spacing:1px;
+  font-weight:800;
+  text-transform:uppercase}
+.muted {
+  color:var(--muted);
+  font-size:15px;
+  line-height:1.5}
+.prompt {
+  font-size:clamp(21px,5.5vw,29px);
+  font-weight:750;
+  line-height:1.35;
+  margin:14px 0;
+  overflow-wrap:anywhere}
+.choices {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px;
+  margin-top:12px}
+.choices button {
+  font-size:18px;
+  min-height:56px}
+.stack {
+  display:grid;
+  gap:10px}
+.controls {
+  display:flex;
+  gap:10px;
+  justify-content:space-between;
+  flex-wrap:wrap}
+.controls button {
+  flex:1}
+.feedback {
+  color:var(--green);
+  line-height:1.5;
+  min-height:24px;
+  margin-top:12px}
+.hint {
+  border-left:4px solid var(--gold);
+  padding:10px 12px;
+  background:#20372b;
+  color:#ffe7a9;
+  line-height:1.5;
+  margin-top:12px;
+  border-radius:5px}
+.path {
+  display:flex;
+  gap:6px}
+.path span {
+  flex:1;
+  height:8px;
+  background:#3e5947;
+  border-radius:3px}
+.path .done {
+  background:#80b86d}
+.path .active {
+  background:var(--gold)}
+.row {
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  align-items:center}
+.word {
+  font-size:34px;
+  letter-spacing:2px;
+  font-weight:800;
+  text-align:center;
+  padding:15px;
+  background:#172b22;
+  border-radius:10px;
+  margin:12px 0}
+input {
+  width:100%;
+  padding:14px;
+  color:var(--light);
+  background:#14271e;
+  border:2px solid #68816b;
+  border-radius:10px;
+  font-size:23px;
+  margin:10px 0}
+input::placeholder {
+  color:#a1b3a5}
+.story {
+  background:#192d24;
+  padding:15px;
+  border-radius:10px;
+  line-height:1.6;
+  font-size:19px;
+  margin-top:12px}
+.big {
+  font-size:20px;
+  padding:16px}
+.selected {
+  border-color:var(--gold);
+  background:#455641}
+.footer-note {
+  text-align:center;
+  color:var(--muted);
+  font-size:12px;
+  margin:12px 0 0}
+.finish {
+  font-size:72px;
+  text-align:center}
+.hide {
+  display:none!important}
+@media(max-height:530px) and (orientation:landscape) {
+  #screen {
+  justify-content:flex-start}
+.scene {
+  height:65px}
+}
+@media(prefers-reduced-motion:reduce) {
+  * {
+  scroll-behavior:auto!important;
+  transition:none!important}
+}
+
+
+.spell-answer {
+  min-height:54px;
+  padding:10px 12px;
+  border:2px solid #68816b;
+  background:#14271e;
+  border-radius:10px;
+  font-size:clamp(22px,6vw,29px);
+  font-weight:750;
+  letter-spacing:2px;
+  overflow-wrap:anywhere;
+  display:flex;
+  align-items:center;
+  margin:8px 0 10px}
+.spell-answer:empty:before {
+  content:'Valitse kirjaimia';
+  font-size:15px;
+  letter-spacing:0;
+  font-weight:400;
+  color:#a1b3a5}
+.keyboard {
+  display:grid;
+  grid-template-columns:repeat(7,minmax(0,1fr));
+  gap:5px;
+  margin:8px 0}
+.keyboard button {
+  min-width:0;
+  min-height:44px;
+  padding:4px 0;
+  font-size:21px;
+  border-radius:8px}
+.keyboard-tools {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:6px;
+  margin:6px 0 10px}
+.keyboard-tools button {
+  min-width:0;
+  padding:7px 4px;
+  min-height:44px;
+  font-size:14px}
+.spell-check {
+  width:100%;
+  min-height:48px}
+.spell-card .word {
+  font-size:29px;
+  padding:8px;
+  margin:8px 0}
+.spell-card .prompt {
+  margin:8px 0}
+.spell-card .feedback {
+  margin-top:8px}
+.spell-card {
+  padding:clamp(12px,3vw,20px)}
+@media(max-width:360px) {
+  .keyboard {
+  gap:4px}
+.keyboard button {
+  font-size:19px}
+.spell-card {
+  padding:10px}
+}
+
+.library-link {
+  color:var(--green);
+  font-size:13px;
+  font-weight:700;
+  text-decoration:none;
+  padding:10px 0;
+  display:inline-block}
+ .header-left {
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start}
+
+.tile-bank {
+  display:flex;
+  flex-wrap:wrap;
+  gap:7px;
+  margin:12px 0}
+.tile-bank button {
+  flex:1 0 auto;
+  padding:10px 12px}
+.sentence {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:6px;
+  min-height:60px;
+  background:#172b22;
+  border:2px solid #68816b;
+  border-radius:10px;
+  padding:8px;
+  margin:10px 0}
+.sentence button {
+  min-height:42px;
+  padding:7px 10px}
+.sentence:empty:before {
+  content:'Valitse sanat';
+  color:#a1b3a5;
+  font-size:15px}
+.reference {
+  background:#20372b;
+  border-radius:8px;
+  padding:9px 12px;
+  color:#d4e5cf;
+  font-size:14px;
+  line-height:1.45;
+  margin:10px 0}
+.scene.mine {
+  background:linear-gradient(#26324d 0 60%,#57515d 60% 75%,#37343f 75%)}
+.scene.portal {
+  background:linear-gradient(#493864 0 65%,#75608a 65% 75%,#393049 75%)}
+.scene.robot {
+  background:linear-gradient(#688b95 0 65%,#667c81 65% 75%,#3c4b50 75%)}
+.choices.long {
+  grid-template-columns:1fr}
+.word {
+  overflow-wrap:anywhere}
+.controls {
+  margin-top:4px}
+
+
+
+/* New adventure palettes. The questions themselves stay picture-free. */
+.scene.forest {background:linear-gradient(#8ac6cc 0 62%,#659347 62% 74%,#51402e 74%)}
+.scene.space {background:linear-gradient(#202944 0 62%,#615d82 62% 74%,#373447 74%)}
+.scene.arcade {background:linear-gradient(#493864 0 62%,#526fb0 62% 74%,#282a51 74%)}
+.scene.water {background:linear-gradient(#83bed7 0 62%,#448ca6 62% 74%,#285d76 74%)}
