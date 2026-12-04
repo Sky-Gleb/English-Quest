@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="fi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#182c25">
+  <title>English Quest – The Animal Rescue</title>
+  <!-- Shared appearance; update once to change all new lessons. -->
+  <link rel="stylesheet" href="quest-game.css?v=1">
+</head>
+<body>
+  <main id="app">
+    <header>
+      <div class="header-left"><span class="brand">▦ ENGLISH QUEST</span>
+        <a class="library-link" href="./index.html">← Seikkailut</a></div>
+      <button id="full" class="secondary" type="button">⛶ Koko näyttö</button>
+    </header>
+    <div id="screen"></div>
+    <p class="footer-note" id="note">Oma tahti • Vihjeitä saa käyttää • Ei pisteitä</p>
+  </main>
+  <!-- Existing v4 tracker: no server, accounts or network transmission. -->
+  <script src="tracking.js?v=4"></script>
+  <script>
+    // LESSON CONTENT: edit this object to change exercises.
+    // choice: options and answer; tiles: word bank and ordered answer;
+    // spell: lowercase English answer. Each skill appears in parent reports.
+    // Keep id stable so reports stay associated with the right lesson.
+    const L = {
+  "id": "lesson-07",
+  "title": "The Animal Rescue",
+  "description": "Lemmikit, verbit ja can/can’t.",
+  "icon": "🐾",
+  "minutes": 20,
+  "theme": "forest",
+  "scene": [
+    "🐾"
+  ],
+  "intro": "Eläimet tarvitsevat apua. Selvitä, mitä ne osaavat tehdä.",
+  "missions": [
+    {
+      "title": "Word chest",
+      "desc": "Lue englanninkielinen sana ja valitse oikea suomennos.",
+      "questions": [
+        {
+          "type": "choice",
+          "prompt": "Dog",
+          "answer": "koira",
+          "options": [
+            "lintu",
+            "koira",
+            "kala"
+          ],
+          "hint": "Dog = koira.",
+          "skill": "Vocabulary: Pets and abilities"
+        },
+        {
+          "type": "choice",
+          "prompt": "Cat",
+          "answer": "kissa",
+          "options": [
+            "lintu",
+            "kissa",
+            "koira"
+          ],
+          "hint": "Cat = kissa.",
+          "skill": "Vocabulary: Pets and abilities"
+        },
+        {
+          "type": "choice",
+          "prompt": "Rabbit",
+          "answer": "kani",
+          "options": [
+            "kala",
+            "koira",
+            "kani"
+          ],
+          "hint": "Rabbit = kani.",
+          "skill": "Vocabulary: Pets and abilities"
+        },
+        {
+          "type": "choice",
+          "prompt": "Bird",
+          "answer": "lintu",
+          "options": [
+            "kissa",
+            "kani",
+            "lintu"
+          ],
+          "hint": "Bird = lintu.",
+          "skill": "Vocabulary: Pets and abilities"
+        },
+        {
+          "type": "choice",
+          "prompt": "Fish",
+          "answer": "kala",
+          "options": [
+            "kani",
+            "kala",
+            "koira"
+          ],
+          "hint": "Fish = kala.",
+          "skill": "Vocabulary: Pets and abilities"
+        }
+      ],
+      "story": null,
+      "ref": null
+    },
+    {
+      "title": "Grammar gate",
+      "desc": "Valitse oikea vaihtoehto.",
+      "questions": [
+        {
+          "type": "choice",
+          "prompt": "A bird ___ fly. (osaa)",
+          "answer": "can",
+          "options": [
+            "can't",
+            "is",
+            "can"
+          ],
+          "skill": "Ability: can/can’t",
+          "hint": "Can = osaa."
+        },
+        {
+          "type": "choice",
+          "prompt": "A fish ___ fly. (ei osaa)",
+          "answer": "can't",
+          "options": [
+            "can",
+            "are",
+            "can't"
+          ],
+          "skill": "Ability: can/can’t",
+          "hint": "Can't = ei osaa."
+        },
+        {
+          "type": "choice",
+          "prompt": "I can ___. (uida)",
+          "answer": "swim",
+          "options": [
+            "swims",
+            "swim",
+            "swimming"
+          ],
+          "skill": "Ability: can + verb",
+          "hint": "Can + verbin perusmuoto."
+        },
+        {
+          "type": "choice",
+          "prompt": "___ you run? (Osaatko?)",
+          "answer": "Can",
+          "options": [
+            "Is",
+            "Can",
+            "Am"
+          ],
+          "skill": "Questions: can",
+          "hint": "Can you = osaatko?"
+        },
+        {
+          "type": "choice",
+          "prompt": "Yes, I ___. (osaan)",
+          "answer": "can",
+          "options": [
+            "am",
+            "can",
+            "can't"
+          ],
+          "skill": "Questions: can",
+          "hint": "Yes, I can."
+        }
+      ],
+      "story": null,
+      "ref": "can = osata • can’t = ei osaa • Can you…? = Osaatko?"
+    },
+    {
+      "title": "Build the bridge",
+      "desc": "Kokoa englanninkielinen lause sanapainikkeilla.",
+      "questions": [
+        {
+          "type": "tiles",
+          "prompt": "Minä osaan uida.",
+          "answer": "I can swim",
+          "tiles": [
+            "swim",
+            "I",
+            "can"
+          ],
+          "hint": "I can swim.",
+          "skill": "Sentence order: can"
+        },
+        {
+          "type": "tiles",
+          "prompt": "Kissa ei osaa lentää.",
+          "answer": "The cat can't fly",
+          "tiles": [
+            "can't",
+            "fly",
+            "cat",
+            "The"
+          ],
+          "hint": "The cat can't fly.",
+          "skill": "Sentence order: can’t"
+        },
+        {
+          "type": "tiles",
+          "prompt": "Osaatko juosta?",
+          "answer": "Can you run",
+          "tiles": [
+            "you",
+            "run",
+            "Can"
+          ],
+          "hint": "Can you run?",
+          "skill": "Sentence order: can questions"
+        },
+        {
+          "type": "tiles",
+          "prompt": "He ovat nopeita.",
+          "answer": "They are fast",
+          "tiles": [
+            "are",
+            "fast",
+            "They"
+          ],
+          "hint": "They are fast.",
+          "skill": "Sentence order: they are"
+        }
+      ],
+      "story": null,
+      "ref": null
+    },
+    {
+      "title": "Secret words",
+      "desc": "Katso sanaa, piilota se ja kokoa se muistista kirjainpainikkeilla.",
+      "questions": [
+        {
+          "type": "spell",
+          "prompt": "koira",
+          "answer": "dog",
+          "hint": "Sana on dog. Saat katsoa uudelleen.",
+          "skill": "Spelling"
+        },
+        {
+          "type": "spell",
+          "prompt": "lintu",
+          "answer": "bird",
+          "hint": "Sana on bird. Saat katsoa uudelleen.",
+          "skill": "Spelling"
+        },
+        {
+          "type": "spell",
+          "prompt": "uida",
+          "answer": "swim",
+          "hint": "Sana on swim. Saat katsoa uudelleen.",
+          "skill": "Spelling"
+        },
+        {
+          "type": "spell",
+          "prompt": "juosta",
+          "answer": "run",
+          "hint": "Sana on run. Saat katsoa uudelleen.",
+          "skill": "Spelling"
+        },
+        {
+          "type": "spell",
+          "prompt": "he",
+          "answer": "they",
+          "hint": "Sana on they. Saat katsoa uudelleen.",
+          "skill": "Spelling"
+        }
+      ],
+      "story": null,
+      "ref": null
+    },
+    {
+      "title": "Adventure story",
+      "desc": "Lue tarina ja valitse oikein tai väärin.",
+      "questions": [
+        {
+          "type": "choice",
+          "prompt": "Koira osaa juosta.",
+          "answer": "Oikein",
+          "options": [
+            "Oikein",
+            "Väärin"
+          ],
+          "hint": "The dog can run.",
+          "skill": "Reading comprehension"
+        },
+        {
+          "type": "choice",
+          "prompt": "Kani osaa lentää.",
+          "answer": "Väärin",
+          "options": [
+            "Oikein",
+            "Väärin"
+          ],
+          "hint": "It can’t fly.",
+          "skill": "Reading comprehension"
+        },
+        {
+          "type": "choice",
+          "prompt": "Kala osaa uida.",
+          "answer": "Oikein",
+          "options": [
+            "Oikein",
+            "Väärin"
+          ],
+          "hint": "The fish can swim.",
+          "skill": "Reading comprehension"
+        }
+      ],
+      "story": [
+        "The dog can run.",
+        "The bird can fly.",
+        "The rabbit can jump, but it can’t fly.",
+        "The fish can swim."
+      ],
+      "ref": null
+    }
+  ]
+};
+  </script>
+  <!-- Shared engine reads L and draws the adventure. -->
+  <script src="quest-game.js?v=1"></script>
+</body>
+</html>

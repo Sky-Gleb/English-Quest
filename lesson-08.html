@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="fi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#182c25">
+  <title>English Quest – The Clock Tower</title>
+  <!-- Shared appearance; update once to change all new lessons. -->
+  <link rel="stylesheet" href="quest-game.css?v=1">
+</head>
+<body>
+  <main id="app">
+    <header>
+      <div class="header-left"><span class="brand">▦ ENGLISH QUEST</span>
+        <a class="library-link" href="./index.html">← Seikkailut</a></div>
+      <button id="full" class="secondary" type="button">⛶ Koko näyttö</button>
+    </header>
+    <div id="screen"></div>
+    <p class="footer-note" id="note">Oma tahti • Vihjeitä saa käyttää • Ei pisteitä</p>
+  </main>
+  <!-- Existing v4 tracker: no server, accounts or network transmission. -->
+  <script src="tracking.js?v=4"></script>
+  <script>
+    // LESSON CONTENT: edit this object to change exercises.
+    // choice: options and answer; tiles: word bank and ordered answer;
+    // spell: lowercase English answer. Each skill appears in parent reports.
+    // Keep id stable so reports stay associated with the right lesson.
+    const L = {
+  "id": "lesson-08",
+  "title": "The Clock Tower",
+  "description": "Kellonajat, verbit ja can-kertaus.",
+  "icon": "🕰️",
+  "minutes": 20,
+  "theme": "portal",
+  "scene": [
+    "🕰️"
+  ],
+  "intro": "Kellotorni on pysähtynyt. Auta kyläläisiä löytämään oikeat kellonajat.",
+  "missions": [
+    {
+      "title": "Word chest",
+      "desc": "Lue englanninkielinen sana ja valitse oikea suomennos.",
+      "questions": [
+        {
+          "type": "choice",
+          "prompt": "Morning",
+          "answer": "aamu",
+          "options": [
+            "kello",
+            "nukkua",
+            "aamu"
+          ],
+          "hint": "Morning = aamu.",
+          "skill": "Vocabulary: Time and activities"
+        },
+        {
+          "type": "choice",
+          "prompt": "Evening",
+          "answer": "ilta",
+          "options": [
+            "kello",
+            "ilta",
+            "lukea"
+          ],
+          "hint": "Evening = ilta.",
+          "skill": "Vocabulary: Time and activities"
+        },
+        {
+          "type": "choice",
+          "prompt": "Clock",
+          "answer": "kello",
+          "options": [
+            "kello",
+            "ilta",
+            "aamu"
+          ],
+          "hint": "Clock = kello.",
+          "skill": "Vocabulary: Time and activities"
+        },
+        {
+          "type": "choice",
+          "prompt": "Sleep",
+          "answer": "nukkua",
+          "options": [
+            "kello",
+            "nukkua",
+            "lukea"
+          ],
+          "hint": "Sleep = nukkua.",
+          "skill": "Vocabulary: Time and activities"
+        },
+        {
+          "type": "choice",
+          "prompt": "Read",
+          "answer": "lukea",
+          "options": [
+            "ilta",
+            "lukea",
+            "nukkua"
+          ],
+          "hint": "Read = lukea.",
+          "skill": "Vocabulary: Time and activities"
+        }
+      ],
+      "story": null,
+      "ref": null
+    },
+    {
+      "title": "Grammar gate",
+      "desc": "Valitse oikea vaihtoehto.",
+      "questions": [
+        {
+          "type": "choice",
+          "prompt": "It is ___ o’clock. (kello 7.00)",
+          "answer": "seven",
+          "options": [
+            "six",
+            "seven",
+            "eight"
+          ],
+          "skill": "Time: o’clock",
+          "hint": "Seven = seitsemän."
+        },
+        {
+          "type": "choice",
+          "prompt": "It is ___ past eight. (8.30)",
+          "answer": "half",
+          "options": [
+            "half",
+            "ten",
+            "two"
+          ],
+          "skill": "Time: half past",
+          "hint": "Half past eight = puoli yhdeksän."
+        },
+        {
+          "type": "choice",
+          "prompt": "I ___ read. (osaan)",
+          "answer": "can",
+          "options": [
+            "am",
+            "is",
+            "can"
+          ],
+          "skill": "Ability: can/can’t",
+          "hint": "Can read = osaan lukea."
+        },
+        {
+          "type": "choice",
+          "prompt": "___ time is it?",
+          "answer": "What",
+          "options": [
+            "Whose",
+            "Where",
+            "What"
+          ],
+          "skill": "Questions: what",
+          "hint": "What time is it? = Paljonko kello on?"
+        },
+        {
+          "type": "choice",
+          "prompt": "They ___ tired.",
+          "answer": "are",
+          "options": [
+            "am",
+            "are",
+            "is"
+          ],
+          "skill": "Grammar: am/is/are",
+          "hint": "They are."
+        }
+      ],
+      "story": null,
+      "ref": "seven o’clock = 7.00 • half past eight = 8.30"
+    },
+    {
+      "title": "Build the bridge",
+      "desc": "Kokoa englanninkielinen lause sanapainikkeilla.",
+      "questions": [
+        {
+          "type": "tiles",
+          "prompt": "Kello on seitsemän.",
+          "answer": "It is seven o’clock",
+          "tiles": [
+            "It",
+            "seven",
+            "is",
+            "o’clock"
+          ],
+          "hint": "It is seven o’clock.",
+          "skill": "Sentence order: time"
+        },
+        {
+          "type": "tiles",
+          "prompt": "Paljonko kello on?",
+          "answer": "What time is it",
+          "tiles": [
+            "it",
+            "What",
+            "time",
+            "is"
+          ],
+          "hint": "What time is it?",
+          "skill": "Sentence order: question words"
+        },
+        {
+          "type": "tiles",
+          "prompt": "Osaatko lukea?",
+          "answer": "Can you read",
+          "tiles": [
+            "you",
+            "read",
+            "Can"
+          ],
+          "hint": "Can you read?",
+          "skill": "Sentence order: can questions"
+        },
+        {
+          "type": "tiles",
+          "prompt": "Minä olen väsynyt.",
+          "answer": "I am tired",
+          "tiles": [
+            "I",
+            "tired",
+            "am"
+          ],
+          "hint": "I am tired.",
+          "skill": "Sentence order: I am"
+        }
+      ],
+      "story": null,
+      "ref": null
+    },
+    {
+      "title": "Secret words",
+      "desc": "Katso sanaa, piilota se ja kokoa se muistista kirjainpainikkeilla.",
+      "questions": [
+        {
+          "type": "spell",
+          "prompt": "aamu",
+          "answer": "morning",
+          "hint": "Sana on morning. Saat katsoa uudelleen.",
+          "skill": "Spelling"
+        },
+        {
+          "type": "spell",
+          "prompt": "ilta",
+          "answer": "evening",
+          "hint": "Sana on evening. Saat katsoa uudelleen.",
+          "skill": "Spelling"
+        },
+        {
+          "type": "spell",
+          "prompt": "lukea",
+          "answer": "read",
+          "hint": "Sana on read. Saat katsoa uudelleen.",
+          "skill": "Spelling"
+        },
+        {
+          "type": "spell",
+          "prompt": "väsynyt",
+          "answer": "tired",
+          "hint": "Sana on tired. Saat katsoa uudelleen.",
+          "skill": "Spelling"
+        },
+        {
+          "type": "spell",
+          "prompt": "kello",
+          "answer": "clock",
+          "hint": "Sana on clock. Saat katsoa uudelleen.",
+          "skill": "Spelling"
+        }
+      ],
+      "story": null,
+      "ref": null
+    },
+    {
+      "title": "Adventure story",
+      "desc": "Lue tarina ja valitse oikein tai väärin.",
+      "questions": [
+        {
+          "type": "choice",
+          "prompt": "Aluksi kello on seitsemän.",
+          "answer": "Oikein",
+          "options": [
+            "Oikein",
+            "Väärin"
+          ],
+          "hint": "It is seven o’clock.",
+          "skill": "Reading comprehension"
+        },
+        {
+          "type": "choice",
+          "prompt": "Alex on väsynyt.",
+          "answer": "Oikein",
+          "options": [
+            "Oikein",
+            "Väärin"
+          ],
+          "hint": "Alex is tired.",
+          "skill": "Reading comprehension"
+        },
+        {
+          "type": "choice",
+          "prompt": "Lopuksi kello on yhdeksän.",
+          "answer": "Väärin",
+          "options": [
+            "Oikein",
+            "Väärin"
+          ],
+          "hint": "It is half past eight now.",
+          "skill": "Reading comprehension"
+        }
+      ],
+      "story": [
+        "It is seven o’clock.",
+        "Alex is tired.",
+        "Steve can read.",
+        "It is half past eight now."
+      ],
+      "ref": null
+    }
+  ]
+};
+  </script>
+  <!-- Shared engine reads L and draws the adventure. -->
+  <script src="quest-game.js?v=1"></script>
+</body>
+</html>

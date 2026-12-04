@@ -36,6 +36,150 @@
       "minutes": 20,
       "file": "lesson-04.html",
       "revision": 2
+    },
+    {
+      "id": "lesson-05",
+      "title": "The Village Café",
+      "description": "Ruokasanat, mieltymykset ja kysymykset.",
+      "icon": "🍞",
+      "minutes": 20,
+      "file": "lesson-05.html",
+      "revision": 1
+    },
+    {
+      "id": "lesson-06",
+      "title": "The Missing Backpack",
+      "description": "Omistussanat, kenen ja a/an.",
+      "icon": "🎒",
+      "minutes": 20,
+      "file": "lesson-06.html",
+      "revision": 1
+    },
+    {
+      "id": "lesson-07",
+      "title": "The Animal Rescue",
+      "description": "Lemmikit, verbit ja can/can’t.",
+      "icon": "🐾",
+      "minutes": 20,
+      "file": "lesson-07.html",
+      "revision": 1
+    },
+    {
+      "id": "lesson-08",
+      "title": "The Clock Tower",
+      "description": "Kellonajat, verbit ja can-kertaus.",
+      "icon": "🕰️",
+      "minutes": 20,
+      "file": "lesson-08.html",
+      "revision": 1
+    },
+    {
+      "id": "lesson-09",
+      "title": "The Forest Rules",
+      "description": "Luonto, käskyt, kiellot ja kehotukset.",
+      "icon": "🌳",
+      "minutes": 20,
+      "file": "lesson-09.html",
+      "revision": 1
+    },
+    {
+      "id": "lesson-10",
+      "title": "The Hidden Fox",
+      "description": "Metsän eläimet, where ja paikan ilmaukset.",
+      "icon": "🦊",
+      "minutes": 20,
+      "file": "lesson-10.html",
+      "revision": 1
+    },
+    {
+      "id": "lesson-11",
+      "title": "The Woodland Challenge",
+      "description": "Eläimet, can, käskyt ja sijainti.",
+      "icon": "🏕️",
+      "minutes": 20,
+      "file": "lesson-11.html",
+      "revision": 1
+    },
+    {
+      "id": "lesson-12",
+      "title": "The Dream House",
+      "description": "Huoneet, huonekalut ja have.",
+      "icon": "🏠",
+      "minutes": 20,
+      "file": "lesson-12.html",
+      "revision": 1
+    },
+    {
+      "id": "lesson-13",
+      "title": "The Empty Room",
+      "description": "Huonekalut ja don’t have.",
+      "icon": "🛋️",
+      "minutes": 20,
+      "file": "lesson-13.html",
+      "revision": 1
+    },
+    {
+      "id": "lesson-14",
+      "title": "The Charger Quest",
+      "description": "Tietokonesanat ja Do you have?",
+      "icon": "🔌",
+      "minutes": 20,
+      "file": "lesson-14.html",
+      "revision": 1
+    },
+    {
+      "id": "lesson-15",
+      "title": "The Moon Station",
+      "description": "Kulkuneuvot, paikat ja kysymyssanat.",
+      "icon": "🚀",
+      "minutes": 20,
+      "file": "lesson-15.html",
+      "revision": 1
+    },
+    {
+      "id": "lesson-16",
+      "title": "The Map of Mysteries",
+      "description": "Paikat, where, what, who ja whose.",
+      "icon": "🗺️",
+      "minutes": 20,
+      "file": "lesson-16.html",
+      "revision": 1
+    },
+    {
+      "id": "lesson-17",
+      "title": "The Family Festival",
+      "description": "Perhe, am/is/are, omistaminen ja monikko.",
+      "icon": "🎪",
+      "minutes": 20,
+      "file": "lesson-17.html",
+      "revision": 1
+    },
+    {
+      "id": "lesson-18",
+      "title": "The Potion Kitchen",
+      "description": "Ruoka, a/an, monikko ja like.",
+      "icon": "🧪",
+      "minutes": 20,
+      "file": "lesson-18.html",
+      "revision": 1
+    },
+    {
+      "id": "lesson-19",
+      "title": "The Mystery Arcade",
+      "description": "Koulu, tietokoneet, kysymykset ja kielteiset lauseet.",
+      "icon": "🎮",
+      "minutes": 20,
+      "file": "lesson-19.html",
+      "revision": 1
+    },
+    {
+      "id": "lesson-20",
+      "title": "The Great Quest",
+      "description": "Kaikkien aiempien taitojen kertaus.",
+      "icon": "🏆",
+      "minutes": 20,
+      "file": "lesson-20.html",
+      "revision": 1
     }
   ]
 }

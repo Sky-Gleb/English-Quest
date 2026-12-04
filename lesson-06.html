@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="fi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#182c25">
+  <title>English Quest – The Missing Backpack</title>
+  <!-- Shared appearance; update once to change all new lessons. -->
+  <link rel="stylesheet" href="quest-game.css?v=1">
+</head>
+<body>
+  <main id="app">
+    <header>
+      <div class="header-left"><span class="brand">▦ ENGLISH QUEST</span>
+        <a class="library-link" href="./index.html">← Seikkailut</a></div>
+      <button id="full" class="secondary" type="button">⛶ Koko näyttö</button>
+    </header>
+    <div id="screen"></div>
+    <p class="footer-note" id="note">Oma tahti • Vihjeitä saa käyttää • Ei pisteitä</p>
+  </main>
+  <!-- Existing v4 tracker: no server, accounts or network transmission. -->
+  <script src="tracking.js?v=4"></script>
+  <script>
+    // LESSON CONTENT: edit this object to change exercises.
+    // choice: options and answer; tiles: word bank and ordered answer;
+    // spell: lowercase English answer. Each skill appears in parent reports.
+    // Keep id stable so reports stay associated with the right lesson.
+    const L = {
+  "id": "lesson-06",
+  "title": "The Missing Backpack",
+  "description": "Omistussanat, kenen ja a/an.",
+  "icon": "🎒",
+  "minutes": 20,
+  "theme": "arcade",
+  "scene": [
+    "🎒"
+  ],
+  "intro": "Koulun reppu on kadonnut. Selvitä, kenelle tavarat kuuluvat.",
+  "missions": [
+    {
+      "title": "Word chest",
+      "desc": "Lue englanninkielinen sana ja valitse oikea suomennos.",
+      "questions": [
+        {
+          "type": "choice",
+          "prompt": "Bag",
+          "answer": "laukku",
+          "options": [
+            "laukku",
+            "viivain",
+            "pyyhekumi"
+          ],
+          "hint": "Bag = laukku.",
+          "skill": "Vocabulary: Ownership"
+        },
+        {
+          "type": "choice",
+          "prompt": "Pencil",
+          "answer": "lyijykynä",
+          "options": [
+            "pyyhekumi",
+            "laukku",
+            "lyijykynä"
+          ],
+          "hint": "Pencil = lyijykynä.",
+          "skill": "Vocabulary: Ownership"
+        },
+        {
+          "type": "choice",
+          "prompt": "Book",
+          "answer": "kirja",
+          "options": [
+            "lyijykynä",
+            "pyyhekumi",
+            "kirja"
+          ],
+          "hint": "Book = kirja.",
+          "skill": "Vocabulary: Ownership"
+        },
+        {
+          "type": "choice",
+          "prompt": "Ruler",
+          "answer": "viivain",
+          "options": [
+            "viivain",
+            "laukku",
+            "pyyhekumi"
+          ],
+          "hint": "Ruler = viivain.",
+          "skill": "Vocabulary: Ownership"
+        },
+        {
+          "type": "choice",
+          "prompt": "Eraser",
+          "answer": "pyyhekumi",
+          "options": [
+            "pyyhekumi",
+            "viivain",
+            "laukku"
+          ],
+          "hint": "Eraser = pyyhekumi.",
+          "skill": "Vocabulary: Ownership"
+        }
+      ],
+      "story": null,
+      "ref": null
+    },
+    {
+      "title": "Grammar gate",
+      "desc": "Valitse oikea vaihtoehto.",
+      "questions": [
+        {
+          "type": "choice",
+          "prompt": "This is ___ bag. (minun)",
+          "answer": "my",
+          "options": [
+            "they",
+            "your",
+            "my"
+          ],
+          "skill": "Possessives: my/your",
+          "hint": "My = minun."
+        },
+        {
+          "type": "choice",
+          "prompt": "This is ___ book. (sinun)",
+          "answer": "your",
+          "options": [
+            "your",
+            "my",
+            "you"
+          ],
+          "skill": "Possessives: my/your",
+          "hint": "Your = sinun."
+        },
+        {
+          "type": "choice",
+          "prompt": "___ pencil is this? (Kenen?)",
+          "answer": "Whose",
+          "options": [
+            "Where",
+            "Whose",
+            "Who"
+          ],
+          "skill": "Questions: whose",
+          "hint": "Whose = kenen."
+        },
+        {
+          "type": "choice",
+          "prompt": "This is ___ ruler. (Steven)",
+          "answer": "Steve’s",
+          "options": [
+            "Steves",
+            "Steve’s",
+            "Steve"
+          ],
+          "skill": "Possessives: apostrophe s",
+          "hint": "Steve’s = Steven."
+        },
+        {
+          "type": "choice",
+          "prompt": "One: erasers",
+          "answer": "an eraser",
+          "options": [
+            "an eraser",
+            "erasers",
+            "a eraser"
+          ],
+          "skill": "Articles: a/an",
+          "hint": "An ennen vokaaliäännettä."
+        }
+      ],
+      "story": null,
+      "ref": "my = minun • your = sinun • Whose? = Kenen? • Steve’s = Steven"
+    },
+    {
+      "title": "Build the bridge",
+      "desc": "Kokoa englanninkielinen lause sanapainikkeilla.",
+      "questions": [
+        {
+          "type": "tiles",
+          "prompt": "Tämä on minun kirjani.",
+          "answer": "This is my book",
+          "tiles": [
+            "is",
+            "my",
+            "book",
+            "This"
+          ],
+          "hint": "This is my book.",
+          "skill": "Sentence order: my/your"
+        },
+        {
+          "type": "tiles",
+          "prompt": "Kenen laukku tämä on?",
+          "answer": "Whose bag is this",
+          "tiles": [
+            "is",
+            "this",
+            "bag",
+            "Whose"
+          ],
+          "hint": "Whose bag is this?",
+          "skill": "Sentence order: whose"
+        },
+        {
+          "type": "tiles",
+          "prompt": "Tämä on Alexin kynä.",
+          "answer": "This is Alex’s pencil",
+          "tiles": [
+            "pencil",
+            "Alex’s",
+            "is",
+            "This"
+          ],
+          "hint": "This is Alex’s pencil.",
+          "skill": "Sentence order: possession"
+        },
+        {
+          "type": "tiles",
+          "prompt": "Nämä ovat minun kirjani.",
+          "answer": "These are my books",
+          "tiles": [
+            "are",
+            "books",
+            "These",
+            "my"
+          ],
+          "hint": "These are my books.",
+          "skill": "Sentence order: plural subject + are"
+        }
+      ],
+      "story": null,
+      "ref": null
+    },
+    {
+      "title": "Secret words",
+      "desc": "Katso sanaa, piilota se ja kokoa se muistista kirjainpainikkeilla.",
+      "questions": [
+        {
+          "type": "spell",
+          "prompt": "kirja",
+          "answer": "book",
+          "hint": "Sana on book. Saat katsoa uudelleen.",
+          "skill": "Spelling"
+        },
+        {
+          "type": "spell",
+          "prompt": "kenen",
+          "answer": "whose",
+          "hint": "Sana on whose. Saat katsoa uudelleen.",
+          "skill": "Spelling"
+        },
+        {
+          "type": "spell",
+          "prompt": "tämä",
+          "answer": "this",
+          "hint": "Sana on this. Saat katsoa uudelleen.",
+          "skill": "Spelling"
+        },
+        {
+          "type": "spell",
+          "prompt": "veli",
+          "answer": "brother",
+          "hint": "Sana on brother. Saat katsoa uudelleen.",
+          "skill": "Spelling"
+        },
+        {
+          "type": "spell",
+          "prompt": "laukku",
+          "answer": "bag",
+          "hint": "Sana on bag. Saat katsoa uudelleen.",
+          "skill": "Spelling"
+        }
+      ],
+      "story": null,
+      "ref": null
+    },
+    {
+      "title": "Adventure story",
+      "desc": "Lue tarina ja valitse oikein tai väärin.",
+      "questions": [
+        {
+          "type": "choice",
+          "prompt": "Steven laukku on sininen.",
+          "answer": "Oikein",
+          "options": [
+            "Oikein",
+            "Väärin"
+          ],
+          "hint": "Steve has a blue bag.",
+          "skill": "Reading comprehension"
+        },
+        {
+          "type": "choice",
+          "prompt": "Kirja on Steven.",
+          "answer": "Väärin",
+          "options": [
+            "Oikein",
+            "Väärin"
+          ],
+          "hint": "This is Alex’s book.",
+          "skill": "Reading comprehension"
+        },
+        {
+          "type": "choice",
+          "prompt": "Alex ja Steve ovat iloisia.",
+          "answer": "Oikein",
+          "options": [
+            "Oikein",
+            "Väärin"
+          ],
+          "hint": "Alex and Steve are happy.",
+          "skill": "Reading comprehension"
+        }
+      ],
+      "story": [
+        "Steve has a blue bag.",
+        "This is Alex’s book.",
+        "The red pencil is Steve’s.",
+        "Alex and Steve are happy."
+      ],
+      "ref": null
+    }
+  ]
+};
+  </script>
+  <!-- Shared engine reads L and draws the adventure. -->
+  <script src="quest-game.js?v=1"></script>
+</body>
+</html>

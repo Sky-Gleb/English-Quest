@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="fi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#182c25">
+  <title>English Quest – The Great Quest</title>
+  <!-- Shared appearance; update once to change all new lessons. -->
+  <link rel="stylesheet" href="quest-game.css?v=1">
+</head>
+<body>
+  <main id="app">
+    <header>
+      <div class="header-left"><span class="brand">▦ ENGLISH QUEST</span>
+        <a class="library-link" href="./index.html">← Seikkailut</a></div>
+      <button id="full" class="secondary" type="button">⛶ Koko näyttö</button>
+    </header>
+    <div id="screen"></div>
+    <p class="footer-note" id="note">Oma tahti • Vihjeitä saa käyttää • Ei pisteitä</p>
+  </main>
+  <!-- Existing v4 tracker: no server, accounts or network transmission. -->
+  <script src="tracking.js?v=4"></script>
+  <script>
+    // LESSON CONTENT: edit this object to change exercises.
+    // choice: options and answer; tiles: word bank and ordered answer;
+    // spell: lowercase English answer. Each skill appears in parent reports.
+    // Keep id stable so reports stay associated with the right lesson.
+    const L = {
+  "id": "lesson-20",
+  "title": "The Great Quest",
+  "description": "Kaikkien aiempien taitojen kertaus.",
+  "icon": "🏆",
+  "minutes": 20,
+  "theme": "space",
+  "scene": [
+    "🏆"
+  ],
+  "intro": "Viimeinen portti odottaa. Käytä tuttuja taitoja ja etene omassa tahdissasi.",
+  "missions": [
+    {
+      "title": "Word chest",
+      "desc": "Lue englanninkielinen sana ja valitse oikea suomennos.",
+      "questions": [
+        {
+          "type": "choice",
+          "prompt": "Room",
+          "answer": "huone",
+          "options": [
+            "omena",
+            "huone",
+            "veli"
+          ],
+          "hint": "Room = huone.",
+          "skill": "Vocabulary: Mixed revision"
+        },
+        {
+          "type": "choice",
+          "prompt": "River",
+          "answer": "joki",
+          "options": [
+            "veli",
+            "joki",
+            "juna"
+          ],
+          "hint": "River = joki.",
+          "skill": "Vocabulary: Mixed revision"
+        },
+        {
+          "type": "choice",
+          "prompt": "Brother",
+          "answer": "veli",
+          "options": [
+            "veli",
+            "juna",
+            "omena"
+          ],
+          "hint": "Brother = veli.",
+          "skill": "Vocabulary: Mixed revision"
+        },
+        {
+          "type": "choice",
+          "prompt": "Train",
+          "answer": "juna",
+          "options": [
+            "huone",
+            "joki",
+            "juna"
+          ],
+          "hint": "Train = juna.",
+          "skill": "Vocabulary: Mixed revision"
+        },
+        {
+          "type": "choice",
+          "prompt": "Apple",
+          "answer": "omena",
+          "options": [
+            "huone",
+            "joki",
+            "omena"
+          ],
+          "hint": "Apple = omena.",
+          "skill": "Vocabulary: Mixed revision"
+        }
+      ],
+      "story": null,
+      "ref": null
+    },
+    {
+      "title": "Grammar gate",
+      "desc": "Valitse oikea vaihtoehto.",
+      "questions": [
+        {
+          "type": "choice",
+          "prompt": "My sister and brother ___ happy.",
+          "answer": "are",
+          "options": [
+            "am",
+            "are",
+            "is"
+          ],
+          "skill": "Grammar: am/is/are",
+          "hint": "Kaksi henkilöä = they are."
+        },
+        {
+          "type": "choice",
+          "prompt": "One: apples",
+          "answer": "an apple",
+          "options": [
+            "a apple",
+            "an apple",
+            "apples"
+          ],
+          "skill": "Articles: a/an",
+          "hint": "An apple."
+        },
+        {
+          "type": "choice",
+          "prompt": "___ is the fox? (Missä?)",
+          "answer": "Where",
+          "options": [
+            "Who",
+            "Whose",
+            "Where"
+          ],
+          "skill": "Questions: where",
+          "hint": "Where = missä."
+        },
+        {
+          "type": "choice",
+          "prompt": "I ___ have a charger. (ei ole)",
+          "answer": "don’t",
+          "options": [
+            "is",
+            "am",
+            "don’t"
+          ],
+          "skill": "Possession: don’t have",
+          "hint": "I don’t have."
+        },
+        {
+          "type": "choice",
+          "prompt": "___ touch! (Älä koske!)",
+          "answer": "Don’t",
+          "options": [
+            "Are",
+            "Don’t",
+            "Can"
+          ],
+          "skill": "Commands: don’t",
+          "hint": "Don’t touch!"
+        }
+      ],
+      "story": null,
+      "ref": "I am • they are • an apple • Where = missä • Don’t = älä"
+    },
+    {
+      "title": "Build the bridge",
+      "desc": "Kokoa englanninkielinen lause sanapainikkeilla.",
+      "questions": [
+        {
+          "type": "tiles",
+          "prompt": "He ovat iloisia.",
+          "answer": "They are happy",
+          "tiles": [
+            "are",
+            "happy",
+            "They"
+          ],
+          "hint": "They are happy.",
+          "skill": "Sentence order: they are"
+        },
+        {
+          "type": "tiles",
+          "prompt": "Pidätkö omenoista?",
+          "answer": "Do you like apples",
+          "tiles": [
+            "like",
+            "Do",
+            "apples",
+            "you"
+          ],
+          "hint": "Do you like apples?",
+          "skill": "Sentence order: do you like"
+        },
+        {
+          "type": "tiles",
+          "prompt": "Osaatko uida?",
+          "answer": "Can you swim",
+          "tiles": [
+            "you",
+            "swim",
+            "Can"
+          ],
+          "hint": "Can you swim?",
+          "skill": "Sentence order: can questions"
+        },
+        {
+          "type": "tiles",
+          "prompt": "Kenen kirja tämä on?",
+          "answer": "Whose book is this",
+          "tiles": [
+            "book",
+            "this",
+            "is",
+            "Whose"
+          ],
+          "hint": "Whose book is this?",
+          "skill": "Sentence order: whose"
+        }
+      ],
+      "story": null,
+      "ref": null
+    },
+    {
+      "title": "Secret words",
+      "desc": "Katso sanaa, piilota se ja kokoa se muistista kirjainpainikkeilla.",
+      "questions": [
+        {
+          "type": "spell",
+          "prompt": "veli",
+          "answer": "brother",
+          "hint": "Sana on brother. Saat katsoa uudelleen.",
+          "skill": "Spelling"
+        },
+        {
+          "type": "spell",
+          "prompt": "he",
+          "answer": "they",
+          "hint": "Sana on they. Saat katsoa uudelleen.",
+          "skill": "Spelling"
+        },
+        {
+          "type": "spell",
+          "prompt": "tämä",
+          "answer": "this",
+          "hint": "Sana on this. Saat katsoa uudelleen.",
+          "skill": "Spelling"
+        },
+        {
+          "type": "spell",
+          "prompt": "sinä",
+          "answer": "you",
+          "hint": "Sana on you. Saat katsoa uudelleen.",
+          "skill": "Spelling"
+        },
+        {
+          "type": "spell",
+          "prompt": "pahoillani",
+          "answer": "sorry",
+          "hint": "Sana on sorry. Saat katsoa uudelleen.",
+          "skill": "Spelling"
+        }
+      ],
+      "story": null,
+      "ref": null
+    },
+    {
+      "title": "Adventure story",
+      "desc": "Lue tarina ja valitse oikein tai väärin.",
+      "questions": [
+        {
+          "type": "choice",
+          "prompt": "Alexilla on kaksi omenaa.",
+          "answer": "Oikein",
+          "options": [
+            "Oikein",
+            "Väärin"
+          ],
+          "hint": "Alex has two apples.",
+          "skill": "Reading comprehension"
+        },
+        {
+          "type": "choice",
+          "prompt": "Steve osaa lentää.",
+          "answer": "Väärin",
+          "options": [
+            "Oikein",
+            "Väärin"
+          ],
+          "hint": "He can’t fly.",
+          "skill": "Reading comprehension"
+        },
+        {
+          "type": "choice",
+          "prompt": "Alex ja Steve ovat iloisia.",
+          "answer": "Oikein",
+          "options": [
+            "Oikein",
+            "Väärin"
+          ],
+          "hint": "They are happy.",
+          "skill": "Reading comprehension"
+        }
+      ],
+      "story": [
+        "Alex and Steve are in a village.",
+        "They are happy.",
+        "Alex has two apples.",
+        "Steve can swim, but he can’t fly."
+      ],
+      "ref": null
+    }
+  ]
+};
+  </script>
+  <!-- Shared engine reads L and draws the adventure. -->
+  <script src="quest-game.js?v=1"></script>
+</body>
+</html>
