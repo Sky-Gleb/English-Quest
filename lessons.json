@@ -7,7 +7,7 @@
       "description": "Ruokasanat, am / is / are, mieltymykset ja oikeinkirjoitus.",
       "icon": "🍎",
       "file": "lesson-01.html",
-      "revision": 1,
+      "revision": 2,
       "minutes": 20
     },
     {
@@ -17,7 +17,7 @@
       "icon": "💎",
       "minutes": 20,
       "file": "lesson-02.html",
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "lesson-03",
@@ -26,7 +26,7 @@
       "icon": "🌀",
       "minutes": 20,
       "file": "lesson-03.html",
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "lesson-04",
@@ -35,7 +35,7 @@
       "icon": "🤖",
       "minutes": 20,
       "file": "lesson-04.html",
-      "revision": 1
+      "revision": 2
     }
   ]
 }

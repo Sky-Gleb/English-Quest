@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>English Quest – Parent dashboard</title>
+  <link rel="stylesheet" href="parent.css?v=4">
+  <script defer src="tracking.js?v=4"></script>
+  <script defer src="parent.js?v=4"></script>
+</head>
+<body>
+<main>
+  <header><a href="index.html">← Adventures</a><span>ENGLISH QUEST / PARENT AREA</span></header>
+  <h1>Learning dashboard</h1>
+  <p class="muted">A private view of practice, not a school grade. Reports are stored in this browser on this device. This page is not password-protected.</p>
+  <section class="panel">
+    <label for="filter">Choose a lesson</label>
+    <select id="filter"><option value="all">All lessons</option></select>
+    <p id="status" role="status" class="muted"></p>
+    <div class="actions">
+      <button id="refresh">Refresh</button>
+      <button id="exportText" class="primary">Download report (.txt)</button>
+      <button id="exportJson">Download data (.json)</button>
+      <button id="copy">Copy report</button>
+    </div>
+  </section>
+  <section aria-labelledby="overviewTitle">
+    <h2 id="overviewTitle">Practice overview</h2>
+    <div id="metrics" class="metrics"></div>
+    <p class="muted">Independent = correct on first submitted attempt, without a hint. Reference tables may still have been visible. A wrong attempt is a submitted answer, not an edited letter. Hint counts are openings, not time spent reading.</p>
+  </section>
+  <section aria-labelledby="skillsTitle"><h2 id="skillsTitle">Skills to revisit</h2>
+    <p class="muted">Topics with retries, hints or skips are shown first. A topic can combine several rules; this is a practice signal, not a diagnosis.</p>
+    <div id="skills" class="panel"></div>
+  </section>
+  <section aria-labelledby="itemsTitle"><h2 id="itemsTitle">Questions needing attention</h2><div id="items"></div></section>
+  <section aria-labelledby="historyTitle"><h2 id="historyTitle">Session history</h2><div id="history"></div></section>
+  <footer class="panel">
+    <p>Export a text report and share it with ChatGPT for the next lesson. Export JSON to retain a machine-readable record. Both downloads reflect the selected lesson filter.</p>
+    <p class="muted">Other devices and browsers do not share these records. Clearing browser data removes them. Export regularly. Earlier lessons played before this update cannot be recovered.</p>
+    <button id="clear" class="danger">Delete all local reports</button>
+  </footer>
+</main>
+</body>
+</html>
