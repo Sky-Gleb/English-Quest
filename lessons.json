@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "lessons": [
+    {
+      "id": "lesson-01",
+      "title": "The Breakfast Mission",
+      "description": "Ruokasanat, am / is / are, mieltymykset ja oikeinkirjoitus.",
+      "icon": "🍎",
+      "file": "lesson-01.html",
+      "revision": 1,
+      "minutes": 20
+    }
+  ]
+}
