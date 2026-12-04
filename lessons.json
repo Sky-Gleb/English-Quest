@@ -7,7 +7,7 @@
       "description": "Ruokasanat, am / is / are, mieltymykset ja oikeinkirjoitus.",
       "icon": "🍎",
       "file": "lesson-01.html",
-      "revision": 2,
+      "revision": 3,
       "minutes": 20
     },
     {
@@ -17,7 +17,7 @@
       "icon": "💎",
       "minutes": 20,
       "file": "lesson-02.html",
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "lesson-03",
@@ -26,7 +26,7 @@
       "icon": "🌀",
       "minutes": 20,
       "file": "lesson-03.html",
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "lesson-04",
@@ -35,7 +35,7 @@
       "icon": "🤖",
       "minutes": 20,
       "file": "lesson-04.html",
-      "revision": 2
+      "revision": 3
     },
     {
       "id": "lesson-05",
@@ -44,7 +44,7 @@
       "icon": "🍞",
       "minutes": 20,
       "file": "lesson-05.html",
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "lesson-06",
@@ -53,7 +53,7 @@
       "icon": "🎒",
       "minutes": 20,
       "file": "lesson-06.html",
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "lesson-07",
@@ -62,7 +62,7 @@
       "icon": "🐾",
       "minutes": 20,
       "file": "lesson-07.html",
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "lesson-08",
@@ -71,7 +71,7 @@
       "icon": "🕰️",
       "minutes": 20,
       "file": "lesson-08.html",
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "lesson-09",
@@ -80,7 +80,7 @@
       "icon": "🌳",
       "minutes": 20,
       "file": "lesson-09.html",
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "lesson-10",
@@ -89,7 +89,7 @@
       "icon": "🦊",
       "minutes": 20,
       "file": "lesson-10.html",
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "lesson-11",
@@ -98,7 +98,7 @@
       "icon": "🏕️",
       "minutes": 20,
       "file": "lesson-11.html",
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "lesson-12",
@@ -107,7 +107,7 @@
       "icon": "🏠",
       "minutes": 20,
       "file": "lesson-12.html",
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "lesson-13",
@@ -116,7 +116,7 @@
       "icon": "🛋️",
       "minutes": 20,
       "file": "lesson-13.html",
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "lesson-14",
@@ -125,7 +125,7 @@
       "icon": "🔌",
       "minutes": 20,
       "file": "lesson-14.html",
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "lesson-15",
@@ -134,7 +134,7 @@
       "icon": "🚀",
       "minutes": 20,
       "file": "lesson-15.html",
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "lesson-16",
@@ -143,7 +143,7 @@
       "icon": "🗺️",
       "minutes": 20,
       "file": "lesson-16.html",
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "lesson-17",
@@ -152,7 +152,7 @@
       "icon": "🎪",
       "minutes": 20,
       "file": "lesson-17.html",
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "lesson-18",
@@ -161,7 +161,7 @@
       "icon": "🧪",
       "minutes": 20,
       "file": "lesson-18.html",
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "lesson-19",
@@ -170,7 +170,7 @@
       "icon": "🎮",
       "minutes": 20,
       "file": "lesson-19.html",
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "lesson-20",
@@ -179,7 +179,7 @@
       "icon": "🏆",
       "minutes": 20,
       "file": "lesson-20.html",
-      "revision": 1
+      "revision": 2
     }
   ]
 }

@@ -5,6 +5,8 @@
  * Edit question content in the lesson HTML, not here.
  */
 'use strict';
+// Original spelling targets stay available even when the lesson is replayed.
+const originalSpelling = L.missions[3].questions.map(q => ({ en: q.answer, fi: q.prompt }));
 const screen = document.querySelector('#screen'), full = document.querySelector('#full');
 // Each question gets a human-readable topic for the parent report.
 function reportQuestion() {
@@ -74,6 +76,8 @@ else
 // Handle button taps (one listener for all dynamically created buttons).
 screen.addEventListener('click', e => { const b = e.target.closest('button[data-action]'); if (!b || b.disabled)
     return; const act = b.dataset.action; if (act === 'start' || act === 'restart') {
+    // Generate the new vocabulary and spelling questions before tracking begins.
+    QuestVocabulary.prepare(L, originalSpelling);
     QuestTracker.start(L.id, L.title, L.missions.reduce((sum, mission) => sum + mission.questions.length, 0));
     m = 0;
     q = 0;
