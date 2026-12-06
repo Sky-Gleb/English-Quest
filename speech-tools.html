@@ -1,0 +1,28 @@
+<!doctype html>
+<!-- Advanced pronunciation and adult diagnostics: speech-tools.js switches modes and controls these elements. -->
+<html lang="fi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#182c25"><title>English Quest – Crystal Voice</title>
+<link rel="stylesheet" href="audio-training.css?v=56">
+<script defer src="tracking.js?v=56"></script><script defer src="vocabulary.js?v=54"></script><script defer src="revision.js?v=54"></script><script defer src="sync.js?v=56"></script><script defer src="speech-tools.js?v=56"></script>
+</head><body><main>
+<header><a href="index.html">← English Quest</a><a href="parent.html" id="parentLink" hidden>Parent area</a></header>
+<section class="panel hero"><div class="large" aria-hidden="true">💎</div><h1 id="title">The Crystal Voice Room</h1><p id="intro">Kuuntele ja toista sana omaan tahtiisi.</p></section>
+<section class="panel" id="diagnostics" hidden lang="en">
+<h2>Device and cloud checks</h2><p id="capabilities" class="muted"></p>
+<button id="cloudCheck">Test live cloud access</button><p id="cloudResult" role="status">Not tested.</p>
+<button id="serviceCheck">Check speech service configuration</button><p id="serviceResult" role="status">Not tested. This does not contact Azure.</p>
+<label><input type="checkbox" id="consent"> I authorise this device to send short practice recordings to my Supabase function and Microsoft Azure Speech for pronunciation assessment. I have reviewed their privacy terms and costs.</label>
+<p class="muted">Off by default, specific to this signed-in account. Audio is not stored by the game. Results are saved in learning reports, and synced if enabled. This settings page is not password-protected.</p>
+<p id="owner" class="muted"></p><p>Record yourself saying “apple”, stop, play it back and confirm that it sounds clear. Only use the assessment button if you want to send the test to Azure. Adult diagnostics are not recorded as student learning.</p>
+<button id="heard">I heard my recording clearly</button><p id="heardResult" role="status"></p>
+</section>
+<section class="panel" id="exercise">
+<p class="muted" id="progress"></p><h2 id="word">apple</h2><p id="meaning">omena</p>
+<div class="row"><button id="listen">🔊 Kuuntele</button><button id="slow">🐢 Hitaasti</button></div>
+<div class="row"><button id="record" class="primary">● Äänitä</button><button id="stop" disabled>Lopeta</button></div>
+<audio id="playback" controls hidden></audio><button id="discard" disabled>Poista äänitys</button>
+<p class="muted" id="privacy">Äänitys pysyy laitteessa, ellet lähetä sitä arvioitavaksi. Arviointi lähettää lyhyen äänityksen verkkopalveluun.</p>
+<button id="assess" disabled>Lähetä ääntämisharjoitus arvioitavaksi</button>
+<p id="status" role="status" aria-live="polite"></p><div id="scores" hidden></div>
+<div class="row" id="navigation"><button id="skip">Ohita</button><button id="next" class="primary">Seuraava →</button></div>
+</section><section class="panel" id="finish" hidden><h2>Well done!</h2><p>Hienoa, että harjoittelit!</p><a class="back" href="index.html">Takaisin seikkailuihin</a></section>
+<footer>Oma tahti • Ei arvosanoja • Ei aikarajaa</footer></main></body></html>

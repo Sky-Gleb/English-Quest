@@ -1,4 +1,5 @@
 <!doctype html>
+<!-- Lesson page: HTML is the screen; the JavaScript below defines questions and/or loads the shared engine. -->
 <html lang="fi">
 <head>
   <meta charset="utf-8">
@@ -20,315 +21,317 @@
   </main>
   <!-- Existing v4 tracker: no server, accounts or network transmission. -->
   <script src="tracking.js?v=4"></script>
-<script src="vocabulary.js?v=1"></script>
+<script src="vocabulary.js?v=54"></script>
+<script src="grammar-bank.js?v=54"></script>
+<script src="grammar.js?v=54"></script>
   <script>
-    // LESSON CONTENT: edit this object to change exercises.
-    // choice: options and answer; tiles: word bank and ordered answer;
-    // spell: lowercase English answer. Each skill appears in parent reports.
-    // Keep id stable so reports stay associated with the right lesson.
-    const L = {
-  "id": "lesson-14",
-  "title": "The Charger Quest",
-  "description": "Tietokonesanat ja Do you have?",
-  "icon": "🔌",
-  "minutes": 20,
-  "theme": "arcade",
-  "scene": [
-    "🔌"
-  ],
-  "intro": "Pelihuoneen laitteista loppuu virta. Etsi laturi ja auta ystäviä.",
-  "missions": [
-    {
-      "title": "Word chest",
-      "desc": "Lue englanninkielinen sana ja valitse oikea suomennos.",
-      "questions": [
+// LESSON CONTENT: edit this object to change exercises.
+// choice: options and answer; tiles: word bank and ordered answer;
+// spell: lowercase English answer. Each skill appears in parent reports.
+// Keep id stable so reports stay associated with the right lesson.
+const L = {
+    "id": "lesson-14",
+    "title": "The Charger Quest",
+    "description": "Tietokonesanat ja Do you have?",
+    "icon": "🔌",
+    "minutes": 20,
+    "theme": "arcade",
+    "scene": [
+        "🔌"
+    ],
+    "intro": "Pelihuoneen laitteista loppuu virta. Etsi laturi ja auta ystäviä.",
+    "missions": [
         {
-          "type": "choice",
-          "prompt": "Computer",
-          "answer": "tietokone",
-          "options": [
-            "tietokone",
-            "näyttö",
-            "näppäimistö"
-          ],
-          "hint": "Computer = tietokone.",
-          "skill": "Vocabulary: Computers and questions"
+            "title": "Word chest",
+            "desc": "Lue englanninkielinen sana ja valitse oikea suomennos.",
+            "questions": [
+                {
+                    "type": "choice",
+                    "prompt": "Computer",
+                    "answer": "tietokone",
+                    "options": [
+                        "tietokone",
+                        "näyttö",
+                        "näppäimistö"
+                    ],
+                    "hint": "Computer = tietokone.",
+                    "skill": "Vocabulary: Computers and questions"
+                },
+                {
+                    "type": "choice",
+                    "prompt": "Charger",
+                    "answer": "laturi",
+                    "options": [
+                        "hiiri (tietokoneen)",
+                        "näppäimistö",
+                        "laturi"
+                    ],
+                    "hint": "Charger = laturi.",
+                    "skill": "Vocabulary: Computers and questions"
+                },
+                {
+                    "type": "choice",
+                    "prompt": "Keyboard",
+                    "answer": "näppäimistö",
+                    "options": [
+                        "näppäimistö",
+                        "tietokone",
+                        "laturi"
+                    ],
+                    "hint": "Keyboard = näppäimistö.",
+                    "skill": "Vocabulary: Computers and questions"
+                },
+                {
+                    "type": "choice",
+                    "prompt": "Mouse",
+                    "answer": "hiiri (tietokoneen)",
+                    "options": [
+                        "laturi",
+                        "tietokone",
+                        "hiiri (tietokoneen)"
+                    ],
+                    "hint": "Mouse = hiiri (tietokoneen).",
+                    "skill": "Vocabulary: Computers and questions"
+                },
+                {
+                    "type": "choice",
+                    "prompt": "Screen",
+                    "answer": "näyttö",
+                    "options": [
+                        "tietokone",
+                        "näyttö",
+                        "näppäimistö"
+                    ],
+                    "hint": "Screen = näyttö.",
+                    "skill": "Vocabulary: Computers and questions"
+                }
+            ],
+            "story": null,
+            "ref": null
         },
         {
-          "type": "choice",
-          "prompt": "Charger",
-          "answer": "laturi",
-          "options": [
-            "hiiri (tietokoneen)",
-            "näppäimistö",
-            "laturi"
-          ],
-          "hint": "Charger = laturi.",
-          "skill": "Vocabulary: Computers and questions"
+            "title": "Grammar gate",
+            "desc": "Valitse oikea vaihtoehto.",
+            "questions": [
+                {
+                    "type": "choice",
+                    "prompt": "___ you have a charger?",
+                    "answer": "Do",
+                    "options": [
+                        "Do",
+                        "Are",
+                        "Is"
+                    ],
+                    "skill": "Questions: do you have",
+                    "hint": "Do you have = onko sinulla?"
+                },
+                {
+                    "type": "choice",
+                    "prompt": "Yes, I ___.",
+                    "answer": "do",
+                    "options": [
+                        "do",
+                        "am",
+                        "is"
+                    ],
+                    "skill": "Questions: do you have",
+                    "hint": "Yes, I do."
+                },
+                {
+                    "type": "choice",
+                    "prompt": "No, I ___.",
+                    "answer": "don’t",
+                    "options": [
+                        "am not",
+                        "isn’t",
+                        "don’t"
+                    ],
+                    "skill": "Questions: do you have",
+                    "hint": "No, I don’t."
+                },
+                {
+                    "type": "choice",
+                    "prompt": "I ___ a computer. (minulla on)",
+                    "answer": "have",
+                    "options": [
+                        "are",
+                        "am",
+                        "have"
+                    ],
+                    "skill": "Possession: have",
+                    "hint": "I have = minulla on."
+                },
+                {
+                    "type": "choice",
+                    "prompt": "One: screens",
+                    "answer": "a screen",
+                    "options": [
+                        "a screen",
+                        "an screen",
+                        "screens"
+                    ],
+                    "skill": "Articles: a/an",
+                    "hint": "A screen."
+                }
+            ],
+            "story": null,
+            "ref": "Do you have…? = Onko sinulla…? • Yes, I do. • No, I don’t."
         },
         {
-          "type": "choice",
-          "prompt": "Keyboard",
-          "answer": "näppäimistö",
-          "options": [
-            "näppäimistö",
-            "tietokone",
-            "laturi"
-          ],
-          "hint": "Keyboard = näppäimistö.",
-          "skill": "Vocabulary: Computers and questions"
+            "title": "Build the bridge",
+            "desc": "Kokoa englanninkielinen lause sanapainikkeilla.",
+            "questions": [
+                {
+                    "type": "tiles",
+                    "prompt": "Onko sinulla laturia?",
+                    "answer": "Do you have a charger",
+                    "tiles": [
+                        "charger",
+                        "have",
+                        "you",
+                        "Do",
+                        "a"
+                    ],
+                    "hint": "Do you have a charger?",
+                    "skill": "Sentence order: do you have"
+                },
+                {
+                    "type": "tiles",
+                    "prompt": "Minulla on tietokone.",
+                    "answer": "I have a computer",
+                    "tiles": [
+                        "I",
+                        "computer",
+                        "have",
+                        "a"
+                    ],
+                    "hint": "I have a computer.",
+                    "skill": "Sentence order: have"
+                },
+                {
+                    "type": "tiles",
+                    "prompt": "Minulla ei ole hiirtä.",
+                    "answer": "I don't have a mouse",
+                    "tiles": [
+                        "a",
+                        "don't",
+                        "mouse",
+                        "have",
+                        "I"
+                    ],
+                    "hint": "I don't have a mouse.",
+                    "skill": "Sentence order: don’t have"
+                },
+                {
+                    "type": "tiles",
+                    "prompt": "Missä näyttö on?",
+                    "answer": "Where is the screen",
+                    "tiles": [
+                        "is",
+                        "the",
+                        "Where",
+                        "screen"
+                    ],
+                    "hint": "Where is the screen?",
+                    "skill": "Sentence order: where"
+                }
+            ],
+            "story": null,
+            "ref": null
         },
         {
-          "type": "choice",
-          "prompt": "Mouse",
-          "answer": "hiiri (tietokoneen)",
-          "options": [
-            "laturi",
-            "tietokone",
-            "hiiri (tietokoneen)"
-          ],
-          "hint": "Mouse = hiiri (tietokoneen).",
-          "skill": "Vocabulary: Computers and questions"
+            "title": "Secret words",
+            "desc": "Katso sanaa, piilota se ja kokoa se muistista kirjainpainikkeilla.",
+            "questions": [
+                {
+                    "type": "spell",
+                    "prompt": "laturi",
+                    "answer": "charger",
+                    "hint": "Sana on charger. Saat katsoa uudelleen.",
+                    "skill": "Spelling"
+                },
+                {
+                    "type": "spell",
+                    "prompt": "tietokone",
+                    "answer": "computer",
+                    "hint": "Sana on computer. Saat katsoa uudelleen.",
+                    "skill": "Spelling"
+                },
+                {
+                    "type": "spell",
+                    "prompt": "näyttö",
+                    "answer": "screen",
+                    "hint": "Sana on screen. Saat katsoa uudelleen.",
+                    "skill": "Spelling"
+                },
+                {
+                    "type": "spell",
+                    "prompt": "sinä",
+                    "answer": "you",
+                    "hint": "Sana on you. Saat katsoa uudelleen.",
+                    "skill": "Spelling"
+                },
+                {
+                    "type": "spell",
+                    "prompt": "missä",
+                    "answer": "where",
+                    "hint": "Sana on where. Saat katsoa uudelleen.",
+                    "skill": "Spelling"
+                }
+            ],
+            "story": null,
+            "ref": null
         },
         {
-          "type": "choice",
-          "prompt": "Screen",
-          "answer": "näyttö",
-          "options": [
-            "tietokone",
-            "näyttö",
-            "näppäimistö"
-          ],
-          "hint": "Screen = näyttö.",
-          "skill": "Vocabulary: Computers and questions"
+            "title": "Adventure story",
+            "desc": "Lue tarina ja valitse oikein tai väärin.",
+            "questions": [
+                {
+                    "type": "choice",
+                    "prompt": "Alexilla on tietokone.",
+                    "answer": "Oikein",
+                    "options": [
+                        "Oikein",
+                        "Väärin"
+                    ],
+                    "hint": "Alex has a computer.",
+                    "skill": "Reading comprehension"
+                },
+                {
+                    "type": "choice",
+                    "prompt": "Steve sanoo, ettei hänellä ole laturia.",
+                    "answer": "Väärin",
+                    "options": [
+                        "Oikein",
+                        "Väärin"
+                    ],
+                    "hint": "Yes, I do.",
+                    "skill": "Reading comprehension"
+                },
+                {
+                    "type": "choice",
+                    "prompt": "Alex kysyy laturista.",
+                    "answer": "Oikein",
+                    "options": [
+                        "Oikein",
+                        "Väärin"
+                    ],
+                    "hint": "Do you have a charger?",
+                    "skill": "Reading comprehension"
+                }
+            ],
+            "story": [
+                "Alex has a computer.",
+                "Steve has a charger.",
+                "Alex says, “Do you have a charger?”",
+                "Steve says, “Yes, I do.”"
+            ],
+            "ref": null
         }
-      ],
-      "story": null,
-      "ref": null
-    },
-    {
-      "title": "Grammar gate",
-      "desc": "Valitse oikea vaihtoehto.",
-      "questions": [
-        {
-          "type": "choice",
-          "prompt": "___ you have a charger?",
-          "answer": "Do",
-          "options": [
-            "Do",
-            "Are",
-            "Is"
-          ],
-          "skill": "Questions: do you have",
-          "hint": "Do you have = onko sinulla?"
-        },
-        {
-          "type": "choice",
-          "prompt": "Yes, I ___.",
-          "answer": "do",
-          "options": [
-            "do",
-            "am",
-            "is"
-          ],
-          "skill": "Questions: do you have",
-          "hint": "Yes, I do."
-        },
-        {
-          "type": "choice",
-          "prompt": "No, I ___.",
-          "answer": "don’t",
-          "options": [
-            "am not",
-            "isn’t",
-            "don’t"
-          ],
-          "skill": "Questions: do you have",
-          "hint": "No, I don’t."
-        },
-        {
-          "type": "choice",
-          "prompt": "I ___ a computer. (minulla on)",
-          "answer": "have",
-          "options": [
-            "are",
-            "am",
-            "have"
-          ],
-          "skill": "Possession: have",
-          "hint": "I have = minulla on."
-        },
-        {
-          "type": "choice",
-          "prompt": "One: screens",
-          "answer": "a screen",
-          "options": [
-            "a screen",
-            "an screen",
-            "screens"
-          ],
-          "skill": "Articles: a/an",
-          "hint": "A screen."
-        }
-      ],
-      "story": null,
-      "ref": "Do you have…? = Onko sinulla…? • Yes, I do. • No, I don’t."
-    },
-    {
-      "title": "Build the bridge",
-      "desc": "Kokoa englanninkielinen lause sanapainikkeilla.",
-      "questions": [
-        {
-          "type": "tiles",
-          "prompt": "Onko sinulla laturia?",
-          "answer": "Do you have a charger",
-          "tiles": [
-            "charger",
-            "have",
-            "you",
-            "Do",
-            "a"
-          ],
-          "hint": "Do you have a charger?",
-          "skill": "Sentence order: do you have"
-        },
-        {
-          "type": "tiles",
-          "prompt": "Minulla on tietokone.",
-          "answer": "I have a computer",
-          "tiles": [
-            "I",
-            "computer",
-            "have",
-            "a"
-          ],
-          "hint": "I have a computer.",
-          "skill": "Sentence order: have"
-        },
-        {
-          "type": "tiles",
-          "prompt": "Minulla ei ole hiirtä.",
-          "answer": "I don't have a mouse",
-          "tiles": [
-            "a",
-            "don't",
-            "mouse",
-            "have",
-            "I"
-          ],
-          "hint": "I don't have a mouse.",
-          "skill": "Sentence order: don’t have"
-        },
-        {
-          "type": "tiles",
-          "prompt": "Missä näyttö on?",
-          "answer": "Where is the screen",
-          "tiles": [
-            "is",
-            "the",
-            "Where",
-            "screen"
-          ],
-          "hint": "Where is the screen?",
-          "skill": "Sentence order: where"
-        }
-      ],
-      "story": null,
-      "ref": null
-    },
-    {
-      "title": "Secret words",
-      "desc": "Katso sanaa, piilota se ja kokoa se muistista kirjainpainikkeilla.",
-      "questions": [
-        {
-          "type": "spell",
-          "prompt": "laturi",
-          "answer": "charger",
-          "hint": "Sana on charger. Saat katsoa uudelleen.",
-          "skill": "Spelling"
-        },
-        {
-          "type": "spell",
-          "prompt": "tietokone",
-          "answer": "computer",
-          "hint": "Sana on computer. Saat katsoa uudelleen.",
-          "skill": "Spelling"
-        },
-        {
-          "type": "spell",
-          "prompt": "näyttö",
-          "answer": "screen",
-          "hint": "Sana on screen. Saat katsoa uudelleen.",
-          "skill": "Spelling"
-        },
-        {
-          "type": "spell",
-          "prompt": "sinä",
-          "answer": "you",
-          "hint": "Sana on you. Saat katsoa uudelleen.",
-          "skill": "Spelling"
-        },
-        {
-          "type": "spell",
-          "prompt": "missä",
-          "answer": "where",
-          "hint": "Sana on where. Saat katsoa uudelleen.",
-          "skill": "Spelling"
-        }
-      ],
-      "story": null,
-      "ref": null
-    },
-    {
-      "title": "Adventure story",
-      "desc": "Lue tarina ja valitse oikein tai väärin.",
-      "questions": [
-        {
-          "type": "choice",
-          "prompt": "Alexilla on tietokone.",
-          "answer": "Oikein",
-          "options": [
-            "Oikein",
-            "Väärin"
-          ],
-          "hint": "Alex has a computer.",
-          "skill": "Reading comprehension"
-        },
-        {
-          "type": "choice",
-          "prompt": "Steve sanoo, ettei hänellä ole laturia.",
-          "answer": "Väärin",
-          "options": [
-            "Oikein",
-            "Väärin"
-          ],
-          "hint": "Yes, I do.",
-          "skill": "Reading comprehension"
-        },
-        {
-          "type": "choice",
-          "prompt": "Alex kysyy laturista.",
-          "answer": "Oikein",
-          "options": [
-            "Oikein",
-            "Väärin"
-          ],
-          "hint": "Do you have a charger?",
-          "skill": "Reading comprehension"
-        }
-      ],
-      "story": [
-        "Alex has a computer.",
-        "Steve has a charger.",
-        "Alex says, “Do you have a charger?”",
-        "Steve says, “Yes, I do.”"
-      ],
-      "ref": null
-    }
-  ]
+    ]
 };
-  </script>
+</script>
   <!-- Shared engine reads L and draws the adventure. -->
-  <script src="quest-game.js?v=2"></script>
+  <script src="quest-game.js?v=54"></script>
 </body>
 </html>

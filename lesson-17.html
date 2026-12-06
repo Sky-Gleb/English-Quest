@@ -1,4 +1,5 @@
 <!doctype html>
+<!-- Lesson page: HTML is the screen; the JavaScript below defines questions and/or loads the shared engine. -->
 <html lang="fi">
 <head>
   <meta charset="utf-8">
@@ -20,314 +21,316 @@
   </main>
   <!-- Existing v4 tracker: no server, accounts or network transmission. -->
   <script src="tracking.js?v=4"></script>
-<script src="vocabulary.js?v=1"></script>
+<script src="vocabulary.js?v=54"></script>
+<script src="grammar-bank.js?v=54"></script>
+<script src="grammar.js?v=54"></script>
   <script>
-    // LESSON CONTENT: edit this object to change exercises.
-    // choice: options and answer; tiles: word bank and ordered answer;
-    // spell: lowercase English answer. Each skill appears in parent reports.
-    // Keep id stable so reports stay associated with the right lesson.
-    const L = {
-  "id": "lesson-17",
-  "title": "The Family Festival",
-  "description": "Perhe, am/is/are, omistaminen ja monikko.",
-  "icon": "🎪",
-  "minutes": 20,
-  "theme": "forest",
-  "scene": [
-    "🎪"
-  ],
-  "intro": "Kylässä on juhlat. Kokoa perheet ja korjaa juhlakyltit.",
-  "missions": [
-    {
-      "title": "Word chest",
-      "desc": "Lue englanninkielinen sana ja valitse oikea suomennos.",
-      "questions": [
+// LESSON CONTENT: edit this object to change exercises.
+// choice: options and answer; tiles: word bank and ordered answer;
+// spell: lowercase English answer. Each skill appears in parent reports.
+// Keep id stable so reports stay associated with the right lesson.
+const L = {
+    "id": "lesson-17",
+    "title": "The Family Festival",
+    "description": "Perhe, am/is/are, omistaminen ja monikko.",
+    "icon": "🎪",
+    "minutes": 20,
+    "theme": "forest",
+    "scene": [
+        "🎪"
+    ],
+    "intro": "Kylässä on juhlat. Kokoa perheet ja korjaa juhlakyltit.",
+    "missions": [
         {
-          "type": "choice",
-          "prompt": "Brother",
-          "answer": "veli",
-          "options": [
-            "veli",
-            "lahja",
-            "äiti"
-          ],
-          "hint": "Brother = veli.",
-          "skill": "Vocabulary: Revision: family and grammar"
+            "title": "Word chest",
+            "desc": "Lue englanninkielinen sana ja valitse oikea suomennos.",
+            "questions": [
+                {
+                    "type": "choice",
+                    "prompt": "Brother",
+                    "answer": "veli",
+                    "options": [
+                        "veli",
+                        "lahja",
+                        "äiti"
+                    ],
+                    "hint": "Brother = veli.",
+                    "skill": "Vocabulary: Revision: family and grammar"
+                },
+                {
+                    "type": "choice",
+                    "prompt": "Sister",
+                    "answer": "sisko",
+                    "options": [
+                        "sisko",
+                        "lahja",
+                        "veli"
+                    ],
+                    "hint": "Sister = sisko.",
+                    "skill": "Vocabulary: Revision: family and grammar"
+                },
+                {
+                    "type": "choice",
+                    "prompt": "Mother",
+                    "answer": "äiti",
+                    "options": [
+                        "veli",
+                        "isä",
+                        "äiti"
+                    ],
+                    "hint": "Mother = äiti.",
+                    "skill": "Vocabulary: Revision: family and grammar"
+                },
+                {
+                    "type": "choice",
+                    "prompt": "Father",
+                    "answer": "isä",
+                    "options": [
+                        "isä",
+                        "äiti",
+                        "sisko"
+                    ],
+                    "hint": "Father = isä.",
+                    "skill": "Vocabulary: Revision: family and grammar"
+                },
+                {
+                    "type": "choice",
+                    "prompt": "Present",
+                    "answer": "lahja",
+                    "options": [
+                        "isä",
+                        "sisko",
+                        "lahja"
+                    ],
+                    "hint": "Present = lahja.",
+                    "skill": "Vocabulary: Revision: family and grammar"
+                }
+            ],
+            "story": null,
+            "ref": null
         },
         {
-          "type": "choice",
-          "prompt": "Sister",
-          "answer": "sisko",
-          "options": [
-            "sisko",
-            "lahja",
-            "veli"
-          ],
-          "hint": "Sister = sisko.",
-          "skill": "Vocabulary: Revision: family and grammar"
+            "title": "Grammar gate",
+            "desc": "Valitse oikea vaihtoehto.",
+            "questions": [
+                {
+                    "type": "choice",
+                    "prompt": "My brother ___ tall.",
+                    "answer": "is",
+                    "options": [
+                        "am",
+                        "is",
+                        "are"
+                    ],
+                    "skill": "Grammar: am/is/are",
+                    "hint": "My brother = he."
+                },
+                {
+                    "type": "choice",
+                    "prompt": "My mom and dad ___ happy.",
+                    "answer": "are",
+                    "options": [
+                        "is",
+                        "am",
+                        "are"
+                    ],
+                    "skill": "Grammar: am/is/are",
+                    "hint": "Mom and dad = they."
+                },
+                {
+                    "type": "choice",
+                    "prompt": "I ___ tired.",
+                    "answer": "am",
+                    "options": [
+                        "is",
+                        "are",
+                        "am"
+                    ],
+                    "skill": "Grammar: am/is/are",
+                    "hint": "I am."
+                },
+                {
+                    "type": "choice",
+                    "prompt": "This is ___ present. (minun)",
+                    "answer": "my",
+                    "options": [
+                        "my",
+                        "me",
+                        "I"
+                    ],
+                    "skill": "Possessives: my/your",
+                    "hint": "My = minun."
+                },
+                {
+                    "type": "choice",
+                    "prompt": "Two: a present",
+                    "answer": "presents",
+                    "options": [
+                        "presents",
+                        "a presents",
+                        "present"
+                    ],
+                    "skill": "Regular plurals",
+                    "hint": "Lisää s."
+                }
+            ],
+            "story": null,
+            "ref": "I am • he/she/it is • you/we/they are • kaksi henkilöä = are"
         },
         {
-          "type": "choice",
-          "prompt": "Mother",
-          "answer": "äiti",
-          "options": [
-            "veli",
-            "isä",
-            "äiti"
-          ],
-          "hint": "Mother = äiti.",
-          "skill": "Vocabulary: Revision: family and grammar"
+            "title": "Build the bridge",
+            "desc": "Kokoa englanninkielinen lause sanapainikkeilla.",
+            "questions": [
+                {
+                    "type": "tiles",
+                    "prompt": "He ovat Englannista.",
+                    "answer": "They are from England",
+                    "tiles": [
+                        "from",
+                        "are",
+                        "England",
+                        "They"
+                    ],
+                    "hint": "They are from England.",
+                    "skill": "Sentence order: they are"
+                },
+                {
+                    "type": "tiles",
+                    "prompt": "Minä olen väsynyt.",
+                    "answer": "I am tired",
+                    "tiles": [
+                        "I",
+                        "tired",
+                        "am"
+                    ],
+                    "hint": "I am tired.",
+                    "skill": "Sentence order: I am"
+                },
+                {
+                    "type": "tiles",
+                    "prompt": "Äitini ja isäni ovat iloisia.",
+                    "answer": "My mom and dad are happy",
+                    "tiles": [
+                        "mom",
+                        "and",
+                        "dad",
+                        "are",
+                        "My",
+                        "happy"
+                    ],
+                    "hint": "My mom and dad are happy.",
+                    "skill": "Sentence order: plural subject + are"
+                },
+                {
+                    "type": "tiles",
+                    "prompt": "Tämä on minun lahjani.",
+                    "answer": "This is my present",
+                    "tiles": [
+                        "my",
+                        "is",
+                        "This",
+                        "present"
+                    ],
+                    "hint": "This is my present.",
+                    "skill": "Sentence order: this is / my"
+                }
+            ],
+            "story": null,
+            "ref": null
         },
         {
-          "type": "choice",
-          "prompt": "Father",
-          "answer": "isä",
-          "options": [
-            "isä",
-            "äiti",
-            "sisko"
-          ],
-          "hint": "Father = isä.",
-          "skill": "Vocabulary: Revision: family and grammar"
+            "title": "Secret words",
+            "desc": "Katso sanaa, piilota se ja kokoa se muistista kirjainpainikkeilla.",
+            "questions": [
+                {
+                    "type": "spell",
+                    "prompt": "veli",
+                    "answer": "brother",
+                    "hint": "Sana on brother. Saat katsoa uudelleen.",
+                    "skill": "Spelling"
+                },
+                {
+                    "type": "spell",
+                    "prompt": "he",
+                    "answer": "they",
+                    "hint": "Sana on they. Saat katsoa uudelleen.",
+                    "skill": "Spelling"
+                },
+                {
+                    "type": "spell",
+                    "prompt": "sinä",
+                    "answer": "you",
+                    "hint": "Sana on you. Saat katsoa uudelleen.",
+                    "skill": "Spelling"
+                },
+                {
+                    "type": "spell",
+                    "prompt": "tämä",
+                    "answer": "this",
+                    "hint": "Sana on this. Saat katsoa uudelleen.",
+                    "skill": "Spelling"
+                },
+                {
+                    "type": "spell",
+                    "prompt": "lahja",
+                    "answer": "present",
+                    "hint": "Sana on present. Saat katsoa uudelleen.",
+                    "skill": "Spelling"
+                }
+            ],
+            "story": null,
+            "ref": null
         },
         {
-          "type": "choice",
-          "prompt": "Present",
-          "answer": "lahja",
-          "options": [
-            "isä",
-            "sisko",
-            "lahja"
-          ],
-          "hint": "Present = lahja.",
-          "skill": "Vocabulary: Revision: family and grammar"
+            "title": "Adventure story",
+            "desc": "Lue tarina ja valitse oikein tai väärin.",
+            "questions": [
+                {
+                    "type": "choice",
+                    "prompt": "Alexin veli on pitkä.",
+                    "answer": "Oikein",
+                    "options": [
+                        "Oikein",
+                        "Väärin"
+                    ],
+                    "hint": "My brother is tall.",
+                    "skill": "Reading comprehension"
+                },
+                {
+                    "type": "choice",
+                    "prompt": "Alexin vanhemmat ovat vihaisia.",
+                    "answer": "Väärin",
+                    "options": [
+                        "Oikein",
+                        "Väärin"
+                    ],
+                    "hint": "My mom and dad are happy.",
+                    "skill": "Reading comprehension"
+                },
+                {
+                    "type": "choice",
+                    "prompt": "Alexilla on lahja Stevelle.",
+                    "answer": "Oikein",
+                    "options": [
+                        "Oikein",
+                        "Väärin"
+                    ],
+                    "hint": "I have a present for Steve.",
+                    "skill": "Reading comprehension"
+                }
+            ],
+            "story": [
+                "I am Alex.",
+                "My brother is tall.",
+                "My mom and dad are happy.",
+                "I have a present for Steve."
+            ],
+            "ref": null
         }
-      ],
-      "story": null,
-      "ref": null
-    },
-    {
-      "title": "Grammar gate",
-      "desc": "Valitse oikea vaihtoehto.",
-      "questions": [
-        {
-          "type": "choice",
-          "prompt": "My brother ___ tall.",
-          "answer": "is",
-          "options": [
-            "am",
-            "is",
-            "are"
-          ],
-          "skill": "Grammar: am/is/are",
-          "hint": "My brother = he."
-        },
-        {
-          "type": "choice",
-          "prompt": "My mom and dad ___ happy.",
-          "answer": "are",
-          "options": [
-            "is",
-            "am",
-            "are"
-          ],
-          "skill": "Grammar: am/is/are",
-          "hint": "Mom and dad = they."
-        },
-        {
-          "type": "choice",
-          "prompt": "I ___ tired.",
-          "answer": "am",
-          "options": [
-            "is",
-            "are",
-            "am"
-          ],
-          "skill": "Grammar: am/is/are",
-          "hint": "I am."
-        },
-        {
-          "type": "choice",
-          "prompt": "This is ___ present. (minun)",
-          "answer": "my",
-          "options": [
-            "my",
-            "me",
-            "I"
-          ],
-          "skill": "Possessives: my/your",
-          "hint": "My = minun."
-        },
-        {
-          "type": "choice",
-          "prompt": "Two: a present",
-          "answer": "presents",
-          "options": [
-            "presents",
-            "a presents",
-            "present"
-          ],
-          "skill": "Regular plurals",
-          "hint": "Lisää s."
-        }
-      ],
-      "story": null,
-      "ref": "I am • he/she/it is • you/we/they are • kaksi henkilöä = are"
-    },
-    {
-      "title": "Build the bridge",
-      "desc": "Kokoa englanninkielinen lause sanapainikkeilla.",
-      "questions": [
-        {
-          "type": "tiles",
-          "prompt": "He ovat Englannista.",
-          "answer": "They are from England",
-          "tiles": [
-            "from",
-            "are",
-            "England",
-            "They"
-          ],
-          "hint": "They are from England.",
-          "skill": "Sentence order: they are"
-        },
-        {
-          "type": "tiles",
-          "prompt": "Minä olen väsynyt.",
-          "answer": "I am tired",
-          "tiles": [
-            "I",
-            "tired",
-            "am"
-          ],
-          "hint": "I am tired.",
-          "skill": "Sentence order: I am"
-        },
-        {
-          "type": "tiles",
-          "prompt": "Äitini ja isäni ovat iloisia.",
-          "answer": "My mom and dad are happy",
-          "tiles": [
-            "mom",
-            "and",
-            "dad",
-            "are",
-            "My",
-            "happy"
-          ],
-          "hint": "My mom and dad are happy.",
-          "skill": "Sentence order: plural subject + are"
-        },
-        {
-          "type": "tiles",
-          "prompt": "Tämä on minun lahjani.",
-          "answer": "This is my present",
-          "tiles": [
-            "my",
-            "is",
-            "This",
-            "present"
-          ],
-          "hint": "This is my present.",
-          "skill": "Sentence order: this is / my"
-        }
-      ],
-      "story": null,
-      "ref": null
-    },
-    {
-      "title": "Secret words",
-      "desc": "Katso sanaa, piilota se ja kokoa se muistista kirjainpainikkeilla.",
-      "questions": [
-        {
-          "type": "spell",
-          "prompt": "veli",
-          "answer": "brother",
-          "hint": "Sana on brother. Saat katsoa uudelleen.",
-          "skill": "Spelling"
-        },
-        {
-          "type": "spell",
-          "prompt": "he",
-          "answer": "they",
-          "hint": "Sana on they. Saat katsoa uudelleen.",
-          "skill": "Spelling"
-        },
-        {
-          "type": "spell",
-          "prompt": "sinä",
-          "answer": "you",
-          "hint": "Sana on you. Saat katsoa uudelleen.",
-          "skill": "Spelling"
-        },
-        {
-          "type": "spell",
-          "prompt": "tämä",
-          "answer": "this",
-          "hint": "Sana on this. Saat katsoa uudelleen.",
-          "skill": "Spelling"
-        },
-        {
-          "type": "spell",
-          "prompt": "lahja",
-          "answer": "present",
-          "hint": "Sana on present. Saat katsoa uudelleen.",
-          "skill": "Spelling"
-        }
-      ],
-      "story": null,
-      "ref": null
-    },
-    {
-      "title": "Adventure story",
-      "desc": "Lue tarina ja valitse oikein tai väärin.",
-      "questions": [
-        {
-          "type": "choice",
-          "prompt": "Alexin veli on pitkä.",
-          "answer": "Oikein",
-          "options": [
-            "Oikein",
-            "Väärin"
-          ],
-          "hint": "My brother is tall.",
-          "skill": "Reading comprehension"
-        },
-        {
-          "type": "choice",
-          "prompt": "Alexin vanhemmat ovat vihaisia.",
-          "answer": "Väärin",
-          "options": [
-            "Oikein",
-            "Väärin"
-          ],
-          "hint": "My mom and dad are happy.",
-          "skill": "Reading comprehension"
-        },
-        {
-          "type": "choice",
-          "prompt": "Alexilla on lahja Stevelle.",
-          "answer": "Oikein",
-          "options": [
-            "Oikein",
-            "Väärin"
-          ],
-          "hint": "I have a present for Steve.",
-          "skill": "Reading comprehension"
-        }
-      ],
-      "story": [
-        "I am Alex.",
-        "My brother is tall.",
-        "My mom and dad are happy.",
-        "I have a present for Steve."
-      ],
-      "ref": null
-    }
-  ]
+    ]
 };
-  </script>
+</script>
   <!-- Shared engine reads L and draws the adventure. -->
-  <script src="quest-game.js?v=2"></script>
+  <script src="quest-game.js?v=54"></script>
 </body>
 </html>

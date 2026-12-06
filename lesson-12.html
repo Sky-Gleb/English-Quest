@@ -1,4 +1,5 @@
 <!doctype html>
+<!-- Lesson page: HTML is the screen; the JavaScript below defines questions and/or loads the shared engine. -->
 <html lang="fi">
 <head>
   <meta charset="utf-8">
@@ -20,313 +21,315 @@
   </main>
   <!-- Existing v4 tracker: no server, accounts or network transmission. -->
   <script src="tracking.js?v=4"></script>
-<script src="vocabulary.js?v=1"></script>
+<script src="vocabulary.js?v=54"></script>
+<script src="grammar-bank.js?v=54"></script>
+<script src="grammar.js?v=54"></script>
   <script>
-    // LESSON CONTENT: edit this object to change exercises.
-    // choice: options and answer; tiles: word bank and ordered answer;
-    // spell: lowercase English answer. Each skill appears in parent reports.
-    // Keep id stable so reports stay associated with the right lesson.
-    const L = {
-  "id": "lesson-12",
-  "title": "The Dream House",
-  "description": "Huoneet, huonekalut ja have.",
-  "icon": "🏠",
-  "minutes": 20,
-  "theme": "robot",
-  "scene": [
-    "🏠"
-  ],
-  "intro": "Rakenna kylään uusi koti. Etsi huoneet ja kalusteet.",
-  "missions": [
-    {
-      "title": "Word chest",
-      "desc": "Lue englanninkielinen sana ja valitse oikea suomennos.",
-      "questions": [
+// LESSON CONTENT: edit this object to change exercises.
+// choice: options and answer; tiles: word bank and ordered answer;
+// spell: lowercase English answer. Each skill appears in parent reports.
+// Keep id stable so reports stay associated with the right lesson.
+const L = {
+    "id": "lesson-12",
+    "title": "The Dream House",
+    "description": "Huoneet, huonekalut ja have.",
+    "icon": "🏠",
+    "minutes": 20,
+    "theme": "robot",
+    "scene": [
+        "🏠"
+    ],
+    "intro": "Rakenna kylään uusi koti. Etsi huoneet ja kalusteet.",
+    "missions": [
         {
-          "type": "choice",
-          "prompt": "Kitchen",
-          "answer": "keittiö",
-          "options": [
-            "makuuhuone",
-            "keittiö",
-            "kylpyhuone"
-          ],
-          "hint": "Kitchen = keittiö.",
-          "skill": "Vocabulary: Rooms and furniture"
+            "title": "Word chest",
+            "desc": "Lue englanninkielinen sana ja valitse oikea suomennos.",
+            "questions": [
+                {
+                    "type": "choice",
+                    "prompt": "Kitchen",
+                    "answer": "keittiö",
+                    "options": [
+                        "makuuhuone",
+                        "keittiö",
+                        "kylpyhuone"
+                    ],
+                    "hint": "Kitchen = keittiö.",
+                    "skill": "Vocabulary: Rooms and furniture"
+                },
+                {
+                    "type": "choice",
+                    "prompt": "Bedroom",
+                    "answer": "makuuhuone",
+                    "options": [
+                        "makuuhuone",
+                        "keittiö",
+                        "kylpyhuone"
+                    ],
+                    "hint": "Bedroom = makuuhuone.",
+                    "skill": "Vocabulary: Rooms and furniture"
+                },
+                {
+                    "type": "choice",
+                    "prompt": "Bathroom",
+                    "answer": "kylpyhuone",
+                    "options": [
+                        "sänky",
+                        "makuuhuone",
+                        "kylpyhuone"
+                    ],
+                    "hint": "Bathroom = kylpyhuone.",
+                    "skill": "Vocabulary: Rooms and furniture"
+                },
+                {
+                    "type": "choice",
+                    "prompt": "Bed",
+                    "answer": "sänky",
+                    "options": [
+                        "makuuhuone",
+                        "keittiö",
+                        "sänky"
+                    ],
+                    "hint": "Bed = sänky.",
+                    "skill": "Vocabulary: Rooms and furniture"
+                },
+                {
+                    "type": "choice",
+                    "prompt": "Table",
+                    "answer": "pöytä",
+                    "options": [
+                        "pöytä",
+                        "keittiö",
+                        "sänky"
+                    ],
+                    "hint": "Table = pöytä.",
+                    "skill": "Vocabulary: Rooms and furniture"
+                }
+            ],
+            "story": null,
+            "ref": null
         },
         {
-          "type": "choice",
-          "prompt": "Bedroom",
-          "answer": "makuuhuone",
-          "options": [
-            "makuuhuone",
-            "keittiö",
-            "kylpyhuone"
-          ],
-          "hint": "Bedroom = makuuhuone.",
-          "skill": "Vocabulary: Rooms and furniture"
+            "title": "Grammar gate",
+            "desc": "Valitse oikea vaihtoehto.",
+            "questions": [
+                {
+                    "type": "choice",
+                    "prompt": "I ___ a bed. (minulla on)",
+                    "answer": "have",
+                    "options": [
+                        "are",
+                        "am",
+                        "have"
+                    ],
+                    "skill": "Possession: have",
+                    "hint": "I have = minulla on."
+                },
+                {
+                    "type": "choice",
+                    "prompt": "We ___ a table. (meillä on)",
+                    "answer": "have",
+                    "options": [
+                        "have",
+                        "am",
+                        "is"
+                    ],
+                    "skill": "Possession: have",
+                    "hint": "We have = meillä on."
+                },
+                {
+                    "type": "choice",
+                    "prompt": "They ___ two beds.",
+                    "answer": "have",
+                    "options": [
+                        "is",
+                        "have",
+                        "am"
+                    ],
+                    "skill": "Possession: have",
+                    "hint": "They have = heillä on."
+                },
+                {
+                    "type": "choice",
+                    "prompt": "One: chairs",
+                    "answer": "a chair",
+                    "options": [
+                        "a chair",
+                        "an chair",
+                        "chairs"
+                    ],
+                    "skill": "Articles: a/an",
+                    "hint": "A chair = yksi tuoli."
+                },
+                {
+                    "type": "choice",
+                    "prompt": "Two: a table",
+                    "answer": "tables",
+                    "options": [
+                        "table",
+                        "a tables",
+                        "tables"
+                    ],
+                    "skill": "Regular plurals",
+                    "hint": "Lisää s: table → tables."
+                }
+            ],
+            "story": null,
+            "ref": "I have = minulla on • We have = meillä on • They have = heillä on"
         },
         {
-          "type": "choice",
-          "prompt": "Bathroom",
-          "answer": "kylpyhuone",
-          "options": [
-            "sänky",
-            "makuuhuone",
-            "kylpyhuone"
-          ],
-          "hint": "Bathroom = kylpyhuone.",
-          "skill": "Vocabulary: Rooms and furniture"
+            "title": "Build the bridge",
+            "desc": "Kokoa englanninkielinen lause sanapainikkeilla.",
+            "questions": [
+                {
+                    "type": "tiles",
+                    "prompt": "Minulla on sänky.",
+                    "answer": "I have a bed",
+                    "tiles": [
+                        "bed",
+                        "have",
+                        "I",
+                        "a"
+                    ],
+                    "hint": "I have a bed.",
+                    "skill": "Sentence order: have"
+                },
+                {
+                    "type": "tiles",
+                    "prompt": "Meillä on kaksi pöytää.",
+                    "answer": "We have two tables",
+                    "tiles": [
+                        "have",
+                        "two",
+                        "We",
+                        "tables"
+                    ],
+                    "hint": "We have two tables.",
+                    "skill": "Sentence order: have"
+                },
+                {
+                    "type": "tiles",
+                    "prompt": "Tämä on minun huoneeni.",
+                    "answer": "This is my room",
+                    "tiles": [
+                        "my",
+                        "is",
+                        "room",
+                        "This"
+                    ],
+                    "hint": "This is my room.",
+                    "skill": "Sentence order: this is / my"
+                },
+                {
+                    "type": "tiles",
+                    "prompt": "Heillä on tuoli.",
+                    "answer": "They have a chair",
+                    "tiles": [
+                        "They",
+                        "have",
+                        "chair",
+                        "a"
+                    ],
+                    "hint": "They have a chair.",
+                    "skill": "Sentence order: have"
+                }
+            ],
+            "story": null,
+            "ref": null
         },
         {
-          "type": "choice",
-          "prompt": "Bed",
-          "answer": "sänky",
-          "options": [
-            "makuuhuone",
-            "keittiö",
-            "sänky"
-          ],
-          "hint": "Bed = sänky.",
-          "skill": "Vocabulary: Rooms and furniture"
+            "title": "Secret words",
+            "desc": "Katso sanaa, piilota se ja kokoa se muistista kirjainpainikkeilla.",
+            "questions": [
+                {
+                    "type": "spell",
+                    "prompt": "sänky",
+                    "answer": "bed",
+                    "hint": "Sana on bed. Saat katsoa uudelleen.",
+                    "skill": "Spelling"
+                },
+                {
+                    "type": "spell",
+                    "prompt": "pöytä",
+                    "answer": "table",
+                    "hint": "Sana on table. Saat katsoa uudelleen.",
+                    "skill": "Spelling"
+                },
+                {
+                    "type": "spell",
+                    "prompt": "huone",
+                    "answer": "room",
+                    "hint": "Sana on room. Saat katsoa uudelleen.",
+                    "skill": "Spelling"
+                },
+                {
+                    "type": "spell",
+                    "prompt": "keittiö",
+                    "answer": "kitchen",
+                    "hint": "Sana on kitchen. Saat katsoa uudelleen.",
+                    "skill": "Spelling"
+                },
+                {
+                    "type": "spell",
+                    "prompt": "tuoli",
+                    "answer": "chair",
+                    "hint": "Sana on chair. Saat katsoa uudelleen.",
+                    "skill": "Spelling"
+                }
+            ],
+            "story": null,
+            "ref": null
         },
         {
-          "type": "choice",
-          "prompt": "Table",
-          "answer": "pöytä",
-          "options": [
-            "pöytä",
-            "keittiö",
-            "sänky"
-          ],
-          "hint": "Table = pöytä.",
-          "skill": "Vocabulary: Rooms and furniture"
+            "title": "Adventure story",
+            "desc": "Lue tarina ja valitse oikein tai väärin.",
+            "questions": [
+                {
+                    "type": "choice",
+                    "prompt": "Alexilla on makuuhuone.",
+                    "answer": "Oikein",
+                    "options": [
+                        "Oikein",
+                        "Väärin"
+                    ],
+                    "hint": "I have a bedroom.",
+                    "skill": "Reading comprehension"
+                },
+                {
+                    "type": "choice",
+                    "prompt": "Alexilla on kaksi tuolia.",
+                    "answer": "Väärin",
+                    "options": [
+                        "Oikein",
+                        "Väärin"
+                    ],
+                    "hint": "I have a bed and a chair.",
+                    "skill": "Reading comprehension"
+                },
+                {
+                    "type": "choice",
+                    "prompt": "Alexilla ja Stevellä on keittiö.",
+                    "answer": "Oikein",
+                    "options": [
+                        "Oikein",
+                        "Väärin"
+                    ],
+                    "hint": "Steve and I have a kitchen.",
+                    "skill": "Reading comprehension"
+                }
+            ],
+            "story": [
+                "I am Alex.",
+                "I have a bedroom.",
+                "I have a bed and a chair.",
+                "Steve and I have a kitchen."
+            ],
+            "ref": null
         }
-      ],
-      "story": null,
-      "ref": null
-    },
-    {
-      "title": "Grammar gate",
-      "desc": "Valitse oikea vaihtoehto.",
-      "questions": [
-        {
-          "type": "choice",
-          "prompt": "I ___ a bed. (minulla on)",
-          "answer": "have",
-          "options": [
-            "are",
-            "am",
-            "have"
-          ],
-          "skill": "Possession: have",
-          "hint": "I have = minulla on."
-        },
-        {
-          "type": "choice",
-          "prompt": "We ___ a table. (meillä on)",
-          "answer": "have",
-          "options": [
-            "have",
-            "am",
-            "is"
-          ],
-          "skill": "Possession: have",
-          "hint": "We have = meillä on."
-        },
-        {
-          "type": "choice",
-          "prompt": "They ___ two beds.",
-          "answer": "have",
-          "options": [
-            "is",
-            "have",
-            "am"
-          ],
-          "skill": "Possession: have",
-          "hint": "They have = heillä on."
-        },
-        {
-          "type": "choice",
-          "prompt": "One: chairs",
-          "answer": "a chair",
-          "options": [
-            "a chair",
-            "an chair",
-            "chairs"
-          ],
-          "skill": "Articles: a/an",
-          "hint": "A chair = yksi tuoli."
-        },
-        {
-          "type": "choice",
-          "prompt": "Two: a table",
-          "answer": "tables",
-          "options": [
-            "table",
-            "a tables",
-            "tables"
-          ],
-          "skill": "Regular plurals",
-          "hint": "Lisää s: table → tables."
-        }
-      ],
-      "story": null,
-      "ref": "I have = minulla on • We have = meillä on • They have = heillä on"
-    },
-    {
-      "title": "Build the bridge",
-      "desc": "Kokoa englanninkielinen lause sanapainikkeilla.",
-      "questions": [
-        {
-          "type": "tiles",
-          "prompt": "Minulla on sänky.",
-          "answer": "I have a bed",
-          "tiles": [
-            "bed",
-            "have",
-            "I",
-            "a"
-          ],
-          "hint": "I have a bed.",
-          "skill": "Sentence order: have"
-        },
-        {
-          "type": "tiles",
-          "prompt": "Meillä on kaksi pöytää.",
-          "answer": "We have two tables",
-          "tiles": [
-            "have",
-            "two",
-            "We",
-            "tables"
-          ],
-          "hint": "We have two tables.",
-          "skill": "Sentence order: have"
-        },
-        {
-          "type": "tiles",
-          "prompt": "Tämä on minun huoneeni.",
-          "answer": "This is my room",
-          "tiles": [
-            "my",
-            "is",
-            "room",
-            "This"
-          ],
-          "hint": "This is my room.",
-          "skill": "Sentence order: this is / my"
-        },
-        {
-          "type": "tiles",
-          "prompt": "Heillä on tuoli.",
-          "answer": "They have a chair",
-          "tiles": [
-            "They",
-            "have",
-            "chair",
-            "a"
-          ],
-          "hint": "They have a chair.",
-          "skill": "Sentence order: have"
-        }
-      ],
-      "story": null,
-      "ref": null
-    },
-    {
-      "title": "Secret words",
-      "desc": "Katso sanaa, piilota se ja kokoa se muistista kirjainpainikkeilla.",
-      "questions": [
-        {
-          "type": "spell",
-          "prompt": "sänky",
-          "answer": "bed",
-          "hint": "Sana on bed. Saat katsoa uudelleen.",
-          "skill": "Spelling"
-        },
-        {
-          "type": "spell",
-          "prompt": "pöytä",
-          "answer": "table",
-          "hint": "Sana on table. Saat katsoa uudelleen.",
-          "skill": "Spelling"
-        },
-        {
-          "type": "spell",
-          "prompt": "huone",
-          "answer": "room",
-          "hint": "Sana on room. Saat katsoa uudelleen.",
-          "skill": "Spelling"
-        },
-        {
-          "type": "spell",
-          "prompt": "keittiö",
-          "answer": "kitchen",
-          "hint": "Sana on kitchen. Saat katsoa uudelleen.",
-          "skill": "Spelling"
-        },
-        {
-          "type": "spell",
-          "prompt": "tuoli",
-          "answer": "chair",
-          "hint": "Sana on chair. Saat katsoa uudelleen.",
-          "skill": "Spelling"
-        }
-      ],
-      "story": null,
-      "ref": null
-    },
-    {
-      "title": "Adventure story",
-      "desc": "Lue tarina ja valitse oikein tai väärin.",
-      "questions": [
-        {
-          "type": "choice",
-          "prompt": "Alexilla on makuuhuone.",
-          "answer": "Oikein",
-          "options": [
-            "Oikein",
-            "Väärin"
-          ],
-          "hint": "I have a bedroom.",
-          "skill": "Reading comprehension"
-        },
-        {
-          "type": "choice",
-          "prompt": "Alexilla on kaksi tuolia.",
-          "answer": "Väärin",
-          "options": [
-            "Oikein",
-            "Väärin"
-          ],
-          "hint": "I have a bed and a chair.",
-          "skill": "Reading comprehension"
-        },
-        {
-          "type": "choice",
-          "prompt": "Alexilla ja Stevellä on keittiö.",
-          "answer": "Oikein",
-          "options": [
-            "Oikein",
-            "Väärin"
-          ],
-          "hint": "Steve and I have a kitchen.",
-          "skill": "Reading comprehension"
-        }
-      ],
-      "story": [
-        "I am Alex.",
-        "I have a bedroom.",
-        "I have a bed and a chair.",
-        "Steve and I have a kitchen."
-      ],
-      "ref": null
-    }
-  ]
+    ]
 };
-  </script>
+</script>
   <!-- Shared engine reads L and draws the adventure. -->
-  <script src="quest-game.js?v=2"></script>
+  <script src="quest-game.js?v=54"></script>
 </body>
 </html>

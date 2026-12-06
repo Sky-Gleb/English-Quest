@@ -1,4 +1,5 @@
 <!doctype html>
+<!-- Lesson page: HTML is the screen; the JavaScript below defines questions and/or loads the shared engine. -->
 <html lang="fi">
 <head>
   <meta charset="utf-8">
@@ -20,313 +21,315 @@
   </main>
   <!-- Existing v4 tracker: no server, accounts or network transmission. -->
   <script src="tracking.js?v=4"></script>
-<script src="vocabulary.js?v=1"></script>
+<script src="vocabulary.js?v=54"></script>
+<script src="grammar-bank.js?v=54"></script>
+<script src="grammar.js?v=54"></script>
   <script>
-    // LESSON CONTENT: edit this object to change exercises.
-    // choice: options and answer; tiles: word bank and ordered answer;
-    // spell: lowercase English answer. Each skill appears in parent reports.
-    // Keep id stable so reports stay associated with the right lesson.
-    const L = {
-  "id": "lesson-16",
-  "title": "The Map of Mysteries",
-  "description": "Paikat, where, what, who ja whose.",
-  "icon": "🗺️",
-  "minutes": 20,
-  "theme": "water",
-  "scene": [
-    "🗺️"
-  ],
-  "intro": "Kartta johdattaa eri paikkoihin. Valitse oikea kysymyssana ja löydä reitti.",
-  "missions": [
-    {
-      "title": "Word chest",
-      "desc": "Lue englanninkielinen sana ja valitse oikea suomennos.",
-      "questions": [
+// LESSON CONTENT: edit this object to change exercises.
+// choice: options and answer; tiles: word bank and ordered answer;
+// spell: lowercase English answer. Each skill appears in parent reports.
+// Keep id stable so reports stay associated with the right lesson.
+const L = {
+    "id": "lesson-16",
+    "title": "The Map of Mysteries",
+    "description": "Paikat, where, what, who ja whose.",
+    "icon": "🗺️",
+    "minutes": 20,
+    "theme": "water",
+    "scene": [
+        "🗺️"
+    ],
+    "intro": "Kartta johdattaa eri paikkoihin. Valitse oikea kysymyssana ja löydä reitti.",
+    "missions": [
         {
-          "type": "choice",
-          "prompt": "School",
-          "answer": "koulu",
-          "options": [
-            "kirjasto",
-            "kauppa",
-            "koulu"
-          ],
-          "hint": "School = koulu.",
-          "skill": "Vocabulary: Places and question words"
+            "title": "Word chest",
+            "desc": "Lue englanninkielinen sana ja valitse oikea suomennos.",
+            "questions": [
+                {
+                    "type": "choice",
+                    "prompt": "School",
+                    "answer": "koulu",
+                    "options": [
+                        "kirjasto",
+                        "kauppa",
+                        "koulu"
+                    ],
+                    "hint": "School = koulu.",
+                    "skill": "Vocabulary: Places and question words"
+                },
+                {
+                    "type": "choice",
+                    "prompt": "Shop",
+                    "answer": "kauppa",
+                    "options": [
+                        "asema",
+                        "puisto",
+                        "kauppa"
+                    ],
+                    "hint": "Shop = kauppa.",
+                    "skill": "Vocabulary: Places and question words"
+                },
+                {
+                    "type": "choice",
+                    "prompt": "Park",
+                    "answer": "puisto",
+                    "options": [
+                        "asema",
+                        "koulu",
+                        "puisto"
+                    ],
+                    "hint": "Park = puisto.",
+                    "skill": "Vocabulary: Places and question words"
+                },
+                {
+                    "type": "choice",
+                    "prompt": "Library",
+                    "answer": "kirjasto",
+                    "options": [
+                        "kirjasto",
+                        "asema",
+                        "kauppa"
+                    ],
+                    "hint": "Library = kirjasto.",
+                    "skill": "Vocabulary: Places and question words"
+                },
+                {
+                    "type": "choice",
+                    "prompt": "Station",
+                    "answer": "asema",
+                    "options": [
+                        "koulu",
+                        "kirjasto",
+                        "asema"
+                    ],
+                    "hint": "Station = asema.",
+                    "skill": "Vocabulary: Places and question words"
+                }
+            ],
+            "story": null,
+            "ref": null
         },
         {
-          "type": "choice",
-          "prompt": "Shop",
-          "answer": "kauppa",
-          "options": [
-            "asema",
-            "puisto",
-            "kauppa"
-          ],
-          "hint": "Shop = kauppa.",
-          "skill": "Vocabulary: Places and question words"
+            "title": "Grammar gate",
+            "desc": "Valitse oikea vaihtoehto.",
+            "questions": [
+                {
+                    "type": "choice",
+                    "prompt": "___ is the library? (Missä?)",
+                    "answer": "Where",
+                    "options": [
+                        "Who",
+                        "Where",
+                        "What"
+                    ],
+                    "skill": "Questions: where",
+                    "hint": "Where = missä."
+                },
+                {
+                    "type": "choice",
+                    "prompt": "___ is this? (Mikä?)",
+                    "answer": "What",
+                    "options": [
+                        "Whose",
+                        "Who",
+                        "What"
+                    ],
+                    "skill": "Questions: what",
+                    "hint": "What = mikä."
+                },
+                {
+                    "type": "choice",
+                    "prompt": "___ bag is this? (Kenen?)",
+                    "answer": "Whose",
+                    "options": [
+                        "Who",
+                        "Where",
+                        "Whose"
+                    ],
+                    "skill": "Questions: whose",
+                    "hint": "Whose = kenen."
+                },
+                {
+                    "type": "choice",
+                    "prompt": "___ is at the park? (Kuka?)",
+                    "answer": "Who",
+                    "options": [
+                        "Who",
+                        "What",
+                        "Where"
+                    ],
+                    "skill": "Questions: who",
+                    "hint": "Who = kuka."
+                },
+                {
+                    "type": "choice",
+                    "prompt": "___ books? (Kuinka monta?)",
+                    "answer": "How many",
+                    "options": [
+                        "How many",
+                        "Where",
+                        "Who"
+                    ],
+                    "skill": "Questions: how many",
+                    "hint": "How many = kuinka monta."
+                }
+            ],
+            "story": null,
+            "ref": "Who = kuka • Whose = kenen • Where = missä • What = mikä"
         },
         {
-          "type": "choice",
-          "prompt": "Park",
-          "answer": "puisto",
-          "options": [
-            "asema",
-            "koulu",
-            "puisto"
-          ],
-          "hint": "Park = puisto.",
-          "skill": "Vocabulary: Places and question words"
+            "title": "Build the bridge",
+            "desc": "Kokoa englanninkielinen lause sanapainikkeilla.",
+            "questions": [
+                {
+                    "type": "tiles",
+                    "prompt": "Missä koulu on?",
+                    "answer": "Where is the school",
+                    "tiles": [
+                        "the",
+                        "is",
+                        "school",
+                        "Where"
+                    ],
+                    "hint": "Where is the school?",
+                    "skill": "Sentence order: where"
+                },
+                {
+                    "type": "tiles",
+                    "prompt": "Kenen kirja tämä on?",
+                    "answer": "Whose book is this",
+                    "tiles": [
+                        "Whose",
+                        "is",
+                        "this",
+                        "book"
+                    ],
+                    "hint": "Whose book is this?",
+                    "skill": "Sentence order: whose"
+                },
+                {
+                    "type": "tiles",
+                    "prompt": "Kuka on puistossa?",
+                    "answer": "Who is in the park",
+                    "tiles": [
+                        "Who",
+                        "in",
+                        "the",
+                        "park",
+                        "is"
+                    ],
+                    "hint": "Who is in the park?",
+                    "skill": "Sentence order: question words"
+                },
+                {
+                    "type": "tiles",
+                    "prompt": "Kuinka monta kirjaa?",
+                    "answer": "How many books",
+                    "tiles": [
+                        "How",
+                        "books",
+                        "many"
+                    ],
+                    "hint": "How many books?",
+                    "skill": "Sentence order: question words"
+                }
+            ],
+            "story": null,
+            "ref": null
         },
         {
-          "type": "choice",
-          "prompt": "Library",
-          "answer": "kirjasto",
-          "options": [
-            "kirjasto",
-            "asema",
-            "kauppa"
-          ],
-          "hint": "Library = kirjasto.",
-          "skill": "Vocabulary: Places and question words"
+            "title": "Secret words",
+            "desc": "Katso sanaa, piilota se ja kokoa se muistista kirjainpainikkeilla.",
+            "questions": [
+                {
+                    "type": "spell",
+                    "prompt": "koulu",
+                    "answer": "school",
+                    "hint": "Sana on school. Saat katsoa uudelleen.",
+                    "skill": "Spelling"
+                },
+                {
+                    "type": "spell",
+                    "prompt": "puisto",
+                    "answer": "park",
+                    "hint": "Sana on park. Saat katsoa uudelleen.",
+                    "skill": "Spelling"
+                },
+                {
+                    "type": "spell",
+                    "prompt": "kauppa",
+                    "answer": "shop",
+                    "hint": "Sana on shop. Saat katsoa uudelleen.",
+                    "skill": "Spelling"
+                },
+                {
+                    "type": "spell",
+                    "prompt": "asema",
+                    "answer": "station",
+                    "hint": "Sana on station. Saat katsoa uudelleen.",
+                    "skill": "Spelling"
+                },
+                {
+                    "type": "spell",
+                    "prompt": "kenen",
+                    "answer": "whose",
+                    "hint": "Sana on whose. Saat katsoa uudelleen.",
+                    "skill": "Spelling"
+                }
+            ],
+            "story": null,
+            "ref": null
         },
         {
-          "type": "choice",
-          "prompt": "Station",
-          "answer": "asema",
-          "options": [
-            "koulu",
-            "kirjasto",
-            "asema"
-          ],
-          "hint": "Station = asema.",
-          "skill": "Vocabulary: Places and question words"
+            "title": "Adventure story",
+            "desc": "Lue tarina ja valitse oikein tai väärin.",
+            "questions": [
+                {
+                    "type": "choice",
+                    "prompt": "Alex on puistossa.",
+                    "answer": "Oikein",
+                    "options": [
+                        "Oikein",
+                        "Väärin"
+                    ],
+                    "hint": "Alex is in the park.",
+                    "skill": "Reading comprehension"
+                },
+                {
+                    "type": "choice",
+                    "prompt": "Steve on koulussa.",
+                    "answer": "Väärin",
+                    "options": [
+                        "Oikein",
+                        "Väärin"
+                    ],
+                    "hint": "Steve is at the station.",
+                    "skill": "Reading comprehension"
+                },
+                {
+                    "type": "choice",
+                    "prompt": "Laukussa on kolme kirjaa.",
+                    "answer": "Oikein",
+                    "options": [
+                        "Oikein",
+                        "Väärin"
+                    ],
+                    "hint": "There are three books in the bag.",
+                    "skill": "Reading comprehension"
+                }
+            ],
+            "story": [
+                "Alex is in the park.",
+                "Steve is at the station.",
+                "This is Alex’s book.",
+                "There are three books in the bag."
+            ],
+            "ref": null
         }
-      ],
-      "story": null,
-      "ref": null
-    },
-    {
-      "title": "Grammar gate",
-      "desc": "Valitse oikea vaihtoehto.",
-      "questions": [
-        {
-          "type": "choice",
-          "prompt": "___ is the library? (Missä?)",
-          "answer": "Where",
-          "options": [
-            "Who",
-            "Where",
-            "What"
-          ],
-          "skill": "Questions: where",
-          "hint": "Where = missä."
-        },
-        {
-          "type": "choice",
-          "prompt": "___ is this? (Mikä?)",
-          "answer": "What",
-          "options": [
-            "Whose",
-            "Who",
-            "What"
-          ],
-          "skill": "Questions: what",
-          "hint": "What = mikä."
-        },
-        {
-          "type": "choice",
-          "prompt": "___ bag is this? (Kenen?)",
-          "answer": "Whose",
-          "options": [
-            "Who",
-            "Where",
-            "Whose"
-          ],
-          "skill": "Questions: whose",
-          "hint": "Whose = kenen."
-        },
-        {
-          "type": "choice",
-          "prompt": "___ is at the park? (Kuka?)",
-          "answer": "Who",
-          "options": [
-            "Who",
-            "What",
-            "Where"
-          ],
-          "skill": "Questions: who",
-          "hint": "Who = kuka."
-        },
-        {
-          "type": "choice",
-          "prompt": "___ books? (Kuinka monta?)",
-          "answer": "How many",
-          "options": [
-            "How many",
-            "Where",
-            "Who"
-          ],
-          "skill": "Questions: how many",
-          "hint": "How many = kuinka monta."
-        }
-      ],
-      "story": null,
-      "ref": "Who = kuka • Whose = kenen • Where = missä • What = mikä"
-    },
-    {
-      "title": "Build the bridge",
-      "desc": "Kokoa englanninkielinen lause sanapainikkeilla.",
-      "questions": [
-        {
-          "type": "tiles",
-          "prompt": "Missä koulu on?",
-          "answer": "Where is the school",
-          "tiles": [
-            "the",
-            "is",
-            "school",
-            "Where"
-          ],
-          "hint": "Where is the school?",
-          "skill": "Sentence order: where"
-        },
-        {
-          "type": "tiles",
-          "prompt": "Kenen kirja tämä on?",
-          "answer": "Whose book is this",
-          "tiles": [
-            "Whose",
-            "is",
-            "this",
-            "book"
-          ],
-          "hint": "Whose book is this?",
-          "skill": "Sentence order: whose"
-        },
-        {
-          "type": "tiles",
-          "prompt": "Kuka on puistossa?",
-          "answer": "Who is in the park",
-          "tiles": [
-            "Who",
-            "in",
-            "the",
-            "park",
-            "is"
-          ],
-          "hint": "Who is in the park?",
-          "skill": "Sentence order: question words"
-        },
-        {
-          "type": "tiles",
-          "prompt": "Kuinka monta kirjaa?",
-          "answer": "How many books",
-          "tiles": [
-            "How",
-            "books",
-            "many"
-          ],
-          "hint": "How many books?",
-          "skill": "Sentence order: question words"
-        }
-      ],
-      "story": null,
-      "ref": null
-    },
-    {
-      "title": "Secret words",
-      "desc": "Katso sanaa, piilota se ja kokoa se muistista kirjainpainikkeilla.",
-      "questions": [
-        {
-          "type": "spell",
-          "prompt": "koulu",
-          "answer": "school",
-          "hint": "Sana on school. Saat katsoa uudelleen.",
-          "skill": "Spelling"
-        },
-        {
-          "type": "spell",
-          "prompt": "puisto",
-          "answer": "park",
-          "hint": "Sana on park. Saat katsoa uudelleen.",
-          "skill": "Spelling"
-        },
-        {
-          "type": "spell",
-          "prompt": "kauppa",
-          "answer": "shop",
-          "hint": "Sana on shop. Saat katsoa uudelleen.",
-          "skill": "Spelling"
-        },
-        {
-          "type": "spell",
-          "prompt": "asema",
-          "answer": "station",
-          "hint": "Sana on station. Saat katsoa uudelleen.",
-          "skill": "Spelling"
-        },
-        {
-          "type": "spell",
-          "prompt": "kenen",
-          "answer": "whose",
-          "hint": "Sana on whose. Saat katsoa uudelleen.",
-          "skill": "Spelling"
-        }
-      ],
-      "story": null,
-      "ref": null
-    },
-    {
-      "title": "Adventure story",
-      "desc": "Lue tarina ja valitse oikein tai väärin.",
-      "questions": [
-        {
-          "type": "choice",
-          "prompt": "Alex on puistossa.",
-          "answer": "Oikein",
-          "options": [
-            "Oikein",
-            "Väärin"
-          ],
-          "hint": "Alex is in the park.",
-          "skill": "Reading comprehension"
-        },
-        {
-          "type": "choice",
-          "prompt": "Steve on koulussa.",
-          "answer": "Väärin",
-          "options": [
-            "Oikein",
-            "Väärin"
-          ],
-          "hint": "Steve is at the station.",
-          "skill": "Reading comprehension"
-        },
-        {
-          "type": "choice",
-          "prompt": "Laukussa on kolme kirjaa.",
-          "answer": "Oikein",
-          "options": [
-            "Oikein",
-            "Väärin"
-          ],
-          "hint": "There are three books in the bag.",
-          "skill": "Reading comprehension"
-        }
-      ],
-      "story": [
-        "Alex is in the park.",
-        "Steve is at the station.",
-        "This is Alex’s book.",
-        "There are three books in the bag."
-      ],
-      "ref": null
-    }
-  ]
+    ]
 };
-  </script>
+</script>
   <!-- Shared engine reads L and draws the adventure. -->
-  <script src="quest-game.js?v=2"></script>
+  <script src="quest-game.js?v=54"></script>
 </body>
 </html>

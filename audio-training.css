@@ -1,0 +1,139 @@
+/* Shared mobile-first styles for all three audio rooms. */
+:root {
+    color-scheme: dark;
+    --bg: #182c25;
+    --panel: #273d32;
+    --line: #476451;
+    --text: #f5f3df;
+    --muted: #c0d0bf;
+    --green: #a6e583;
+    --gold: #ffdf8a;
+}
+* {
+    box-sizing: border-box;
+}
+[hidden] {
+    display: none !important;
+}
+body {
+    margin: 0;
+    color: var(--text);
+    background: linear-gradient(180deg,#223d35,var(--bg));
+    font: 16px/1.5 system-ui,sans-serif;
+    min-height: 100dvh;
+}
+main {
+    max-width: 620px;
+    margin: auto;
+    padding: max(14px,env(safe-area-inset-top)) 16px max(24px,env(safe-area-inset-bottom));
+}
+header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: .5px;
+}
+a {
+    color: var(--green);
+}
+.panel {
+    border: 2px solid var(--line);
+    background: var(--panel);
+    border-radius: 20px;
+    padding: 18px;
+    margin: 16px 0;
+    box-shadow: 0 4px 0 #10221a;
+}
+.hero {
+    text-align: center;
+    background: radial-gradient(ellipse at top,#36584c,var(--panel));
+}
+#roomIcon,.large {
+    font-size: 46px;
+    margin: 0;
+}
+h1,h2,p {
+    margin: 0 0 10px;
+    overflow-wrap: anywhere;
+}
+h1 {
+    font-size: clamp(24px,7vw,34px);
+}
+h2 {
+    font-size: clamp(22px,6vw,32px);
+    line-height: 1.25;
+}
+.muted,footer {
+    font-size: 14px;
+    color: var(--muted);
+}
+button,.back {
+    display: block;
+    font: inherit;
+    font-weight: 700;
+    border: 2px solid #68816b;
+    border-radius: 12px;
+    padding: 12px;
+    background: #344e3e;
+    color: var(--text);
+    min-height: 48px;
+    width: 100%;
+    margin: 8px 0;
+    text-align: center;
+    touch-action: manipulation;
+    cursor: pointer;
+}
+button.primary {
+    background: var(--green);
+    color: #182c25;
+    border-color: var(--green);
+}
+button:disabled {
+    opacity: .5;
+    cursor: default;
+}
+button:focus-visible,a:focus-visible,summary:focus-visible {
+    outline: 3px solid var(--gold);
+    outline-offset: 3px;
+}
+.row {
+    display: flex;
+    gap: 8px;
+}
+.row button {
+    flex: 1;
+    min-width: 0;
+}
+#choices button {
+    font-size: 18px;
+}
+#recordPanel {
+    margin-top: 12px;
+    padding: 12px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+}
+summary {
+    cursor: pointer;
+    font-weight: 700;
+}
+audio {
+    width: 100%;
+    margin: 8px 0;
+}
+#feedback {
+    min-height: 28px;
+    color: var(--green);
+    margin: 12px 0;
+}
+.dragon {
+    border-left: 3px solid var(--gold);
+    padding-left: 12px;
+    color: var(--gold);
+}
+footer {
+    text-align: center;
+}

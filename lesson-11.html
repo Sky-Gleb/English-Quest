@@ -1,4 +1,5 @@
 <!doctype html>
+<!-- Lesson page: HTML is the screen; the JavaScript below defines questions and/or loads the shared engine. -->
 <html lang="fi">
 <head>
   <meta charset="utf-8">
@@ -20,315 +21,317 @@
   </main>
   <!-- Existing v4 tracker: no server, accounts or network transmission. -->
   <script src="tracking.js?v=4"></script>
-<script src="vocabulary.js?v=1"></script>
+<script src="vocabulary.js?v=54"></script>
+<script src="grammar-bank.js?v=54"></script>
+<script src="grammar.js?v=54"></script>
   <script>
-    // LESSON CONTENT: edit this object to change exercises.
-    // choice: options and answer; tiles: word bank and ordered answer;
-    // spell: lowercase English answer. Each skill appears in parent reports.
-    // Keep id stable so reports stay associated with the right lesson.
-    const L = {
-  "id": "lesson-11",
-  "title": "The Woodland Challenge",
-  "description": "Eläimet, can, käskyt ja sijainti.",
-  "icon": "🏕️",
-  "minutes": 20,
-  "theme": "forest",
-  "scene": [
-    "🏕️"
-  ],
-  "intro": "Metsän vartija tarvitsee apua. Kertaa tuttuja taitoja ja avaa portti.",
-  "missions": [
-    {
-      "title": "Word chest",
-      "desc": "Lue englanninkielinen sana ja valitse oikea suomennos.",
-      "questions": [
+// LESSON CONTENT: edit this object to change exercises.
+// choice: options and answer; tiles: word bank and ordered answer;
+// spell: lowercase English answer. Each skill appears in parent reports.
+// Keep id stable so reports stay associated with the right lesson.
+const L = {
+    "id": "lesson-11",
+    "title": "The Woodland Challenge",
+    "description": "Eläimet, can, käskyt ja sijainti.",
+    "icon": "🏕️",
+    "minutes": 20,
+    "theme": "forest",
+    "scene": [
+        "🏕️"
+    ],
+    "intro": "Metsän vartija tarvitsee apua. Kertaa tuttuja taitoja ja avaa portti.",
+    "missions": [
         {
-          "type": "choice",
-          "prompt": "Rabbit",
-          "answer": "kani",
-          "options": [
-            "karhu",
-            "kani",
-            "metsä"
-          ],
-          "hint": "Rabbit = kani.",
-          "skill": "Vocabulary: Revision: nature and abilities"
+            "title": "Word chest",
+            "desc": "Lue englanninkielinen sana ja valitse oikea suomennos.",
+            "questions": [
+                {
+                    "type": "choice",
+                    "prompt": "Rabbit",
+                    "answer": "kani",
+                    "options": [
+                        "karhu",
+                        "kani",
+                        "metsä"
+                    ],
+                    "hint": "Rabbit = kani.",
+                    "skill": "Vocabulary: Revision: nature and abilities"
+                },
+                {
+                    "type": "choice",
+                    "prompt": "Forest",
+                    "answer": "metsä",
+                    "options": [
+                        "metsä",
+                        "joki",
+                        "karhu"
+                    ],
+                    "hint": "Forest = metsä.",
+                    "skill": "Vocabulary: Revision: nature and abilities"
+                },
+                {
+                    "type": "choice",
+                    "prompt": "River",
+                    "answer": "joki",
+                    "options": [
+                        "joki",
+                        "hypätä",
+                        "karhu"
+                    ],
+                    "hint": "River = joki.",
+                    "skill": "Vocabulary: Revision: nature and abilities"
+                },
+                {
+                    "type": "choice",
+                    "prompt": "Bear",
+                    "answer": "karhu",
+                    "options": [
+                        "hypätä",
+                        "karhu",
+                        "metsä"
+                    ],
+                    "hint": "Bear = karhu.",
+                    "skill": "Vocabulary: Revision: nature and abilities"
+                },
+                {
+                    "type": "choice",
+                    "prompt": "Jump",
+                    "answer": "hypätä",
+                    "options": [
+                        "hypätä",
+                        "karhu",
+                        "joki"
+                    ],
+                    "hint": "Jump = hypätä.",
+                    "skill": "Vocabulary: Revision: nature and abilities"
+                }
+            ],
+            "story": null,
+            "ref": null
         },
         {
-          "type": "choice",
-          "prompt": "Forest",
-          "answer": "metsä",
-          "options": [
-            "metsä",
-            "joki",
-            "karhu"
-          ],
-          "hint": "Forest = metsä.",
-          "skill": "Vocabulary: Revision: nature and abilities"
+            "title": "Grammar gate",
+            "desc": "Valitse oikea vaihtoehto.",
+            "questions": [
+                {
+                    "type": "choice",
+                    "prompt": "The rabbit ___ jump. (osaa)",
+                    "answer": "can",
+                    "options": [
+                        "can",
+                        "is",
+                        "can't"
+                    ],
+                    "skill": "Ability: can/can’t",
+                    "hint": "Can = osaa."
+                },
+                {
+                    "type": "choice",
+                    "prompt": "___ touch the flower! (Älä)",
+                    "answer": "Don’t",
+                    "options": [
+                        "Do",
+                        "Don’t",
+                        "Where"
+                    ],
+                    "skill": "Commands: don’t",
+                    "hint": "Don’t = älä."
+                },
+                {
+                    "type": "choice",
+                    "prompt": "The book is ___ the table. (päällä)",
+                    "answer": "on",
+                    "options": [
+                        "under",
+                        "in",
+                        "on"
+                    ],
+                    "skill": "Place: in/on/under",
+                    "hint": "On = päällä."
+                },
+                {
+                    "type": "choice",
+                    "prompt": "Two bears ___ big.",
+                    "answer": "are",
+                    "options": [
+                        "are",
+                        "is",
+                        "am"
+                    ],
+                    "skill": "Grammar: am/is/are",
+                    "hint": "Two bears = they."
+                },
+                {
+                    "type": "choice",
+                    "prompt": "___ is the fox? (Missä?)",
+                    "answer": "Where",
+                    "options": [
+                        "Whose",
+                        "Where",
+                        "Can"
+                    ],
+                    "skill": "Questions: where",
+                    "hint": "Where = missä."
+                }
+            ],
+            "story": null,
+            "ref": "can = osaa • Don’t = älä • Where = missä • They are = he ovat"
         },
         {
-          "type": "choice",
-          "prompt": "River",
-          "answer": "joki",
-          "options": [
-            "joki",
-            "hypätä",
-            "karhu"
-          ],
-          "hint": "River = joki.",
-          "skill": "Vocabulary: Revision: nature and abilities"
+            "title": "Build the bridge",
+            "desc": "Kokoa englanninkielinen lause sanapainikkeilla.",
+            "questions": [
+                {
+                    "type": "tiles",
+                    "prompt": "Osaatko hypätä?",
+                    "answer": "Can you jump",
+                    "tiles": [
+                        "you",
+                        "jump",
+                        "Can"
+                    ],
+                    "hint": "Can you jump?",
+                    "skill": "Sentence order: can questions"
+                },
+                {
+                    "type": "tiles",
+                    "prompt": "Älä koske puuhun!",
+                    "answer": "Don’t touch the tree",
+                    "tiles": [
+                        "touch",
+                        "the",
+                        "Don’t",
+                        "tree"
+                    ],
+                    "hint": "Don’t touch the tree.",
+                    "skill": "Sentence order: don’t commands"
+                },
+                {
+                    "type": "tiles",
+                    "prompt": "Kirja on pöydän alla.",
+                    "answer": "The book is under the table",
+                    "tiles": [
+                        "under",
+                        "book",
+                        "The",
+                        "is",
+                        "the",
+                        "table"
+                    ],
+                    "hint": "The book is under the table.",
+                    "skill": "Sentence order: place"
+                },
+                {
+                    "type": "tiles",
+                    "prompt": "He ovat metsässä.",
+                    "answer": "They are in the forest",
+                    "tiles": [
+                        "forest",
+                        "are",
+                        "in",
+                        "the",
+                        "They"
+                    ],
+                    "hint": "They are in the forest.",
+                    "skill": "Sentence order: they are"
+                }
+            ],
+            "story": null,
+            "ref": null
         },
         {
-          "type": "choice",
-          "prompt": "Bear",
-          "answer": "karhu",
-          "options": [
-            "hypätä",
-            "karhu",
-            "metsä"
-          ],
-          "hint": "Bear = karhu.",
-          "skill": "Vocabulary: Revision: nature and abilities"
+            "title": "Secret words",
+            "desc": "Katso sanaa, piilota se ja kokoa se muistista kirjainpainikkeilla.",
+            "questions": [
+                {
+                    "type": "spell",
+                    "prompt": "he",
+                    "answer": "they",
+                    "hint": "Sana on they. Saat katsoa uudelleen.",
+                    "skill": "Spelling"
+                },
+                {
+                    "type": "spell",
+                    "prompt": "sinä",
+                    "answer": "you",
+                    "hint": "Sana on you. Saat katsoa uudelleen.",
+                    "skill": "Spelling"
+                },
+                {
+                    "type": "spell",
+                    "prompt": "kettu",
+                    "answer": "fox",
+                    "hint": "Sana on fox. Saat katsoa uudelleen.",
+                    "skill": "Spelling"
+                },
+                {
+                    "type": "spell",
+                    "prompt": "veli",
+                    "answer": "brother",
+                    "hint": "Sana on brother. Saat katsoa uudelleen.",
+                    "skill": "Spelling"
+                },
+                {
+                    "type": "spell",
+                    "prompt": "missä",
+                    "answer": "where",
+                    "hint": "Sana on where. Saat katsoa uudelleen.",
+                    "skill": "Spelling"
+                }
+            ],
+            "story": null,
+            "ref": null
         },
         {
-          "type": "choice",
-          "prompt": "Jump",
-          "answer": "hypätä",
-          "options": [
-            "hypätä",
-            "karhu",
-            "joki"
-          ],
-          "hint": "Jump = hypätä.",
-          "skill": "Vocabulary: Revision: nature and abilities"
+            "title": "Adventure story",
+            "desc": "Lue tarina ja valitse oikein tai väärin.",
+            "questions": [
+                {
+                    "type": "choice",
+                    "prompt": "Kani osaa hypätä.",
+                    "answer": "Oikein",
+                    "options": [
+                        "Oikein",
+                        "Väärin"
+                    ],
+                    "hint": "The rabbit can jump.",
+                    "skill": "Reading comprehension"
+                },
+                {
+                    "type": "choice",
+                    "prompt": "Kettu on puun päällä.",
+                    "answer": "Väärin",
+                    "options": [
+                        "Oikein",
+                        "Väärin"
+                    ],
+                    "hint": "The fox is under a tree.",
+                    "skill": "Reading comprehension"
+                },
+                {
+                    "type": "choice",
+                    "prompt": "Steve sanoo, ettei saa juosta.",
+                    "answer": "Oikein",
+                    "options": [
+                        "Oikein",
+                        "Väärin"
+                    ],
+                    "hint": "Don’t run!",
+                    "skill": "Reading comprehension"
+                }
+            ],
+            "story": [
+                "Alex and Steve are in a forest.",
+                "The rabbit can jump.",
+                "The fox is under a tree.",
+                "Steve says, “Don’t run!”"
+            ],
+            "ref": null
         }
-      ],
-      "story": null,
-      "ref": null
-    },
-    {
-      "title": "Grammar gate",
-      "desc": "Valitse oikea vaihtoehto.",
-      "questions": [
-        {
-          "type": "choice",
-          "prompt": "The rabbit ___ jump. (osaa)",
-          "answer": "can",
-          "options": [
-            "can",
-            "is",
-            "can't"
-          ],
-          "skill": "Ability: can/can’t",
-          "hint": "Can = osaa."
-        },
-        {
-          "type": "choice",
-          "prompt": "___ touch the flower! (Älä)",
-          "answer": "Don’t",
-          "options": [
-            "Do",
-            "Don’t",
-            "Where"
-          ],
-          "skill": "Commands: don’t",
-          "hint": "Don’t = älä."
-        },
-        {
-          "type": "choice",
-          "prompt": "The book is ___ the table. (päällä)",
-          "answer": "on",
-          "options": [
-            "under",
-            "in",
-            "on"
-          ],
-          "skill": "Place: in/on/under",
-          "hint": "On = päällä."
-        },
-        {
-          "type": "choice",
-          "prompt": "Two bears ___ big.",
-          "answer": "are",
-          "options": [
-            "are",
-            "is",
-            "am"
-          ],
-          "skill": "Grammar: am/is/are",
-          "hint": "Two bears = they."
-        },
-        {
-          "type": "choice",
-          "prompt": "___ is the fox? (Missä?)",
-          "answer": "Where",
-          "options": [
-            "Whose",
-            "Where",
-            "Can"
-          ],
-          "skill": "Questions: where",
-          "hint": "Where = missä."
-        }
-      ],
-      "story": null,
-      "ref": "can = osaa • Don’t = älä • Where = missä • They are = he ovat"
-    },
-    {
-      "title": "Build the bridge",
-      "desc": "Kokoa englanninkielinen lause sanapainikkeilla.",
-      "questions": [
-        {
-          "type": "tiles",
-          "prompt": "Osaatko hypätä?",
-          "answer": "Can you jump",
-          "tiles": [
-            "you",
-            "jump",
-            "Can"
-          ],
-          "hint": "Can you jump?",
-          "skill": "Sentence order: can questions"
-        },
-        {
-          "type": "tiles",
-          "prompt": "Älä koske puuhun!",
-          "answer": "Don’t touch the tree",
-          "tiles": [
-            "touch",
-            "the",
-            "Don’t",
-            "tree"
-          ],
-          "hint": "Don’t touch the tree.",
-          "skill": "Sentence order: don’t commands"
-        },
-        {
-          "type": "tiles",
-          "prompt": "Kirja on pöydän alla.",
-          "answer": "The book is under the table",
-          "tiles": [
-            "under",
-            "book",
-            "The",
-            "is",
-            "the",
-            "table"
-          ],
-          "hint": "The book is under the table.",
-          "skill": "Sentence order: place"
-        },
-        {
-          "type": "tiles",
-          "prompt": "He ovat metsässä.",
-          "answer": "They are in the forest",
-          "tiles": [
-            "forest",
-            "are",
-            "in",
-            "the",
-            "They"
-          ],
-          "hint": "They are in the forest.",
-          "skill": "Sentence order: they are"
-        }
-      ],
-      "story": null,
-      "ref": null
-    },
-    {
-      "title": "Secret words",
-      "desc": "Katso sanaa, piilota se ja kokoa se muistista kirjainpainikkeilla.",
-      "questions": [
-        {
-          "type": "spell",
-          "prompt": "he",
-          "answer": "they",
-          "hint": "Sana on they. Saat katsoa uudelleen.",
-          "skill": "Spelling"
-        },
-        {
-          "type": "spell",
-          "prompt": "sinä",
-          "answer": "you",
-          "hint": "Sana on you. Saat katsoa uudelleen.",
-          "skill": "Spelling"
-        },
-        {
-          "type": "spell",
-          "prompt": "kettu",
-          "answer": "fox",
-          "hint": "Sana on fox. Saat katsoa uudelleen.",
-          "skill": "Spelling"
-        },
-        {
-          "type": "spell",
-          "prompt": "veli",
-          "answer": "brother",
-          "hint": "Sana on brother. Saat katsoa uudelleen.",
-          "skill": "Spelling"
-        },
-        {
-          "type": "spell",
-          "prompt": "missä",
-          "answer": "where",
-          "hint": "Sana on where. Saat katsoa uudelleen.",
-          "skill": "Spelling"
-        }
-      ],
-      "story": null,
-      "ref": null
-    },
-    {
-      "title": "Adventure story",
-      "desc": "Lue tarina ja valitse oikein tai väärin.",
-      "questions": [
-        {
-          "type": "choice",
-          "prompt": "Kani osaa hypätä.",
-          "answer": "Oikein",
-          "options": [
-            "Oikein",
-            "Väärin"
-          ],
-          "hint": "The rabbit can jump.",
-          "skill": "Reading comprehension"
-        },
-        {
-          "type": "choice",
-          "prompt": "Kettu on puun päällä.",
-          "answer": "Väärin",
-          "options": [
-            "Oikein",
-            "Väärin"
-          ],
-          "hint": "The fox is under a tree.",
-          "skill": "Reading comprehension"
-        },
-        {
-          "type": "choice",
-          "prompt": "Steve sanoo, ettei saa juosta.",
-          "answer": "Oikein",
-          "options": [
-            "Oikein",
-            "Väärin"
-          ],
-          "hint": "Don’t run!",
-          "skill": "Reading comprehension"
-        }
-      ],
-      "story": [
-        "Alex and Steve are in a forest.",
-        "The rabbit can jump.",
-        "The fox is under a tree.",
-        "Steve says, “Don’t run!”"
-      ],
-      "ref": null
-    }
-  ]
+    ]
 };
-  </script>
+</script>
   <!-- Shared engine reads L and draws the adventure. -->
-  <script src="quest-game.js?v=2"></script>
+  <script src="quest-game.js?v=54"></script>
 </body>
 </html>

@@ -1,0 +1,62 @@
+<!doctype html>
+<!-- Audio room layout: audio-training.js fills in the selected room and handles button presses. -->
+<html lang="fi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#182c25">
+  <title>English Quest – Audio Training</title>
+  <link rel="stylesheet" href="audio-training.css?v=55">
+  <script defer src="tracking.js?v=55"></script>
+  <script defer src="vocabulary.js?v=54"></script>
+  <script defer src="revision.js?v=54"></script>
+  <script defer src="audio-memory.js?v=55"></script>
+  <script defer src="audio-training.js?v=55"></script>
+</head>
+<body>
+<main>
+  <header><a href="index.html">← Seikkailut</a><span>ENGLISH QUEST</span></header>
+  <section class="panel hero">
+    <div id="roomIcon" aria-hidden="true"></div>
+    <h1 id="roomTitle">Harjoitushuone</h1>
+    <p id="roomIntro"></p>
+  </section>
+  <section id="welcome" class="panel">
+    <p id="roomRules"></p>
+    <p id="modeInfo" class="muted"></p>
+    <button id="start" class="primary">Aloita harjoittelu</button>
+  </section>
+  <section id="exercise" class="panel" hidden>
+    <p id="progress" class="muted"></p>
+    <h2 id="prompt"></h2>
+    <p id="meaning" class="muted"></p>
+    <p id="dragonReply" class="dragon" hidden></p>
+    <div class="row">
+      <button id="listen">🔊 Kuuntele</button>
+      <button id="slow">🐢 Hitaasti</button>
+    </div>
+    <button id="reveal" hidden>Näytä kuultu sana</button>
+    <div id="choices" class="choices"></div>
+    <div id="speechControls" hidden>
+      <button id="speak" class="primary">🎙 Paina ja puhu</button>
+      <button id="stopSpeech" hidden>Lopeta kuuntelu</button>
+      <p class="muted" id="recognitionHelp"></p>
+      <details id="recordPanel">
+        <summary>Äänitä ja kuuntele itse</summary>
+        <p class="muted">Äänesi on vain tämän sivun muistissa. Voit kuunnella tai poistaa sen. Ei automaattista arviota.</p>
+        <div class="row"><button id="record">● Äänitä</button><button id="stopRecord" disabled>Lopeta</button></div>
+        <audio id="recording" controls hidden></audio>
+        <button id="discard" disabled>Poista äänitys</button>
+      </details>
+    </div>
+    <p id="feedback" role="status" aria-live="polite"></p>
+    <div class="row"><button id="skip">Ohita</button><button id="next" class="primary">Seuraava →</button></div>
+  </section>
+  <section id="finish" class="panel" hidden>
+    <p class="large" aria-hidden="true">✨</p><h2>Well done!</h2><p>Hienoa, että harjoittelit!</p>
+    <button id="restart" class="primary">Harjoittele uudelleen</button><a class="back" href="index.html">Takaisin seikkailuihin</a>
+  </section>
+  <footer>Oma tahti • Ei arvosanoja • Ei aikarajaa</footer>
+</main>
+</body>
+</html>

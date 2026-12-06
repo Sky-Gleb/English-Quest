@@ -1,4 +1,5 @@
 <!doctype html>
+<!-- Lesson page: HTML is the screen; the JavaScript below defines questions and/or loads the shared engine. -->
 <html lang="fi">
 <head>
   <meta charset="utf-8">
@@ -20,313 +21,315 @@
   </main>
   <!-- Existing v4 tracker: no server, accounts or network transmission. -->
   <script src="tracking.js?v=4"></script>
-<script src="vocabulary.js?v=1"></script>
+<script src="vocabulary.js?v=54"></script>
+<script src="grammar-bank.js?v=54"></script>
+<script src="grammar.js?v=54"></script>
   <script>
-    // LESSON CONTENT: edit this object to change exercises.
-    // choice: options and answer; tiles: word bank and ordered answer;
-    // spell: lowercase English answer. Each skill appears in parent reports.
-    // Keep id stable so reports stay associated with the right lesson.
-    const L = {
-  "id": "lesson-19",
-  "title": "The Mystery Arcade",
-  "description": "Koulu, tietokoneet, kysymykset ja kielteiset lauseet.",
-  "icon": "🎮",
-  "minutes": 20,
-  "theme": "arcade",
-  "scene": [
-    "🎮"
-  ],
-  "intro": "Pelihallin portti avautuu, kun löydät oikeat sanat ja kysymykset.",
-  "missions": [
-    {
-      "title": "Word chest",
-      "desc": "Lue englanninkielinen sana ja valitse oikea suomennos.",
-      "questions": [
+// LESSON CONTENT: edit this object to change exercises.
+// choice: options and answer; tiles: word bank and ordered answer;
+// spell: lowercase English answer. Each skill appears in parent reports.
+// Keep id stable so reports stay associated with the right lesson.
+const L = {
+    "id": "lesson-19",
+    "title": "The Mystery Arcade",
+    "description": "Koulu, tietokoneet, kysymykset ja kielteiset lauseet.",
+    "icon": "🎮",
+    "minutes": 20,
+    "theme": "arcade",
+    "scene": [
+        "🎮"
+    ],
+    "intro": "Pelihallin portti avautuu, kun löydät oikeat sanat ja kysymykset.",
+    "missions": [
         {
-          "type": "choice",
-          "prompt": "Keyboard",
-          "answer": "näppäimistö",
-          "options": [
-            "laturi",
-            "näppäimistö",
-            "perjantai"
-          ],
-          "hint": "Keyboard = näppäimistö.",
-          "skill": "Vocabulary: Revision: school and technology"
+            "title": "Word chest",
+            "desc": "Lue englanninkielinen sana ja valitse oikea suomennos.",
+            "questions": [
+                {
+                    "type": "choice",
+                    "prompt": "Keyboard",
+                    "answer": "näppäimistö",
+                    "options": [
+                        "laturi",
+                        "näppäimistö",
+                        "perjantai"
+                    ],
+                    "hint": "Keyboard = näppäimistö.",
+                    "skill": "Vocabulary: Revision: school and technology"
+                },
+                {
+                    "type": "choice",
+                    "prompt": "Charger",
+                    "answer": "laturi",
+                    "options": [
+                        "perjantai",
+                        "maanantai",
+                        "laturi"
+                    ],
+                    "hint": "Charger = laturi.",
+                    "skill": "Vocabulary: Revision: school and technology"
+                },
+                {
+                    "type": "choice",
+                    "prompt": "Pencil",
+                    "answer": "lyijykynä",
+                    "options": [
+                        "lyijykynä",
+                        "perjantai",
+                        "laturi"
+                    ],
+                    "hint": "Pencil = lyijykynä.",
+                    "skill": "Vocabulary: Revision: school and technology"
+                },
+                {
+                    "type": "choice",
+                    "prompt": "Monday",
+                    "answer": "maanantai",
+                    "options": [
+                        "lyijykynä",
+                        "maanantai",
+                        "näppäimistö"
+                    ],
+                    "hint": "Monday = maanantai.",
+                    "skill": "Vocabulary: Revision: school and technology"
+                },
+                {
+                    "type": "choice",
+                    "prompt": "Friday",
+                    "answer": "perjantai",
+                    "options": [
+                        "perjantai",
+                        "lyijykynä",
+                        "näppäimistö"
+                    ],
+                    "hint": "Friday = perjantai.",
+                    "skill": "Vocabulary: Revision: school and technology"
+                }
+            ],
+            "story": null,
+            "ref": null
         },
         {
-          "type": "choice",
-          "prompt": "Charger",
-          "answer": "laturi",
-          "options": [
-            "perjantai",
-            "maanantai",
-            "laturi"
-          ],
-          "hint": "Charger = laturi.",
-          "skill": "Vocabulary: Revision: school and technology"
+            "title": "Grammar gate",
+            "desc": "Valitse oikea vaihtoehto.",
+            "questions": [
+                {
+                    "type": "choice",
+                    "prompt": "___ you have a pencil?",
+                    "answer": "Do",
+                    "options": [
+                        "Is",
+                        "Do",
+                        "Am"
+                    ],
+                    "skill": "Questions: do you have",
+                    "hint": "Do you have = onko sinulla?"
+                },
+                {
+                    "type": "choice",
+                    "prompt": "I ___ have a charger. (ei ole)",
+                    "answer": "don’t",
+                    "options": [
+                        "is",
+                        "am",
+                        "don’t"
+                    ],
+                    "skill": "Possession: don’t have",
+                    "hint": "I don’t have."
+                },
+                {
+                    "type": "choice",
+                    "prompt": "___ you happy?",
+                    "answer": "Are",
+                    "options": [
+                        "Do",
+                        "Is",
+                        "Are"
+                    ],
+                    "skill": "Questions: am/is/are",
+                    "hint": "You are → Are you?"
+                },
+                {
+                    "type": "choice",
+                    "prompt": "___ you play? (Osaatko?)",
+                    "answer": "Can",
+                    "options": [
+                        "Can",
+                        "Are",
+                        "Is"
+                    ],
+                    "skill": "Questions: can",
+                    "hint": "Can you play?"
+                },
+                {
+                    "type": "choice",
+                    "prompt": "___ is the computer? (Missä?)",
+                    "answer": "Where",
+                    "options": [
+                        "Who",
+                        "Where",
+                        "Whose"
+                    ],
+                    "skill": "Questions: where",
+                    "hint": "Where = missä."
+                }
+            ],
+            "story": null,
+            "ref": "Are you…? • Do you have…? • Can you…? • Where is…?"
         },
         {
-          "type": "choice",
-          "prompt": "Pencil",
-          "answer": "lyijykynä",
-          "options": [
-            "lyijykynä",
-            "perjantai",
-            "laturi"
-          ],
-          "hint": "Pencil = lyijykynä.",
-          "skill": "Vocabulary: Revision: school and technology"
+            "title": "Build the bridge",
+            "desc": "Kokoa englanninkielinen lause sanapainikkeilla.",
+            "questions": [
+                {
+                    "type": "tiles",
+                    "prompt": "Onko sinulla kynää?",
+                    "answer": "Do you have a pencil",
+                    "tiles": [
+                        "a",
+                        "pencil",
+                        "have",
+                        "you",
+                        "Do"
+                    ],
+                    "hint": "Do you have a pencil?",
+                    "skill": "Sentence order: do you have"
+                },
+                {
+                    "type": "tiles",
+                    "prompt": "Minulla ei ole laturia.",
+                    "answer": "I don’t have a charger",
+                    "tiles": [
+                        "I",
+                        "a",
+                        "charger",
+                        "don’t",
+                        "have"
+                    ],
+                    "hint": "I don’t have a charger.",
+                    "skill": "Sentence order: don’t have"
+                },
+                {
+                    "type": "tiles",
+                    "prompt": "Oletko iloinen?",
+                    "answer": "Are you happy",
+                    "tiles": [
+                        "happy",
+                        "Are",
+                        "you"
+                    ],
+                    "hint": "Are you happy?",
+                    "skill": "Sentence order: am/is/are questions"
+                },
+                {
+                    "type": "tiles",
+                    "prompt": "Osaatko pelata?",
+                    "answer": "Can you play",
+                    "tiles": [
+                        "play",
+                        "you",
+                        "Can"
+                    ],
+                    "hint": "Can you play?",
+                    "skill": "Sentence order: can questions"
+                }
+            ],
+            "story": null,
+            "ref": null
         },
         {
-          "type": "choice",
-          "prompt": "Monday",
-          "answer": "maanantai",
-          "options": [
-            "lyijykynä",
-            "maanantai",
-            "näppäimistö"
-          ],
-          "hint": "Monday = maanantai.",
-          "skill": "Vocabulary: Revision: school and technology"
+            "title": "Secret words",
+            "desc": "Katso sanaa, piilota se ja kokoa se muistista kirjainpainikkeilla.",
+            "questions": [
+                {
+                    "type": "spell",
+                    "prompt": "laturi",
+                    "answer": "charger",
+                    "hint": "Sana on charger. Saat katsoa uudelleen.",
+                    "skill": "Spelling"
+                },
+                {
+                    "type": "spell",
+                    "prompt": "lyijykynä",
+                    "answer": "pencil",
+                    "hint": "Sana on pencil. Saat katsoa uudelleen.",
+                    "skill": "Spelling"
+                },
+                {
+                    "type": "spell",
+                    "prompt": "koulu",
+                    "answer": "school",
+                    "hint": "Sana on school. Saat katsoa uudelleen.",
+                    "skill": "Spelling"
+                },
+                {
+                    "type": "spell",
+                    "prompt": "tämä",
+                    "answer": "this",
+                    "hint": "Sana on this. Saat katsoa uudelleen.",
+                    "skill": "Spelling"
+                },
+                {
+                    "type": "spell",
+                    "prompt": "sinä",
+                    "answer": "you",
+                    "hint": "Sana on you. Saat katsoa uudelleen.",
+                    "skill": "Spelling"
+                }
+            ],
+            "story": null,
+            "ref": null
         },
         {
-          "type": "choice",
-          "prompt": "Friday",
-          "answer": "perjantai",
-          "options": [
-            "perjantai",
-            "lyijykynä",
-            "näppäimistö"
-          ],
-          "hint": "Friday = perjantai.",
-          "skill": "Vocabulary: Revision: school and technology"
+            "title": "Adventure story",
+            "desc": "Lue tarina ja valitse oikein tai väärin.",
+            "questions": [
+                {
+                    "type": "choice",
+                    "prompt": "Tänään on perjantai.",
+                    "answer": "Oikein",
+                    "options": [
+                        "Oikein",
+                        "Väärin"
+                    ],
+                    "hint": "It is Friday.",
+                    "skill": "Reading comprehension"
+                },
+                {
+                    "type": "choice",
+                    "prompt": "Alexilla ei ole kynää.",
+                    "answer": "Väärin",
+                    "options": [
+                        "Oikein",
+                        "Väärin"
+                    ],
+                    "hint": "She has a pencil and a book.",
+                    "skill": "Reading comprehension"
+                },
+                {
+                    "type": "choice",
+                    "prompt": "Stevellä ei ole laturia.",
+                    "answer": "Oikein",
+                    "options": [
+                        "Oikein",
+                        "Väärin"
+                    ],
+                    "hint": "Steve has a computer but no charger.",
+                    "skill": "Reading comprehension"
+                }
+            ],
+            "story": [
+                "It is Friday.",
+                "Alex is at school.",
+                "She has a pencil and a book.",
+                "Steve has a computer but no charger."
+            ],
+            "ref": null
         }
-      ],
-      "story": null,
-      "ref": null
-    },
-    {
-      "title": "Grammar gate",
-      "desc": "Valitse oikea vaihtoehto.",
-      "questions": [
-        {
-          "type": "choice",
-          "prompt": "___ you have a pencil?",
-          "answer": "Do",
-          "options": [
-            "Is",
-            "Do",
-            "Am"
-          ],
-          "skill": "Questions: do you have",
-          "hint": "Do you have = onko sinulla?"
-        },
-        {
-          "type": "choice",
-          "prompt": "I ___ have a charger. (ei ole)",
-          "answer": "don’t",
-          "options": [
-            "is",
-            "am",
-            "don’t"
-          ],
-          "skill": "Possession: don’t have",
-          "hint": "I don’t have."
-        },
-        {
-          "type": "choice",
-          "prompt": "___ you happy?",
-          "answer": "Are",
-          "options": [
-            "Do",
-            "Is",
-            "Are"
-          ],
-          "skill": "Questions: am/is/are",
-          "hint": "You are → Are you?"
-        },
-        {
-          "type": "choice",
-          "prompt": "___ you play? (Osaatko?)",
-          "answer": "Can",
-          "options": [
-            "Can",
-            "Are",
-            "Is"
-          ],
-          "skill": "Questions: can",
-          "hint": "Can you play?"
-        },
-        {
-          "type": "choice",
-          "prompt": "___ is the computer? (Missä?)",
-          "answer": "Where",
-          "options": [
-            "Who",
-            "Where",
-            "Whose"
-          ],
-          "skill": "Questions: where",
-          "hint": "Where = missä."
-        }
-      ],
-      "story": null,
-      "ref": "Are you…? • Do you have…? • Can you…? • Where is…?"
-    },
-    {
-      "title": "Build the bridge",
-      "desc": "Kokoa englanninkielinen lause sanapainikkeilla.",
-      "questions": [
-        {
-          "type": "tiles",
-          "prompt": "Onko sinulla kynää?",
-          "answer": "Do you have a pencil",
-          "tiles": [
-            "a",
-            "pencil",
-            "have",
-            "you",
-            "Do"
-          ],
-          "hint": "Do you have a pencil?",
-          "skill": "Sentence order: do you have"
-        },
-        {
-          "type": "tiles",
-          "prompt": "Minulla ei ole laturia.",
-          "answer": "I don’t have a charger",
-          "tiles": [
-            "I",
-            "a",
-            "charger",
-            "don’t",
-            "have"
-          ],
-          "hint": "I don’t have a charger.",
-          "skill": "Sentence order: don’t have"
-        },
-        {
-          "type": "tiles",
-          "prompt": "Oletko iloinen?",
-          "answer": "Are you happy",
-          "tiles": [
-            "happy",
-            "Are",
-            "you"
-          ],
-          "hint": "Are you happy?",
-          "skill": "Sentence order: am/is/are questions"
-        },
-        {
-          "type": "tiles",
-          "prompt": "Osaatko pelata?",
-          "answer": "Can you play",
-          "tiles": [
-            "play",
-            "you",
-            "Can"
-          ],
-          "hint": "Can you play?",
-          "skill": "Sentence order: can questions"
-        }
-      ],
-      "story": null,
-      "ref": null
-    },
-    {
-      "title": "Secret words",
-      "desc": "Katso sanaa, piilota se ja kokoa se muistista kirjainpainikkeilla.",
-      "questions": [
-        {
-          "type": "spell",
-          "prompt": "laturi",
-          "answer": "charger",
-          "hint": "Sana on charger. Saat katsoa uudelleen.",
-          "skill": "Spelling"
-        },
-        {
-          "type": "spell",
-          "prompt": "lyijykynä",
-          "answer": "pencil",
-          "hint": "Sana on pencil. Saat katsoa uudelleen.",
-          "skill": "Spelling"
-        },
-        {
-          "type": "spell",
-          "prompt": "koulu",
-          "answer": "school",
-          "hint": "Sana on school. Saat katsoa uudelleen.",
-          "skill": "Spelling"
-        },
-        {
-          "type": "spell",
-          "prompt": "tämä",
-          "answer": "this",
-          "hint": "Sana on this. Saat katsoa uudelleen.",
-          "skill": "Spelling"
-        },
-        {
-          "type": "spell",
-          "prompt": "sinä",
-          "answer": "you",
-          "hint": "Sana on you. Saat katsoa uudelleen.",
-          "skill": "Spelling"
-        }
-      ],
-      "story": null,
-      "ref": null
-    },
-    {
-      "title": "Adventure story",
-      "desc": "Lue tarina ja valitse oikein tai väärin.",
-      "questions": [
-        {
-          "type": "choice",
-          "prompt": "Tänään on perjantai.",
-          "answer": "Oikein",
-          "options": [
-            "Oikein",
-            "Väärin"
-          ],
-          "hint": "It is Friday.",
-          "skill": "Reading comprehension"
-        },
-        {
-          "type": "choice",
-          "prompt": "Alexilla ei ole kynää.",
-          "answer": "Väärin",
-          "options": [
-            "Oikein",
-            "Väärin"
-          ],
-          "hint": "She has a pencil and a book.",
-          "skill": "Reading comprehension"
-        },
-        {
-          "type": "choice",
-          "prompt": "Stevellä ei ole laturia.",
-          "answer": "Oikein",
-          "options": [
-            "Oikein",
-            "Väärin"
-          ],
-          "hint": "Steve has a computer but no charger.",
-          "skill": "Reading comprehension"
-        }
-      ],
-      "story": [
-        "It is Friday.",
-        "Alex is at school.",
-        "She has a pencil and a book.",
-        "Steve has a computer but no charger."
-      ],
-      "ref": null
-    }
-  ]
+    ]
 };
-  </script>
+</script>
   <!-- Shared engine reads L and draws the adventure. -->
-  <script src="quest-game.js?v=2"></script>
+  <script src="quest-game.js?v=54"></script>
 </body>
 </html>
