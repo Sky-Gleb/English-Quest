@@ -1,0 +1,113 @@
+/* English Quest 7 — the visual theme shared by every screen.
+   Change these colours to restyle the app; the learning logic is elsewhere. */
+:root {
+    color-scheme: dark;
+    --bg: #142625;
+    --panel: #233634;
+    --edge: #4a5b50;
+    --line: #4a5b50;
+    --light: #f0e5cc;
+    --text: #f0e5cc;
+    --muted: #c1c9bd;
+    --gold: #dfc38d;
+    --green: #b7cf8e;
+    --button: #354b43;
+    --parchment: #d7bc91;
+    --ink: #292b23;
+    --heading: Georgia, 'Times New Roman', serif;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--light);
+    font: 16px/1.5 system-ui, -apple-system, sans-serif;
+    min-height: 100vh;
+}
+h1, h2 { font-family: var(--heading); color: var(--light); letter-spacing: .01em; }
+h1 { line-height: 1.15; }
+a { color: var(--green); }
+button, select, input, a { touch-action: manipulation; }
+button, select { font: inherit; color: var(--light); }
+button, select, input[type="search"], input[type="time"], #syncForm input:not([type="checkbox"]), #importReport {
+    background: var(--button); border: 1px solid #718477; border-radius: 6px;
+}
+button { min-height: 44px; cursor: pointer; }
+button.primary, .primary { background: var(--green); color: #172a22; border-color: var(--green); box-shadow: 0 3px 0 #627c51; font-weight: 750; }
+button.secondary { background: transparent; border-color: var(--edge); }
+button:focus-visible, a:focus-visible, select:focus-visible, input:focus-visible, summary:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+button:disabled { opacity: .55; cursor: default; }
+img { max-width: 100%; }
+.muted { color: var(--muted); }
+.brand { font-family: var(--heading); color: var(--gold); font-weight: 800; letter-spacing: .06em; }
+.panel, .card, .item, .metric, .audio-room .hero {
+    background: var(--panel); border: 1px solid var(--edge); border-radius: 8px;
+    box-shadow: 0 3px 0 #0f201e;
+}
+/* The old game screens keep all original controls and instructional text. */
+.quest-exercise .scene {
+    background: #253b36 var(--scene-art, url('art-valley.png')) center / cover no-repeat;
+    border: 1px solid var(--edge); border-radius: 8px;
+    image-rendering: pixelated;
+    min-height: 108px;
+}
+.quest-exercise .scene::before, .quest-exercise .scene::after { display: none; }
+.quest-exercise .scene .icon { padding: 3px 8px; border-radius: 5px; background: #152b25c4; }
+.quest-exercise[data-world="forest"] { --scene-art: url('art-forest.png'); }
+.quest-exercise[data-world="kingdom"] { --scene-art: url('art-kingdom.png'); }
+.quest-exercise[data-world="crystal"] { --scene-art: url('art-crystal.png'); }
+.quest-exercise[data-world="book"] { --scene-art: url('art-book.png'); }
+.quest-exercise[data-world="forge"] { --scene-art: url('art-forge.png'); }
+.quest-exercise[data-world="castle"] { --scene-art: url('art-castle.png'); }
+.quest-exercise .prompt, .quest-exercise .word, .quest-exercise .spell-answer { color: var(--light); }
+.quest-exercise .word, .quest-exercise .story, .quest-exercise .spell-answer { background: #172a29; border-radius: 6px; }
+.quest-exercise .selected { border: 2px solid var(--gold); background: #425747; }
+.quest-exercise .path .done { background: #9ab578; }
+.quest-exercise .path .active { background: var(--gold); }
+.quest-exercise .hint { background: #2e3931; color: #f0dfb9; border-color: var(--gold); }
+.quest-exercise .keyboard button { border-radius: 5px; }
+.audio-room .hero { border-top: 3px solid var(--gold); }
+.audio-room .row button { min-width: 0; overflow-wrap: anywhere; }
+/* Parent interface is quieter than the child hub. Statistics stay legible. */
+.adult main { padding-bottom: calc(92px + env(safe-area-inset-bottom)); }
+.adult-title { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.adult-title h1 { margin-top: 18px; }
+.gear { display: grid; place-items: center; flex: 0 0 44px; width: 44px; height: 44px; border: 1px solid var(--edge); border-radius: 7px; color: var(--gold); background: var(--panel); font-size: 24px; text-decoration: none; }
+.adult .panel { padding: 16px; }
+.adult details { border-radius: 7px; border-color: var(--edge); }
+.adult .metric { min-width: 0; padding: 12px; box-shadow: none; }
+.adult .metric strong { font-family: var(--heading); color: var(--gold); font-size: 26px; }
+.adult .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.adult #streakCards { grid-template-columns: repeat(3,minmax(0,1fr)); }
+.adult #streakCards .metric { padding: 9px; }
+.adult #streakCards .metric .muted { font-size: 12px; }
+.adult .skill-bar { border-bottom: 1px solid var(--edge); padding-bottom: 8px; }
+.adult progress, .hub progress { accent-color: var(--green); }
+.adult #recommendations { background: var(--parchment); color: var(--ink); padding: 10px 14px; border-radius: 6px; }
+.adult #recommendations a { color: #294d32; font-weight: 750; }
+.adult .activity-calendar { gap: 3px; }
+.adult .activity-day { min-height: 24px; background: #2c403a; }
+.adult .activity-day.active { background: var(--green); color: var(--ink); }
+.adult .activity-week .muted { font-size: 10px; }
+.report-art { width: 100%; max-height: 135px; object-fit: cover; object-position: center; border-radius: 6px; image-rendering: pixelated; }
+.settings-jumps { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; margin: 18px 0; }
+.settings-jumps a { display: grid; place-items: center; min-height: 48px; border: 1px solid var(--edge); border-radius: 6px; background: var(--panel); color: var(--light); text-decoration: none; text-align: center; padding: 8px; }
+.adult input[type="checkbox"] { accent-color: var(--green); }
+.adult section[id], .adult h2[id] { scroll-margin-top: 16px; }
+@media (min-width: 650px) { .adult .metrics { grid-template-columns: repeat(4,minmax(0,1fr)); } }
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; transition: none !important; } }
+/* Segmented filters and compact overview, without changing report calculations. */
+.visually-hidden { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+.adult .period-tabs { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:4px; background:#192d2a; padding:4px; border-radius:8px; }
+.adult .period-tabs button { border:0; background:transparent; min-height:44px; padding:6px; }
+.adult .period-tabs button[aria-pressed="true"] { background:var(--gold); color:var(--ink); font-weight:750; }
+.adult .calendar-detail { background:transparent; padding:9px; margin:4px 0; box-shadow:none; }
+.adult .calendar-detail summary { font-size:14px; }
+.adult .calendar-detail .activity-calendar { margin-top:12px; }
+.adult #overviewCards .metric .muted { font-size:13px; }
+.adult #overviewCards .metric { padding:9px 12px; }
+.adult #reminderSettings input[type="checkbox"] { appearance:none; cursor:pointer; display:inline-block; width:42px; height:24px; border-radius:14px; border:1px solid #879283; background:#394b43; position:relative; margin:0 6px 0 0; vertical-align:middle; }
+.adult #reminderSettings input[type="checkbox"]::before { content:''; position:absolute; width:18px; height:18px; top:2px; left:2px; border-radius:50%; background:#d8dac9; }
+.adult #reminderSettings input[type="checkbox"]:checked { background:#688750; }
+.adult #reminderSettings input[type="checkbox"]:checked::before { left:20px; background:#f0dfb9; }

@@ -1,13 +1,35 @@
-/* English Quest 6.0 — service worker (offline support).
+/* English Quest 7.0 — service worker (offline support).
  * All paths are relative to the repository, so GitHub Pages project URLs work.
  * Only public app files are cached. Student reports stay in localStorage.
  */
 'use strict';
 const BASE = new URL('./', self.location.href);
 const PREFIX = 'english-quest:' + BASE.pathname + ':';
-const CACHE = PREFIX + 'v6.0'; // Increase when changing the offline engine.
+const CACHE = PREFIX + 'v7.0'; // Increase when changing the offline engine.
 const CORE = [
     'index.html',
+    'fantasy.css',
+    'worlds.css',
+    'worlds.js',
+    'art-book.png',
+    'art-castle.png',
+    'art-cat.png',
+    'art-nav-home.png',
+    'art-nav-worlds.png',
+    'art-nav-training.png',
+    'art-nav-parent.png',
+    'art-dragon.png',
+    'art-crystal.png',
+    'art-forest.png',
+    'art-forge.png',
+    'art-gem.png',
+    'art-headphones.png',
+    'art-kingdom.png',
+    'art-mage.png',
+    'art-map.png',
+    'art-mic.png',
+    'art-report.png',
+    'art-valley.png',
     'app.js',
     'manifest.webmanifest',
     'offline.html',
@@ -21,6 +43,7 @@ const CORE = [
     'dashboard.css',
     'learning-overview.js',
     'dashboard.js',
+    'dashboard-ui.js',
     'reminders.js',
     'settings.js',
     'parent.css',

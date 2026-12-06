@@ -1,6 +1,21 @@
-/* Shared navigation: the child can return to Play from either parent page. */
-.quest-nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0; }
-.quest-nav a { flex: 1 1 120px; text-align: center; padding: 12px 8px; border: 1px solid #68816b; border-radius: 10px; background: #273d32; color: #f5f3df; text-decoration: none; font-size: 14px; font-weight: 650; }
-.quest-nav a[aria-current="page"] { background: #a6e583; color: #193022; }
-.quest-nav a:focus-visible { outline: 3px solid #ffdf8a; outline-offset: 3px; }
+/* The bottom bar stays visible on the hub and adult pages, not inside exercises.
+   This prevents accidental navigation in the middle of a question. */
+.quest-nav {
+    position: fixed; z-index: 20; bottom: 0; left: 50%; transform: translateX(-50%);
+    width: min(100%, 860px); display: grid; grid-template-columns: repeat(4,minmax(0,1fr));
+    gap: 3px; margin: 0; padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
+    background: #192e2a; border: 1px solid #495e53; border-radius: 12px 12px 0 0;
+    box-shadow: 0 -4px 16px #08171577;
+}
+.quest-nav a { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 58px; min-width: 0; gap: 1px; border-radius: 7px; color: #c2c9b9; text-decoration: none; font-size: clamp(10px,2.9vw,13px); }
+.quest-nav a span { font-size: 24px; line-height: 1.15; }
+.quest-nav a b { font-weight: 650; }
+.quest-nav a[aria-current="page"] { background: #354d3b; color: #f0d496; }
+.quest-nav a:focus-visible { outline: 3px solid #dfc38d; outline-offset: -3px; }
 [hidden] { display: none !important; }
+/* Pixel-art icons are decorative; the text labels remain accessible. */
+.quest-nav a span { width: 30px; height: 27px; font-size: 0; background-position: center; background-size: contain; background-repeat: no-repeat; image-rendering: pixelated; border-radius: 3px; }
+.quest-nav a[data-tab="home"] span { background-image: url('art-nav-home.png'); }
+.quest-nav a[data-tab="worlds"] span { background-image: url('art-nav-worlds.png'); }
+.quest-nav a[data-tab="training"] span { background-image: url('art-nav-training.png'); }
+.quest-nav a[data-tab="parent"] span { background-image: url('art-nav-parent.png'); }

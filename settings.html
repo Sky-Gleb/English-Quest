@@ -2,8 +2,9 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>English Quest – Settings</title>
 <link rel="stylesheet" href="parent.css?v=54"><link rel="stylesheet" href="navigation.css?v=60"><link rel="stylesheet" href="dashboard.css?v=60">
 <script defer src="tracking.js?v=56"></script><script defer src="sync.js?v=56"></script><script defer src="audio-parent.js?v=60"></script><script defer src="sync-ui.js?v=55"></script><script defer src="app.js?v=60"></script><script defer src="learning-overview.js?v=60"></script><script defer src="reminders.js?v=60"></script><script defer src="settings.js?v=60"></script>
-</head><body><main><header><span>ENGLISH QUEST / PARENT SETTINGS</span></header><nav class="quest-nav" aria-label="Main navigation"><a href="index.html">Pelaa / Play</a><a href="parent.html">Oppiminen / Dashboard</a><a href="settings.html" aria-current="page">Asetukset / Settings</a></nav>
-<h1>Settings</h1><p class="muted">Parent-controlled preferences on this device. This page is not password-protected.</p>
+<link rel="stylesheet" href="fantasy.css?v=70">
+</head><body class="adult"><main><header><span>ENGLISH QUEST / PARENT SETTINGS</span></header><nav class="quest-nav" aria-label="Main navigation"><a data-tab="home" href="index.html"><span aria-hidden="true">⌂</span><b>Play</b></a><a data-tab="worlds" href="index.html#worlds"><span aria-hidden="true">▤</span><b>Worlds</b></a><a data-tab="training" href="index.html#training"><span aria-hidden="true">⚔</span><b>Training</b></a><a data-tab="parent" href="parent.html"><span aria-hidden="true">▥</span><b>Dashboard</b></a></nav>
+<h1>Settings</h1><div class="settings-jumps"><a href="#reminderSettings">Reminders</a><a href="#audioSettings">Audio &amp; privacy</a><a href="#syncTitle">Cloud</a><a href="#storage">Storage</a></div><p class="muted">Parent-controlled preferences on this device. This page is not password-protected.</p>
 <section class="panel" id="reminderSettings"><h2>Reminders &amp; weekly reports</h2>
 <label><input id="practiceEnabled" type="checkbox"> Show a gentle daily practice reminder in Play</label>
 <label for="practiceTime">Preferred practice time</label><input id="practiceTime" type="time" value="18:00">
@@ -13,7 +14,7 @@
 <p class="muted">The optional report is generated locally. For reminders while the app is closed, download a calendar event and import it into your calendar. Calendar notifications depend on your calendar app; English Quest does not send push notifications or email.</p>
 <div class="actions"><button id="practiceCalendar">Download daily calendar reminder</button><button id="weeklyCalendar">Download weekly calendar reminder</button></div><p id="preferencesStatus" role="status" class="muted"></p>
 </section>
-<section class="panel"><h2>Audio &amp; privacy</h2><p><a href="speech-tools.html?mode=diagnostics">Microphone tests and advanced pronunciation consent</a></p>    <details><summary>Adult settings: microphone and speech recognition</summary>
+<section class="panel" id="audioSettings"><h2>Audio &amp; privacy</h2><p><a href="speech-tools.html?mode=diagnostics">Microphone tests and advanced pronunciation consent</a></p>    <details><summary>Adult settings: microphone and speech recognition</summary>
       <p class="muted">On-device recognition is preferred. If it is unavailable, the child can record and replay locally or answer with buttons. This page is not password-protected.</p>
       <button id="installSpeechPack" disabled>Install English on-device language pack</button><p class="muted" id="speechPackStatus" role="status"></p>
       <label><input id="speechConsent" type="checkbox"> Allow browser/provider speech recognition when local recognition is not available.</label>
@@ -40,10 +41,10 @@
     <div class="actions"><button id="backupAll">Download full backup</button><label for="importReport">Import JSON backup</label><input id="importReport" type="file" accept=".json,application/json"></div>
     <p id="importStatus" role="status" class="muted"></p>
   </section>
-<section class="panel" id="storage"><h2>Offline &amp; maintenance</h2><details class="app-tools" id="app-tools"><summary>📱 Sovelluksen asetukset / App settings</summary>
+<section class="panel" id="storage"><h2>Offline &amp; maintenance</h2><section id="install-panel" aria-label="App installation"><button id="install-app" type="button" class="primary" aria-controls="install-info">Install English Quest</button><p class="muted" id="install-info" role="status" hidden></p></section><details class="app-tools" id="app-tools"><summary>📱 Sovelluksen asetukset / App settings</summary>
 <p class="muted">Offline: tallenna kaikki nykyiset seikkailut laitteelle internetyhteyden aikana.</p>
 <button id="offline-download" type="button" disabled>↓ Tallenna seikkailut offlineen</button>
 <p class="muted" id="app-status" role="status" aria-live="polite">Tarkistetaan offline-tukea…</p>
 </details>
 <p class="muted">Back up before deleting reports. Cloud copies are not removed by local deletion.</p><button id="clear" class="danger">Delete all local reports</button><p id="deleteStatus" role="status" class="muted"></p></section>
-<p class="muted">English Quest 6.0 — Learning dashboard update</p></main></body></html>
+<p class="muted">English Quest 7.0 — Adventure Worlds</p></main></body></html>
