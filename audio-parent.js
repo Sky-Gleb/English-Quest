@@ -15,7 +15,7 @@
             $('speechConsent').checked = false;
         }
     }
-    $('speechConsent').addEventListener('change', () => {
+    if ($('speechConsent')) $('speechConsent').addEventListener('change', () => {
         const checked = $('speechConsent').checked;
         if (checked && !confirm('Allow the browser’s speech provider to process microphone audio on this device when local recognition is unavailable? This may send a child’s voice to that provider. Review its privacy terms first.')) {
             $('speechConsent').checked = false;
@@ -52,7 +52,7 @@
             $('speechPackStatus').textContent = 'Could not check the local language pack.';
         }
     }
-    $('installSpeechPack').onclick = async () => {
+    if ($('installSpeechPack')) $('installSpeechPack').onclick = async () => {
         $('installSpeechPack').disabled = true;
         $('speechPackStatus').textContent = 'Installing the English language pack…';
         try {
@@ -101,12 +101,15 @@
         if (!rows.length)
             list.textContent = 'No listening or automatic word-recognition practice recorded yet.';
     }
+    if ($('audioMetrics')) {
     window.addEventListener('pageshow', renderAudio);
     window.addEventListener('quest-reports-changed', renderAudio);
     window.addEventListener('storage', renderAudio);
     $('refresh').addEventListener('click', renderAudio);
-    $('clear').addEventListener('click', renderAudio);
-    consentState();
-    checkPack();
     renderAudio();
+    }
+    if ($('speechConsent')) {
+        consentState();
+        checkPack();
+    }
 })();

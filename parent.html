@@ -12,14 +12,43 @@
   <script defer src="grammar.js?v=54"></script>
   <script defer src="sync.js?v=56"></script>
   <script defer src="audio-memory.js?v=55"></script>
-  <script defer src="parent.js?v=56"></script>
-  <script defer src="audio-parent.js?v=56"></script>
-  <script defer src="sync-ui.js?v=55"></script>
+  <script defer src="parent.js?v=60"></script>
+  <script defer src="audio-parent.js?v=60"></script>
+  <script defer src="learning-overview.js?v=60"></script>
+  <script defer src="dashboard.js?v=60"></script>
+  <link rel="stylesheet" href="navigation.css?v=60">
+  <link rel="stylesheet" href="dashboard.css?v=60">
 </head>
 <body>
 <main>
   <header><a href="index.html">← Adventures</a><span>ENGLISH QUEST / PARENT AREA</span></header>
+  <nav class="quest-nav" aria-label="Main navigation"><a href="index.html">Pelaa / Play</a><a href="parent.html" aria-current="page">Oppiminen / Dashboard</a><a href="settings.html">Asetukset / Settings</a></nav>
   <h1>Learning dashboard</h1>
+  <p class="muted">A private view of practice, not a school grade. No password protection. <a href="settings.html#reminderSettings">Configure optional weekly reports and reminders.</a></p>
+  <section class="panel" aria-labelledby="overviewNew">
+    <h2 id="overviewNew">Learning at a glance</h2>
+    <label for="overviewPeriod">Overview period</label>
+    <select id="overviewPeriod"><option value="7">Last 7 days</option><option value="30">Last 30 days</option><option value="all">All time</option></select>
+    <div id="overviewCards" class="metrics" aria-live="polite"></div>
+    <h3>Skill practice</h3><div id="skillBars"></div>
+    <p class="muted">Independent answers are first-attempt correct without hints. Speech estimates are excluded. This is practice evidence, not mastery or a school grade.</p>
+    <h3>Suggested next practice</h3><div id="recommendations"></div>
+  </section>
+  <section class="panel" aria-labelledby="streakTitle">
+    <h2 id="streakTitle">Activity &amp; streaks</h2>
+    <div id="streakCards" class="metrics"></div>
+    <h3>Last 8 weeks (including this week)</h3><div id="activityCalendar" class="activity-calendar"></div>
+    <p class="muted">Each day with a submitted answer or participation counts once, across synced sessions. Dates use this device's local time and the recorded session start. A streak stays current through today or yesterday. Breaks are normal.</p>
+  </section>
+  <section class="panel" id="weeklyReports" hidden aria-labelledby="weeklyTitle">
+    <h2 id="weeklyTitle">Weekly parent report</h2>
+    <p class="muted">Optional, generated on this device when you open the dashboard. No email is sent.</p>
+    <label for="weeklyPeriod">Report week</label><select id="weeklyPeriod"><option value="previous">Previous completed week (Mon–Sun)</option><option value="current">This week so far</option></select>
+    <div id="weeklySummary" aria-live="polite"></div>
+    <div class="actions"><button id="weeklyDownload" class="primary">Download weekly report (.txt)</button><button id="weeklyCopy">Copy weekly report</button></div><p id="weeklyStatus" role="status" class="muted"></p>
+  </section>
+  <details class="panel" open><summary>Detailed learning records</summary>
+  <p class="muted">The lesson filter below applies to session details and original exports. Vocabulary, grammar and audio memory remain cumulative.</p>
   <p class="muted">A private view of practice, not a school grade. Reports are stored in this browser on this device. This page is not password-protected.</p>
   <section class="panel">
     <label for="filter">Choose a lesson</label>
@@ -37,7 +66,7 @@
     <div id="metrics" class="metrics"></div>
     <p class="muted">Independent = correct on first submitted attempt, without a hint. Reference tables may still have been visible. A wrong attempt is a submitted answer, not an edited letter. Hint counts are openings, not time spent reading.</p>
   </section>
-  <section aria-labelledby="vocabTitle">
+  <details class="detail-group"><summary>Vocabulary memory</summary><section aria-labelledby="vocabTitle">
     <h2 id="vocabTitle">Vocabulary memory</h2>
     <p class="muted">All lessons on this device. Recognition and spelling are separate. Familiar means three consecutive unassisted successes on different days, not permanent mastery. Spelling exercises show the word first.</p>
     <div id="vocabMetrics" class="metrics"></div>
@@ -49,52 +78,28 @@
       <p class="muted" id="vocabCount" role="status"></p>
       <div id="vocabItems"></div>
     </div>
-  </section>
-  <section aria-labelledby="grammarTitle"><h2 id="grammarTitle">Grammar memory</h2><p class="muted">Rule-level familiarity, not a grade. Sentence construction is tracked separately.</p><div class="panel" id="grammarMemory"></div></section>
-  <section class="panel" aria-labelledby="audioTitle">
-    <h2 id="audioTitle">Listening and speaking practice</h2><p><a href="speech-tools.html?mode=diagnostics">Open device tests, cloud verification and advanced pronunciation settings</a></p>
+  </section></details>
+  <details class="detail-group"><summary>Grammar memory</summary><section aria-labelledby="grammarTitle"><h2 id="grammarTitle">Grammar memory</h2><p class="muted">Rule-level familiarity, not a grade. Sentence construction is tracked separately.</p><div class="panel" id="grammarMemory"></div></section></details>
+  <details class="detail-group"><summary>Listening and speaking</summary><section class="panel" aria-labelledby="audioTitle">
+    <h2 id="audioTitle">Listening and speaking practice</h2>
     <p class="muted">Listening checks comprehension. Speech results indicate whether a machine recognised an expected word or phrase, not pronunciation quality. Microphone/permission failures are not marked wrong; recordings and raw transcripts are not stored. Button responses and self-recording are participation only.</p>
     <div id="audioMetrics" class="metrics"></div>
     <details><summary>Word-level audio practice</summary><div id="audioWords"></div></details>
     <details open><summary>Advanced phoneme estimates</summary><p class="muted">Machine estimates, not grades. Consider repeated patterns only, especially for children. Adult diagnostic tests are not included. Individual sounds are shown as returned by the provider.</p><div id="phonemeResults"></div></details>
-    <details><summary>Adult settings: microphone and speech recognition</summary>
-      <p class="muted">On-device recognition is preferred. If it is unavailable, the child can record and replay locally or answer with buttons. This page is not password-protected.</p>
-      <button id="installSpeechPack" disabled>Install English on-device language pack</button><p class="muted" id="speechPackStatus" role="status"></p>
-      <label><input id="speechConsent" type="checkbox"> Allow browser/provider speech recognition when local recognition is not available.</label>
-      <p class="muted">This may send microphone audio to the browser or device provider. Only enable after reviewing its privacy policy and deciding it is appropriate for your child. This setting stays on this device. Disable anytime. Text-to-speech may use a provider to read public lesson words.</p>
-      <p id="speechSettingStatus" class="muted" role="status"></p>
-    </details>
-  </section>
-  <section class="panel" aria-labelledby="syncTitle">
-    <h2 id="syncTitle">Cross-device synchronisation</h2>
-    <p class="muted">Optional: connect your own private Supabase project and the same parent account on each device. Learning records will be sent to that project. No cloud requests are made until you explicitly sign in. The account session stays on this device. Do not connect on shared devices.</p>
-    <details id="cloudDetails"><summary>Cloud connection settings</summary>
-      <form id="syncForm" autocomplete="off">
-        <label for="syncUrl">Supabase project URL</label><input id="syncUrl" type="url" required placeholder="https://your-project.supabase.co">
-        <label for="syncKey">Publishable / anon key (not secret)</label><input id="syncKey" required spellcheck="false" autocomplete="off">
-        <label for="syncEmail">Parent account email</label><input id="syncEmail" type="email" required autocomplete="username">
-        <label for="syncPassword">Parent password</label><input id="syncPassword" type="password" required autocomplete="current-password">
-        <label><input id="syncConsent" type="checkbox" required> I authorise uploading the local learning records to this private project.</label>
-        <button class="primary" type="submit">Connect and synchronise</button>
-      </form>
-    </details>
-    <p id="syncStatus" role="status" class="muted">Not connected. Local practice works normally.</p>
-    <div class="actions"><button id="syncNow" disabled>Sync now</button><button id="verifyCloud" disabled>Verify connection</button><button id="syncDisconnect" disabled>Disconnect this device</button></div>
-    <p id="cloudVerification" class="muted" role="status"></p>
-    <h3>Manual transfer / backup (no cloud required)</h3><p class="muted">Export a complete JSON backup on one device and import it on another. Matching session IDs are merged without double counting. Keep the file private.</p>
-    <div class="actions"><button id="backupAll">Download full backup</button><label for="importReport">Import JSON backup</label><input id="importReport" type="file" accept=".json,application/json"></div>
-    <p id="importStatus" role="status" class="muted"></p>
-  </section>
-  <section aria-labelledby="skillsTitle"><h2 id="skillsTitle">Skills to revisit</h2>
+
+  </section></details>
+
+  <details class="detail-group"><summary>Skills to revisit</summary><section aria-labelledby="skillsTitle"><h2 id="skillsTitle">Skills to revisit</h2>
     <p class="muted">Topics with retries, hints or skips are shown first. A topic can combine several rules; this is a practice signal, not a diagnosis.</p>
     <div id="skills" class="panel"></div>
-  </section>
-  <section aria-labelledby="itemsTitle"><h2 id="itemsTitle">Questions needing attention</h2><div id="items"></div></section>
-  <section aria-labelledby="historyTitle"><h2 id="historyTitle">Session history</h2><div id="history"></div></section>
+  </section></details>
+  <details class="detail-group"><summary>Questions needing attention</summary><section aria-labelledby="itemsTitle"><h2 id="itemsTitle">Questions needing attention</h2><div id="items"></div></section></details>
+  <details class="detail-group"><summary>Session history</summary><section aria-labelledby="historyTitle"><h2 id="historyTitle">Session history</h2><div id="history"></div></section></details>
+  </details>
   <footer class="panel">
     <p>Export a text report and share it with ChatGPT for the next lesson. Export JSON to retain a machine-readable record. Both downloads reflect the selected lesson filter, including the adaptive vocabulary summary. Select All lessons for a complete summary. The vocabulary memory panel always uses all local reports.</p>
     <p class="muted">Records remain local unless cloud sync is enabled. Deleting local records does not delete copies on other devices or in the cloud. Disconnect first to prevent cloud copies returning. Export regularly. Earlier untracked play cannot be recovered.</p>
-    <button id="clear" class="danger">Delete all local reports</button>
+    <p><a href="settings.html#storage">Manage backups and local data in Settings</a></p>
   </footer>
 </main>
 </body>

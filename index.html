@@ -11,7 +11,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="English Quest">
-<script defer src="app.js?v=55"></script>
+<script defer src="app.js?v=60"></script>
 <script defer src="tracking.js?v=56"></script>
 <script defer src="sync.js?v=56"></script>
 <style>
@@ -246,11 +246,16 @@ h2 {
     }
 }
 </style>
+<link rel="stylesheet" href="navigation.css?v=60">
+<script defer src="learning-overview.js?v=60"></script>
+<script defer src="reminders.js?v=60"></script>
 </head>
 <body>
 <main>
 <header><span class="brand">▦ ENGLISH QUEST</span><button id="full" type="button">⛶ Koko näyttö</button>
 </header>
+<nav class="quest-nav" aria-label="Main navigation"><a href="index.html" aria-current="page">Pelaa / Play</a><a href="parent.html">Oppiminen / Dashboard</a><a href="settings.html">Asetukset / Settings</a></nav>
+<section id="practiceReminder" class="install-panel" hidden><p>🌱 Haluaisitko harjoitella englantia tänään? Pienikin hetki riittää.</p><button id="dismissReminder" type="button">Myöhemmin / Not now</button></section>
 <section class="hero"><svg viewBox="0 0 400 150" role="img" aria-label="Palikkamaailma"><path fill="#8ac6cc" d="M0 0h400v150H0z"/><path fill="#ffe19a" d="M330 12h30v30h-30z"/><path fill="#edf4ec" d="M22 22h68v12h20v12H12V34h10zM220 18h60v14h18v12h-88V30h10z"/><path fill="#68964c" d="M0 86h55V66h45v20h50v16h65V72h60v18h50v14h75v46H0z"/><path fill="#805738" d="M0 122h400v28H0z"/><path fill="#92bd60" d="M0 112h400v10H0z"/><path fill="#b78a54" d="M153 65h94v47h-94z"/><path fill="#61432e" d="M140 65V55h13V45h13V35h15V25h38v10h15v10h13v10h13v10zM190 79h20v33h-20z"/><path fill="#a8d7dc" stroke="#75543a" stroke-width="4" d="M162 76h18v18h-18zM220 76h18v18h-18z"/><path fill="#755037" d="M65 64h12v48H65z"/><path fill="#39783e" d="M45 32h52v40H45z"/><path fill="#4d9144" d="M55 22h32v56H55z"/><path fill="#8b592c" stroke="#55361d" stroke-width="3" d="M305 86h36v26h-36z"/><path fill="#ffe19a" d="M319 94h8v10h-8z"/></svg><div class="hero-copy"><p class="kicker">Oma englannin seikkailusi</p><h1>English Quest</h1><p class="muted">Valitse seikkailu. Saat yrittää uudelleen ja käyttää vihjeitä niin paljon kuin haluat.</p></div></section>
 <!-- Install the web app, or display browser-specific instructions if needed. -->
 <section class="install-panel" id="install-panel" aria-label="Sovelluksen asennus">
@@ -268,11 +273,7 @@ h2 {
 <a class="lesson" href="audio-training.html?room=dragon"><span class="tile" aria-hidden="true">🐉</span><div><p class="kicker">Puhuminen</p><p class="lesson-title">The Talking Dragon</p><p class="muted">Vastaa lohikäärmeen kysymyksiin puhumalla tai painamalla.</p><p class="meta">5 vuoroa · noin 5 min</p></div><span class="arrow" aria-hidden="true">→</span></a>
 </section>
 <h2>Seikkailut</h2>
-<section id="lessons" class="lessons" aria-label="Seikkailut"></section><h2 id="revision-heading">Harjoitushuoneet</h2><p class="muted">Kertaa aiempien seikkailujen sanoja ja kielioppia.</p><section id="revision-rooms" class="lessons" aria-label="Harjoitushuoneet"></section><div class="status-row"><p id="status" class="muted" role="status" aria-live="polite">Tarkistetaan seikkailuja…</p><button id="refresh" type="button">↻ Päivitä</button></div><p class="foot">Oma tahti • Ei pisteitä • Ei aikarajaa</p><details class="app-tools" id="app-tools"><summary>📱 Sovelluksen asetukset / App settings</summary>
-<p class="muted">Offline: tallenna kaikki nykyiset seikkailut laitteelle internetyhteyden aikana.</p>
-<button id="offline-download" type="button" disabled>↓ Tallenna seikkailut offlineen</button>
-<p class="muted" id="app-status" role="status" aria-live="polite">Tarkistetaan offline-tukea…</p>
-</details><p class="foot"><a href="parent.html" style="color:var(--muted)">Vanhemmalle / Parent area</a></p></main>
+<section id="lessons" class="lessons" aria-label="Seikkailut"></section><h2 id="revision-heading">Harjoitushuoneet</h2><p class="muted">Kertaa aiempien seikkailujen sanoja ja kielioppia.</p><section id="revision-rooms" class="lessons" aria-label="Harjoitushuoneet"></section><div class="status-row"><p id="status" class="muted" role="status" aria-live="polite">Tarkistetaan seikkailuja…</p><button id="refresh" type="button">↻ Päivitä</button></div><p class="foot">Oma tahti • Ei pisteitä • Ei aikarajaa</p></main>
 <script>
 'use strict';
 // Local fallback: these adventures still appear if the catalogue cannot be fetched.

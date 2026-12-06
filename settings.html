@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>English Quest – Settings</title>
+<link rel="stylesheet" href="parent.css?v=54"><link rel="stylesheet" href="navigation.css?v=60"><link rel="stylesheet" href="dashboard.css?v=60">
+<script defer src="tracking.js?v=56"></script><script defer src="sync.js?v=56"></script><script defer src="audio-parent.js?v=60"></script><script defer src="sync-ui.js?v=55"></script><script defer src="app.js?v=60"></script><script defer src="learning-overview.js?v=60"></script><script defer src="reminders.js?v=60"></script><script defer src="settings.js?v=60"></script>
+</head><body><main><header><span>ENGLISH QUEST / PARENT SETTINGS</span></header><nav class="quest-nav" aria-label="Main navigation"><a href="index.html">Pelaa / Play</a><a href="parent.html">Oppiminen / Dashboard</a><a href="settings.html" aria-current="page">Asetukset / Settings</a></nav>
+<h1>Settings</h1><p class="muted">Parent-controlled preferences on this device. This page is not password-protected.</p>
+<section class="panel" id="reminderSettings"><h2>Reminders &amp; weekly reports</h2>
+<label><input id="practiceEnabled" type="checkbox"> Show a gentle daily practice reminder in Play</label>
+<label for="practiceTime">Preferred practice time</label><input id="practiceTime" type="time" value="18:00">
+<p class="muted">Shown after the selected time when Play is open, if no practice has been recorded today. Can be dismissed for the day.</p>
+<label><input id="weeklyEnabled" type="checkbox"> Enable weekly parent reports in Learning Dashboard</label>
+<label for="weeklyTime">Monday report reminder time</label><input id="weeklyTime" type="time" value="19:00">
+<p class="muted">The optional report is generated locally. For reminders while the app is closed, download a calendar event and import it into your calendar. Calendar notifications depend on your calendar app; English Quest does not send push notifications or email.</p>
+<div class="actions"><button id="practiceCalendar">Download daily calendar reminder</button><button id="weeklyCalendar">Download weekly calendar reminder</button></div><p id="preferencesStatus" role="status" class="muted"></p>
+</section>
+<section class="panel"><h2>Audio &amp; privacy</h2><p><a href="speech-tools.html?mode=diagnostics">Microphone tests and advanced pronunciation consent</a></p>    <details><summary>Adult settings: microphone and speech recognition</summary>
+      <p class="muted">On-device recognition is preferred. If it is unavailable, the child can record and replay locally or answer with buttons. This page is not password-protected.</p>
+      <button id="installSpeechPack" disabled>Install English on-device language pack</button><p class="muted" id="speechPackStatus" role="status"></p>
+      <label><input id="speechConsent" type="checkbox"> Allow browser/provider speech recognition when local recognition is not available.</label>
+      <p class="muted">This may send microphone audio to the browser or device provider. Only enable after reviewing its privacy policy and deciding it is appropriate for your child. This setting stays on this device. Disable anytime. Text-to-speech may use a provider to read public lesson words.</p>
+      <p id="speechSettingStatus" class="muted" role="status"></p>
+    </details></section>
+  <section class="panel" aria-labelledby="syncTitle">
+    <h2 id="syncTitle">Cross-device synchronisation</h2>
+    <p class="muted">Optional: connect your own private Supabase project and the same parent account on each device. Learning records will be sent to that project. No cloud requests are made until you explicitly sign in. The account session stays on this device. Do not connect on shared devices.</p>
+    <details id="cloudDetails"><summary>Cloud connection settings</summary>
+      <form id="syncForm" autocomplete="off">
+        <label for="syncUrl">Supabase project URL</label><input id="syncUrl" type="url" required placeholder="https://your-project.supabase.co">
+        <label for="syncKey">Publishable / anon key (not secret)</label><input id="syncKey" required spellcheck="false" autocomplete="off">
+        <label for="syncEmail">Parent account email</label><input id="syncEmail" type="email" required autocomplete="username">
+        <label for="syncPassword">Parent password</label><input id="syncPassword" type="password" required autocomplete="current-password">
+        <label><input id="syncConsent" type="checkbox" required> I authorise uploading the local learning records to this private project.</label>
+        <button class="primary" type="submit">Connect and synchronise</button>
+      </form>
+    </details>
+    <p id="syncStatus" role="status" class="muted">Not connected. Local practice works normally.</p>
+    <div class="actions"><button id="syncNow" disabled>Sync now</button><button id="verifyCloud" disabled>Verify connection</button><button id="syncDisconnect" disabled>Disconnect this device</button></div>
+    <p id="cloudVerification" class="muted" role="status"></p>
+    <h3>Manual transfer / backup (no cloud required)</h3><p class="muted">Export a complete JSON backup on one device and import it on another. Matching session IDs are merged without double counting. Keep the file private.</p>
+    <div class="actions"><button id="backupAll">Download full backup</button><label for="importReport">Import JSON backup</label><input id="importReport" type="file" accept=".json,application/json"></div>
+    <p id="importStatus" role="status" class="muted"></p>
+  </section>
+<section class="panel" id="storage"><h2>Offline &amp; maintenance</h2><details class="app-tools" id="app-tools"><summary>📱 Sovelluksen asetukset / App settings</summary>
+<p class="muted">Offline: tallenna kaikki nykyiset seikkailut laitteelle internetyhteyden aikana.</p>
+<button id="offline-download" type="button" disabled>↓ Tallenna seikkailut offlineen</button>
+<p class="muted" id="app-status" role="status" aria-live="polite">Tarkistetaan offline-tukea…</p>
+</details>
+<p class="muted">Back up before deleting reports. Cloud copies are not removed by local deletion.</p><button id="clear" class="danger">Delete all local reports</button><p id="deleteStatus" role="status" class="muted"></p></section>
+<p class="muted">English Quest 6.0 — Learning dashboard update</p></main></body></html>

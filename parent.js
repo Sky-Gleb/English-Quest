@@ -293,18 +293,6 @@ $('copy').addEventListener('click', async () => {
         $('status').textContent = 'Clipboard unavailable. Use Download report instead.';
     }
 });
-$('clear').addEventListener('click', () => {
-    if (QuestSync.get()) {
-        $('status').textContent = 'Disconnect cloud sync first. Cloud records are not deleted by this action.';
-        return;
-    }
-    if (!confirm('Delete ALL English Quest reports and the vocabulary memory derived from them? Export them first if you want to keep them.'))
-        return;
-    if (QuestTracker.clearAll())
-        refresh();
-    else
-        $('status').textContent = 'Could not delete reports.';
-});
 window.addEventListener('pageshow', refresh);
 window.addEventListener('storage', refresh);
 window.addEventListener('quest-reports-changed', refresh);

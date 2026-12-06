@@ -1,0 +1,6 @@
+/* Shared navigation: the child can return to Play from either parent page. */
+.quest-nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0; }
+.quest-nav a { flex: 1 1 120px; text-align: center; padding: 12px 8px; border: 1px solid #68816b; border-radius: 10px; background: #273d32; color: #f5f3df; text-decoration: none; font-size: 14px; font-weight: 650; }
+.quest-nav a[aria-current="page"] { background: #a6e583; color: #193022; }
+.quest-nav a:focus-visible { outline: 3px solid #ffdf8a; outline-offset: 3px; }
+[hidden] { display: none !important; }
