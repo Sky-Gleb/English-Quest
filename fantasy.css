@@ -111,3 +111,33 @@ img { max-width: 100%; }
 .adult #reminderSettings input[type="checkbox"]::before { content:''; position:absolute; width:18px; height:18px; top:2px; left:2px; border-radius:50%; background:#d8dac9; }
 .adult #reminderSettings input[type="checkbox"]:checked { background:#688750; }
 .adult #reminderSettings input[type="checkbox"]:checked::before { left:20px; background:#f0dfb9; }
+
+/* 8.1: the approved fantasy board, in functional HTML rather than a screenshot.
+   Keep the illustrations decorative and the controls readable at phone size. */
+:root { --bg:#102522; --panel:#1b342e; --edge:#586d5d; --line:#586d5d; --light:#f3e8ce; --gold:#e5ca8d; --green:#adc77e; --button:#28463b; --parchment:#e4c69b; --ink:#282b22; }
+body { background:radial-gradient(ellipse at 50% 0,#223d34 0%,var(--bg) 430px); }
+body.hub,body.workshop,body.adult { background-color:var(--bg); }
+.panel,.card,.item,.metric { border-radius:9px; background:linear-gradient(145deg,#223d33,#192e29); box-shadow:inset 0 0 0 1px #ffffff06; }
+h1,h2 { color:var(--light); text-shadow:0 1px #071a15; }
+.parchment h2,.speech h1,.speech h2 {text-shadow:none;}
+button,select {border-color:#647864;}
+button.primary,.primary {background:#9cbd76; box-shadow:0 2px 0 #536b46;}
+.quest-exercise .scene {min-height:145px; background-position:center 55%; image-rendering:auto;}
+.quest-exercise .scene .icon { display:none; } /* the landscape carries the scene */
+.quest-exercise .finish {font-size:0;background:url('art-gem.png') center/contain no-repeat;min-height:65px;}
+.adult .panel {padding:12px;}
+.adult #overviewCards {gap:6px;grid-template-columns:repeat(2,minmax(0,1fr));}
+.adult #overviewCards .metric {border:1px solid #53675b;}
+.adult #streakCards {gap:6px;}
+.adult #recommendations {border:1px solid #c5a475;box-shadow:inset 0 0 0 2px #f4d8ac;}
+.adult .skill-bar {padding:5px 0;margin:6px 0;border-bottom:1px solid #42584b;}
+.adult .skill-bar progress {height:10px;}
+.adult .period-tabs {background:#223b33;}
+.adult .period-tabs button {min-height:38px;}
+.audio-room #roomIcon {font-size:0;width:74px;height:66px;margin:auto;background-position:center;background-size:contain;background-repeat:no-repeat;image-rendering:pixelated;}
+.audio-room #roomIcon[data-art=mic] {background-image:url('art-mic.png');}
+.audio-room #roomIcon[data-art=headphones] {background-image:url('art-headphones.png');}
+.audio-room #roomIcon[data-art=dragon] {background-image:url('art-dragon.png');}
+.audio-room .room-art {display:block;width:74px;height:66px;object-fit:contain;margin:auto;image-rendering:pixelated;}
+.adult .metric-art {width:27px;height:24px;object-fit:contain;image-rendering:pixelated;display:block;margin:0 auto 2px;}
+.adult #overviewCards .metric {text-align:center;}

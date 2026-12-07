@@ -34,3 +34,40 @@
 .quest-nav a[data-tab=shop] span {background-image:url('art-gem.png');}
 .quest-nav a {font-size:clamp(9px,2.6vw,13px);}
 @media(max-width:350px){.workshop main{padding-left:10px;padding-right:10px;}.workshop .item{padding:5px;}}
+
+/* Shop and wardrobe styling follows the reference: real item icons, a character
+   stage, and clearly separated category controls. All buttons retain their IDs. */
+.workshop main {padding-top:12px;}
+.workshop h1 {text-align:center;font-size:28px;color:var(--gold);}
+.workshop-intro {text-align:center;font-size:13px;}
+.workshop .topline {padding:7px 9px;border:1px solid var(--edge);border-radius:8px;background:#1a322b;}
+.workshop .switch {margin-top:12px;gap:5px;padding:3px;background:#193029;border:1px solid var(--edge);border-radius:8px;}
+.workshop .switch button {border:0;background:transparent;}
+.workshop .switch button[aria-pressed=true] {background:var(--gold);}
+.workshop .stage {background:linear-gradient(#1b3029cc,#183129),url('art-forest.png') center/cover;border-color:#788568;margin:8px 0;}
+.workshop .stage-scene {display:grid;grid-template-columns:48% 1fr;align-items:center;gap:8px;min-height:180px;}
+.workshop .stage canvas {width:100%;height:180px;max-width:215px;object-fit:contain;}
+.workshop .stage-greeting {position:relative;text-align:left;background:var(--parchment);color:var(--ink);padding:10px;border:1px solid #b89a6f;border-radius:8px;box-shadow:inset 0 0 0 2px #f2d8af;}
+.workshop .stage-greeting p {font-size:13px;}
+.workshop[data-workshop-tab=wardrobe] .stage-greeting {display:none;}
+.workshop[data-workshop-tab=wardrobe] .stage-scene {display:flex;justify-content:center;min-height:215px;}
+.workshop[data-workshop-tab=wardrobe] .stage canvas {width:auto;height:220px;}
+.category-tiles {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:8px 0;}
+.category-tiles button {min-width:0;min-height:78px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3px;font-size:12px;padding:6px;border-color:#9c986c;background:#203c30;}
+.category-tiles button[aria-pressed=true] {border:2px solid var(--gold);background:#35503c;}
+.category-tiles img {height:40px;width:54px;object-fit:contain;image-rendering:pixelated;}
+.workshop .items {gap:7px;}
+.workshop .item {background:#1b342e;border:1px solid #60715c;gap:4px;padding:8px;}
+.workshop .item canvas {height:102px;max-height:none;object-fit:contain;background:#142b25;}
+.workshop .item button {min-height:42px;}
+.workshop .item strong {font-size:14px;}
+.wardrobe-swatches {display:flex;gap:5px;flex-wrap:wrap;margin:5px 0;}
+.wardrobe-swatches button {padding:3px;display:flex;min-width:40px;width:44px;height:44px;min-height:44px;border:2px solid #758375;overflow:hidden;}
+.wardrobe-swatches button span {flex:1;}
+.wardrobe-swatches button[aria-pressed=true] {border-color:var(--gold);box-shadow:0 0 0 1px var(--gold);}
+.workshop .palette-panel {background:#223c33;}
+.quest-character-home {max-height:180px;}
+.quest-companion canvas {width:61px;height:64px;}
+.quest-nav {background:#152e28;border-top:1px solid #7d8b72;}
+.quest-nav a[data-tab=shop] span {background-image:url('art-shop.png');}
+.quest-nav a[aria-current=page] {background:#34503b;color:#f2d89e;}

@@ -5,6 +5,12 @@
     const W = window.QuestWorkshop, A = window.QuestWorkshopArt;
     const home = document.getElementById('homeCharacter');
     const practice = document.body.classList.contains('quest-exercise') || (document.body.classList.contains('audio-room') && !location.search.includes('mode=diagnostics'));
+    // The same artwork used by the training hub also identifies each audio room.
+    const audioIcon=document.getElementById('roomIcon');
+    if(audioIcon){
+        const room=new URLSearchParams(location.search).get('room');
+        audioIcon.dataset.art=({echo:'mic',listen:'headphones',dragon:'dragon'})[room]||'mic';
+    }
     let companion;
     if (practice) {
         const main = document.querySelector('main');

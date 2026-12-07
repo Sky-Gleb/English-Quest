@@ -14,27 +14,27 @@
 <script defer src="app.js?v=60"></script>
 <script defer src="tracking.js?v=80"></script>
 <script defer src="sync.js?v=56"></script>
-<link rel="stylesheet" href="navigation.css?v=70">
-<link rel="stylesheet" href="fantasy.css?v=70">
-<link rel="stylesheet" href="worlds.css?v=70">
+<link rel="stylesheet" href="navigation.css?v=81">
+<link rel="stylesheet" href="fantasy.css?v=81">
+<link rel="stylesheet" href="worlds.css?v=81">
 <script defer src="learning-overview.js?v=60"></script>
 <script defer src="reminders.js?v=60"></script>
-<script defer src="worlds.js?v=70"></script>
-<script defer src="workshop-catalog.js?v=80"></script><script defer src="workshop.js?v=80"></script><script defer src="workshop-art.js?v=80"></script><script defer src="workshop-companion.js?v=80"></script><link rel="stylesheet" href="workshop.css?v=80">
+<script defer src="worlds.js?v=81"></script>
+<script defer src="workshop-catalog.js?v=80"></script><script defer src="workshop.js?v=80"></script><script defer src="workshop-sprites.js?v=81"></script><script defer src="workshop-art.js?v=81"></script><script defer src="workshop-companion.js?v=81"></script><link rel="stylesheet" href="workshop.css?v=81">
 </head><body class="hub"><main>
-<header class="game-header"><span class="brand">✦ English Quest</span><a class="moonstones" href="workshop.html">◆ <span data-moonstones>0</span></a><a class="gear" href="settings.html" aria-label="Asetukset">⚙</a></header>
+<header class="game-header"><span class="brand">English Quest</span><a class="moonstones" href="workshop.html">◆ <span data-moonstones>0</span></a><a class="gear" href="settings.html" aria-label="Asetukset">⚙</a></header>
 <nav class="quest-nav" aria-label="Päävalikko"><a data-tab="home" href="index.html" aria-current="page"><span aria-hidden="true">⌂</span><b>Koti</b></a><a data-tab="worlds" href="index.html#worlds"><span aria-hidden="true">▤</span><b>Maailmat</b></a><a data-tab="training" href="index.html#training"><span aria-hidden="true">⚔</span><b>Harjoittelu</b></a><a data-tab="shop" href="workshop.html"><span></span><b>Paja</b></a><a data-tab="parent" href="parent.html"><span aria-hidden="true">▥</span><b>Vanhemmat</b></a></nav>
 <section data-view="home">
 <section id="practiceReminder" class="panel" hidden><p>Haluaisitko harjoitella englantia tänään? Pienikin hetki riittää.</p><button id="dismissReminder" type="button">Myöhemmin / Not now</button></section>
-<div class="welcome"><canvas id="homeCharacter" class="quest-character quest-character-home" role="img" aria-label="Noita ja seuralainen"></canvas><div class="speech"><h1 tabindex="-1">Hei, Veronica!</h1><p>Valmis seikkailuun?</p><p class="tiny">Oma tahti, oma polku.</p></div></div>
-<section class="parchment"><h2>Seuraava seikkailu</h2><div id="continue-adventure"><a href="lesson-01.html">Aloita ensimmäinen seikkailu →</a></div></section>
-<h2 class="section-title">Valitse oma polkusi</h2>
+<div class="welcome"><canvas id="homeCharacter" class="quest-character quest-character-home" role="img" aria-label="Noita ja seuralainen"></canvas><div class="speech"><h1 tabindex="-1">Hei, Veronica!</h1><p>Valmis seikkailuun?</p></div></div>
+<section class="parchment"><h2>Jatka seikkailua</h2><div id="continue-adventure"><a href="lesson-01.html">Aloita ensimmäinen seikkailu →</a></div></section>
+<h2 class="section-title visually-hidden">Valitse oma polkusi</h2>
 <div class="quick-grid">
 <a href="#worlds"><img src="art-map.png" alt=""><strong>Seikkailut</strong></a>
 <a href="lesson-21.html"><img src="art-book.png" alt=""><strong>Sanasto</strong></a>
 <a href="audio-training.html?room=echo"><img src="art-mic.png" alt=""><strong>Puhuminen</strong></a>
 <a href="lesson-22.html"><img src="art-forge.png" alt=""><strong>Kielioppi</strong></a>
-<a href="workshop.html"><img src="art-gem.png" alt=""><strong>Taikakauppa</strong></a><a href="workshop.html#wardrobe"><img src="art-mage.png" alt=""><strong>Vaatekaappi</strong></a></div>
+<a href="workshop.html"><img src="art-shop.png" alt=""><strong>Taikakauppa</strong></a><a href="workshop.html#wardrobe"><img src="art-hanger.png" alt=""><strong>Vaatekaappi</strong></a></div>
 <p class="quiet">Ei arvosanoja · Ei aikarajaa · Vihjeitä saa käyttää</p>
 <details class="utility"><summary>Sovellus / App</summary><section id="install-panel" aria-label="Sovelluksen asennus"><button id="install-app" type="button" aria-controls="install-info">↓ Lataa / Asenna sovellus</button><p id="install-info" role="status" aria-live="polite" hidden></p></section><button id="full" type="button">⛶ Koko näyttö</button><a href="settings.html#storage">Offline-asetukset</a></details>
 </section>
@@ -45,4 +45,4 @@
 <a class="lesson" href="audio-training.html?room=listen"><img class="card-art" src="art-headphones.png" alt=""><div><strong class="lesson-title">The Listening Tower</strong><p class="muted">Tunnista kuulemasi sana.</p></div><span class="arrow" aria-hidden="true">›</span></a>
 <a class="lesson" href="audio-training.html?room=dragon"><img class="card-art" src="art-dragon.png" alt=""><div><strong class="lesson-title">The Talking Dragon</strong><p class="muted">Keskustele lohikäärmeen kanssa.</p></div><span class="arrow" aria-hidden="true">›</span></a>
 <a class="lesson" href="speech-tools.html?mode=practice"><img class="card-art" src="art-gem.png" alt=""><div><strong class="lesson-title">The Crystal Voice Room</strong><p class="muted">Ääntämisvinkit ja yksilöllinen äänneharjoittelu.</p></div><span class="arrow" aria-hidden="true">›</span></a>
-</div></section><div class="status-row"><p id="status" role="status" aria-live="polite">Tarkistetaan seikkailuja…</p><button id="refresh" type="button">↻</button></div><p class="quiet">English Quest 8.0</p></main></body></html>
+</div></section><div class="status-row"><p id="status" role="status" aria-live="polite">Tarkistetaan seikkailuja…</p><button id="refresh" type="button">↻</button></div><p class="quiet">English Quest 8.1</p></main></body></html>

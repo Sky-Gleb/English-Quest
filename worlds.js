@@ -275,7 +275,7 @@ function art(name, className = 'card-art') {
 function lessonLink(lesson, completed, revision = false) {
     const link = el('a', 'lesson');
     link.href = './' + lesson.file + '?v=' + lesson.revision;
-    const icon = revision ? art(({words:'book', grammar:'forge', mixed:'castle'})[lesson.revisionMode] || 'book') : el('span', 'tile', lesson.icon);
+    const icon = revision ? art(({words:'book', grammar:'forge', mixed:'castle'})[lesson.revisionMode] || 'book') : art(({ 'lesson-01':'valley', 'lesson-02':'portal', 'lesson-03':'book', 'lesson-04':'forge', 'lesson-05':'valley', 'lesson-06':'map', 'lesson-07':'cat', 'lesson-08':'castle', 'lesson-09':'forest', 'lesson-10':'forest', 'lesson-11':'forest', 'lesson-12':'valley', 'lesson-13':'kingdom', 'lesson-14':'gem', 'lesson-15':'kingdom', 'lesson-16':'map', 'lesson-17':'valley', 'lesson-18':'book', 'lesson-19':'crystal', 'lesson-20':'crystal' })[lesson.id] || 'map');
     icon.setAttribute('aria-hidden', 'true');
     const text = el('div');
     text.append(el('strong', 'lesson-title', lesson.title), el('p', 'muted', lesson.description));
@@ -316,7 +316,7 @@ function render() {
         link.href = './' + next.file + '?v=' + next.revision;
         const text = el('div');
         text.append(el('strong', 'lesson-title', next.title), el('p', '', 'Aloita seikkailu'));
-        link.append(art(worlds[Math.min(4, Math.floor(lessons.indexOf(next)/5))].art), text, el('span', 'play-arrow', '▶'));
+        link.append(art(next.id === 'lesson-02' ? 'portal' : worlds[Math.min(4, Math.floor(lessons.indexOf(next)/5))].art), text, el('span', 'play-arrow', '▶'));
         recommendation.append(link);
     }
     const grid = document.querySelector('#world-list');
@@ -328,12 +328,12 @@ function render() {
         const link = el('a', 'world-card');
         link.href = '#world-' + (index + 1);
         const body = el('div');
-        body.append(el('strong', 'lesson-title', world.title), el('p', 'muted', world.subtitle));
+        body.append(el('strong', 'lesson-title', world.title));
         const progress = el('progress');
         progress.max = members.length;
         progress.value = count;
         progress.setAttribute('aria-label', count + ' / ' + members.length + ' seikkailua päättynyt');
-        body.append(progress, el('small', 'muted', count + ' / ' + members.length + ' päättynyt'));
+        body.append(el('small', 'world-count', count + ' / ' + members.length + (count === members.length ? ' ✓' : '')), progress);
         link.append(art(world.art), body, el('span', 'arrow', '›'));
         grid.append(link);
     });

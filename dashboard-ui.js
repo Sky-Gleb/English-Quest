@@ -17,6 +17,15 @@
         });
     });
     period.addEventListener('change', highlight);
+    function addArt(){
+        const icons=['art-report.png','art-nav-training.png','art-book.png','art-forge.png'];
+        document.querySelectorAll('#overviewCards .metric').forEach((metric,i)=>{
+            if(metric.querySelector('img'))return;
+            const img=document.createElement('img');img.className='metric-art';img.src=icons[i]||'art-book.png';img.alt='';metric.prepend(img);
+        });
+    }
+    new MutationObserver(addArt).observe(document.getElementById('overviewCards'),{childList:true});
+    addArt();
     highlight();
     period.hidden = true;
     document.getElementById('overviewPeriodLabel').hidden = true;

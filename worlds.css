@@ -51,3 +51,36 @@
 @media(display-mode:standalone) { #full { display: none; } }
 /* A route change gives screen readers the new heading; headings aren't controls. */
 .hub h1[tabindex="-1"]:focus { outline: none; }
+
+/* Compact, illustrated hub: no long menu of lesson cards on the home screen. */
+.hub main {padding-left:12px;padding-right:12px;}
+.hub .game-header {position:relative;min-height:83px;gap:6px;padding:24px 8px 8px;background:#1a322b url('art-title.png') center 2px/auto 27px no-repeat;border-color:#87917b;border-radius:10px;box-shadow:inset 0 0 0 2px #101f1b;}
+.hub .brand {color:#f2d89e;text-shadow:1px 2px #091c16;font-size:clamp(23px,6.2vw,32px);white-space:nowrap;}
+.hub .game-header .moonstones {font-size:12px;}
+.hub .gear {width:38px;height:40px;flex-basis:38px;}
+.hub .welcome {position:relative;min-height:165px;grid-template-columns:48% 1fr;gap:7px;margin:9px 0;background:radial-gradient(ellipse,#344c3a,#172e28);border-radius:8px;overflow:hidden;padding:0 7px;}
+.hub .welcome::before {content:'';position:absolute;inset:0 auto auto 0;width:67px;height:54px;background:url('art-leaf-corner.png') top left/contain no-repeat;opacity:.65;pointer-events:none;}
+.hub .welcome canvas {height:174px;max-height:174px;position:relative;z-index:1;}
+.hub .speech {position:relative;z-index:1;padding:10px;border-color:#b69a72;box-shadow:inset 0 0 0 2px #f3d9b3;}
+.hub .speech h1 {font-family:system-ui,sans-serif;font-size:19px;}
+.hub .speech p {font-size:14px;}
+.parchment {border-color:#b3946c;box-shadow:inset 0 0 0 2px #f4d5a5,0 3px #8f7754;padding:10px;}
+.parchment h2 {text-align:center;font-size:19px;}
+.continue-link {grid-template-columns:72px minmax(0,1fr) 40px;min-height:64px;}
+.continue-link .card-art {aspect-ratio:1.15;}
+.quick-grid {gap:7px;margin-top:12px;}
+.quick-grid a {min-height:56px;display:flex;flex-direction:row;justify-content:flex-start;gap:8px;padding:8px;border-color:#7c876c;background:#243c32;font-size:14px;}
+.quick-grid a:nth-child(2){background:#37363e;}
+.quick-grid img {width:39px;height:33px;object-fit:contain;}
+.world-list,.lessons {gap:8px;margin-top:12px;}
+.world-card {grid-template-columns:39% minmax(0,1fr) 13px;min-height:93px;padding:5px 8px 5px 5px;border-color:#657767;gap:10px;}
+.world-card .card-art {aspect-ratio:1.62;object-fit:cover;}
+.world-card .lesson-title {font-family:var(--heading);font-size:18px;}
+.world-count {display:block;font-size:14px;margin-top:3px;color:var(--light);}
+.world-card progress {height:9px;margin:4px 0;}
+.hub .lesson {min-height:69px;grid-template-columns:52px minmax(0,1fr) 12px;gap:10px;padding:7px 9px;}
+.hub .lesson .card-art {height:45px;aspect-ratio:auto;object-fit:contain;}
+.hub .lesson .muted {font-size:12px;}
+.hub [data-view=training] .section-title {font-size:16px;margin:13px 0 4px;color:var(--gold);}
+.hub .status-row {margin-top:8px;}
+@media(max-width:350px){.hub .brand{font-size:20px;}.hub .welcome{grid-template-columns:45% 1fr;}.hub .speech h1{font-size:17px;}.quick-grid a{font-size:12px;}.world-card .lesson-title{font-size:16px;}}
