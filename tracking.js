@@ -15,6 +15,8 @@ window.QuestTracker = (() => {
         session.updatedAt = new Date().toISOString();
         try {
             localStorage.setItem(PREFIX + session.id, JSON.stringify(session));
+            if (typeof window.dispatchEvent === "function" && typeof Event === "function")
+                window.dispatchEvent(new Event("quest-workshop-progress"));
         }
         catch (error) {
             // A blocked or full browser store must never stop the child's game.
@@ -76,7 +78,7 @@ window.QuestTracker = (() => {
     // Store only the machine's numeric pronunciation estimate, never a transcript
     // or binary recording. null correctness keeps this out of school-style grades.
     function assessment(summary) {
-        if (!current || current.outcome !== 'unfinished' || current.skill !== 'Audio: phoneme assessment')
+        if (!current || !['unfinished', 'responded'].includes(current.outcome) || current.skill !== 'Audio: phoneme assessment' || current.attempts.length >= 2)
             return;
         current.attempts.push({ answer: String(summary).slice(0, 1000), correct: null });
         current.outcome = 'responded';

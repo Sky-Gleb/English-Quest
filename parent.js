@@ -156,6 +156,13 @@ function renderPhonemes(sessions) {
         panel.append(element('p', 'No advanced assessments recorded yet.', 'muted'));
         return;
     }
+    const sounds = QuestPhonemeCoach.history(sessions).sort((a,b) => b.lowDays - a.lowDays || a.lastScore - b.lastScore);
+    panel.append(element('h3', 'Sound practice memory'));
+    for (const sound of sounds) {
+        const guide = QuestPhonemeCoach.SOUNDS[sound.sound];
+        panel.append(element('p', `${sound.sound} — ${sound.state} · ${sound.days} practice day(s) · latest estimate ${sound.lastScore}/100 · examples: ${(guide?.examples || sound.words).slice(0,5).join(', ')}`));
+    }
+    panel.append(element('p', 'Only repeated observations suggest a pattern. Review dates guide selection; they are not mastery grades.', 'muted'));
     panel.append(element('p', `${results.length} assessed practice occurrence(s). Showing up to 50 most recent. All results remain in the session history and exports.`, 'muted'));
     for (const { q, at } of results.slice(0, 50)) {
         const item = element('div', undefined, 'skill');

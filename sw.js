@@ -1,11 +1,11 @@
-/* English Quest 7.0 — service worker (offline support).
+/* English Quest 8.0 — service worker (offline support).
  * All paths are relative to the repository, so GitHub Pages project URLs work.
  * Only public app files are cached. Student reports stay in localStorage.
  */
 'use strict';
 const BASE = new URL('./', self.location.href);
 const PREFIX = 'english-quest:' + BASE.pathname + ':';
-const CACHE = PREFIX + 'v7.0'; // Increase when changing the offline engine.
+const CACHE = PREFIX + 'v8.0'; // Increase when changing the offline engine.
 const CORE = [
     'index.html',
     'fantasy.css',
@@ -64,7 +64,19 @@ const CORE = [
     'audio-memory.js',
     'audio-parent.js',
     'speech-tools.html',
-    'speech-tools.js'
+    'speech-tools.js',
+    'phoneme-coach.js',
+    'voice.js',
+    'voice-settings.js',
+    'coach.css',
+    'workshop.html',
+    'workshop-catalog.js',
+    'workshop.js',
+    'workshop-art.js',
+    'workshop-ui.js',
+    'workshop-companion.js',
+    'workshop-settings.js',
+    'workshop.css'
 ];
 const absolute = file => new URL(file, BASE).href;
 // Normalize query strings used for version checks, but never handle other sites.

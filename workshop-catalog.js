@@ -1,0 +1,28 @@
+/* The shop's data. Add a design here, then add its drawing in workshop-art.js.
+ * IDs are permanent: changing an ID would break an existing purchase. Prices
+ * are Moonstones, never real money. The first entry in every category is free. */
+'use strict';
+window.QuestCatalog = (() => {
+    const groups = {};
+    function add(category, label, rows) {
+        groups[category] = { label, items: rows.map(([id, name, price, colors]) => ({ id: category + '-' + id, name, price, colors, category })) };
+    }
+    add('pet', 'Seuralaiset', [['cat', 'Kissa', 0], ['lizard', 'Gekko', 150], ['dragon', 'Lohikäärme', 350], ['fox', 'Kettu', 180], ['owl', 'Pöllö', 170], ['frog', 'Sammakko', 120], ['rabbit', 'Kani', 140], ['bat', 'Lepakko', 160], ['mushroom', 'Sienihenki', 200]]);
+    add('fur', 'Turkki ja suomut', [['natural', 'Luonnollinen', 0], ['black', 'Yönmusta', 35, ['#30303c', '#545366', '#9290a0']], ['white', 'Lumi', 40, ['#999a94', '#d9d9c9', '#f4e9d4']], ['ginger', 'Inkivääri', 35, ['#985a38', '#c48b51', '#edd0a0']], ['lavender', 'Laventeli', 45, ['#635779', '#a08eb8', '#cdbbd6']], ['emerald', 'Sammal', 45, ['#365d46', '#71976b', '#b2c99a']], ['blue', 'Sumu', 45, ['#475e79', '#809db1', '#bfd3d7']], ['rose', 'Ruusu', 45, ['#885565', '#c28c98', '#e6bdc2']], ['sand', 'Hiekka', 30, ['#9e8059', '#c9ad7e', '#ead8ad']], ['chocolate', 'Kaakao', 35, ['#513c34', '#8b6550', '#c8a07b']], ['silver', 'Hopea', 60, ['#646f79', '#9dabb3', '#d8ddd8']], ['gold', 'Kulta', 75, ['#a17a3d', '#d5b66c', '#f0dfa3']]]);
+    add('eyes', 'Seuralaisen silmät', [['natural', 'Luonnollinen', 0], ['amber', 'Meripihka', 20, ['#e2b85f']], ['blue', 'Sininen', 20, ['#83b9df']], ['green', 'Vihreä', 20, ['#9cc17d']], ['purple', 'Violetti', 30, ['#b7a0d4']], ['rose', 'Ruusu', 30, ['#dca2b3']], ['silver', 'Hopea', 40, ['#d7e1df']], ['gold', 'Kulta', 40, ['#f2d077']]]);
+    add('head', 'Seuralaisen päähine', [['none', 'Ei asustetta', 0], ['bow', 'Rusetti', 25], ['crown', 'Kukkakruunu', 50], ['witch', 'Pieni noitahattu', 60], ['star', 'Tähti', 40], ['ribbon', 'Nauha', 30], ['beret', 'Baskeri', 45]]);
+    add('face', 'Seuralaisen silmälasit', [['none', 'Ei asustetta', 0], ['round', 'Pyöreät lasit', 40], ['square', 'Neliölasit', 40], ['monocle', 'Monokkeli', 50], ['heart', 'Sydänlasit', 45]]);
+    add('neck', 'Seuralaisen kaula-asuste', [['none', 'Ei asustetta', 0], ['scarf', 'Huivi', 35], ['bell', 'Kulkuskauluri', 40], ['bandana', 'Kaulaliina', 25], ['collar', 'Kaulapanta', 30], ['pendant', 'Riipus', 50]]);
+    add('tail', 'Seuralaisen häntä', [['natural', 'Luonnollinen', 0], ['curled', 'Kihara', 40], ['fluffy', 'Pörröinen', 45], ['striped', 'Raidallinen', 40], ['star', 'Tähtihäntä', 65], ['ribbon', 'Häntärusetti', 30]]);
+    add('hat', 'Noidan hatut', [['classic', 'Klassinen', 0], ['wide', 'Leveälierinen', 60], ['celestial', 'Tähtihattu', 120], ['mushroom', 'Sienihattu', 85], ['flower', 'Kukkahattu', 80], ['hood', 'Huppu', 55], ['winter', 'Talvihattu', 80], ['crown', 'Kruunu', 130], ['beret', 'Baskeri', 45], ['leaf', 'Lehtihattu', 70], ['ribbon', 'Rusettihattu', 75], ['moon', 'Kuuhattu', 110]]);
+    add('hair', 'Kampaukset', [['classic', 'Lyhyt polkka', 0], ['long', 'Pitkät hiukset', 45], ['braids', 'Letit', 55], ['pony', 'Poninhäntä', 45], ['bun', 'Nuttura', 45], ['curly', 'Kiharat', 65], ['short', 'Lyhyt', 35], ['twins', 'Saparo', 55], ['wave', 'Laineet', 60], ['side', 'Sivuletti', 65]]);
+    add('haircolor', 'Hiusvärit', [['brown', 'Ruskea', 0, ['#493633', '#795449', '#b28469']], ['blonde', 'Vaalea', 35, ['#8d714c', '#cdb17a', '#ead3a0']], ['black', 'Musta', 35, ['#272830', '#454452', '#777486']], ['ginger', 'Kupari', 35, ['#804731', '#b86c45', '#deab77']], ['silver', 'Hopea', 60, ['#7b8390', '#bdc3c6', '#e8e4de']], ['pink', 'Ruusu', 50, ['#8b556c', '#c78fa3', '#e6b9c9']], ['purple', 'Laventeli', 50, ['#5b4b76', '#947eb0', '#c6b5d8']], ['green', 'Salvia', 50, ['#45644f', '#87a27b', '#bac8a0']]]);
+    add('robe', 'Kaavut ja takit', [['classic', 'Klassinen kaapu', 0], ['cloak', 'Viitta', 70], ['layered', 'Kerroksellinen', 85], ['herbalist', 'Yrttinoita', 80], ['celestial', 'Tähtikaapu', 160], ['winter', 'Talvitakki', 95], ['royal', 'Kuninkaallinen', 145], ['apron', 'Esiliinakaapu', 65], ['traveller', 'Matkaviitta', 80], ['flower', 'Kukkakaapu', 90], ['ribbon', 'Rusettikaapu', 85], ['knight', 'Seikkailutakki', 100]]);
+    add('broom', 'Luudat', [['classic', 'Puuluuta', 0], ['willow', 'Pajuluuta', 70], ['crystal', 'Kristalliluuta', 220], ['flower', 'Kukkaluuta', 100], ['moon', 'Kuuluuta', 140], ['star', 'Tähtiluuta', 130], ['leaf', 'Lehtiluuta', 90], ['ribbon', 'Rusettilluuta', 80]]);
+    add('shoes', 'Kengät', [['classic', 'Saappaat', 0], ['boots', 'Pitkät saappaat', 40], ['ribbon', 'Rusettikengät', 45], ['slippers', 'Tossut', 35]]);
+    add('palette', 'Väripaletit', [['purple', 'Klassinen violetti', 0, ['#493b64', '#8e79ac', '#bba7d1', '#ddd5e5']], ['forest', 'Metsä', 40, ['#354b38', '#79936d', '#acbc8d', '#d3b776']], ['autumn', 'Syksy', 40, ['#673f30', '#b37251', '#dbad77', '#ead098']], ['rose', 'Ruusu', 60, ['#693f50', '#b77c91', '#dfb0b9', '#e6ce9d']], ['frost', 'Jää', 60, ['#344f67', '#83aabf', '#c2dde2', '#e2ebea']], ['midnight', 'Keskiyö', 80, ['#252936', '#535a77', '#8b91ac', '#ceb579']], ['silver', 'Kuutamo', 100, ['#4a5269', '#a1b0bf', '#d3d9dd', '#ece0c8']], ['crimson', 'Kuninkaallinen', 120, ['#5c333e', '#9f5965', '#c78689', '#dfc38d']]]);
+    const items = Object.values(groups).flatMap(group => group.items);
+    const byId = Object.fromEntries(items.map(item => [item.id, item]));
+    const free = items.filter(item => item.price === 0).map(item => item.id);
+    return { groups, items, byId, free };
+})();

@@ -1,0 +1,13 @@
+/* One quiet parchment coaching card; no red error colours or numeric scores. */
+.coach-note {
+    background: #e4d1aa;
+    color: #23322a;
+    padding: 14px;
+    margin: 14px 0;
+    border: 1px solid #b6a17d;
+    border-radius: 12px;
+}
+.coach-note[hidden] { display: none; }
+.coach-note h3 { margin: 0 0 6px; font-size: 1.05rem; color: #23322a; }
+.coach-note p { color: #23322a; }
+.coach-note button { margin: 6px 0; }

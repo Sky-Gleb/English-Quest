@@ -10,6 +10,7 @@
     const assessmentSkill = 'Audio: phoneme assessment';
     let words = [], index = 0, stream = null, recorder = null, clip = null, clipUrl = null, timer = null;
     let generation = 0, pending = false, assessing = false, completed = false, playing = false;
+    let assessedClip = false, assessmentCount = 0, example = null;
     const current = () => words[index];
     const status = t => {
         $('status').textContent = t;
@@ -33,7 +34,10 @@
         $('record').disabled = busy || !capable();
         $('stop').disabled = !recorder;
         $('discard').disabled = !clip || assessing;
-        $('assess').disabled = busy || !clip || !allowed() || completed;
+        $('assess').disabled = busy || !clip || !allowed() || assessedClip || (!diagnostic && assessmentCount >= 2);
+        $('coachListen').disabled = busy;
+        $('generalTip').disabled = busy || diagnostic;
+        $('generalTip').hidden = diagnostic;
         $('listen').disabled = busy;
         $('slow').disabled = busy;
         $('heard').disabled = !clip;
@@ -73,7 +77,7 @@
         ;
         stream?.getTracks().forEach(t => t.stop());
         stream = null;
-        window.speechSynthesis?.cancel();
+        QuestVoice.stop();
         erase();
         controls();
     }
@@ -82,6 +86,7 @@
         if (pending || recorder || assessing || playing)
             return;
         erase();
+        assessedClip = false;
         $('heardResult').textContent = '';
         $('scores').replaceChildren();
         $('scores').hidden = true;
@@ -213,7 +218,7 @@
     }
     // Beginner note: Send a short recording only when the authorised account and consent are still valid.
     async function assess() {
-        if (!clip || !allowed() || assessing || completed)
+        if (!clip || !allowed() || assessing || assessedClip || (!diagnostic && assessmentCount >= 2))
             return;
         const g = generation;
         const owner = account();
@@ -236,6 +241,7 @@
             if (!safe.length)
                 throw Error('No phoneme data');
             const accuracy = Number.isFinite(result.accuracy) && result.accuracy >= 0 && result.accuracy <= 100 ? result.accuracy : null;
+            assessedClip = true;
             if (diagnostic) {
                 showScores({ accuracy, phonemes: safe });
                 status('Assessment returned. The values are estimates, not a diagnosis.');
@@ -243,7 +249,15 @@
             else {
                 QuestTracker.assessment(`Azure en-US estimate: overall ${accuracy ?? 'n/a'}/100; phonemes ${safe.map(p => `${p.sound}=${p.accuracy}`).join(', ')}`);
                 completed = true;
-                status('Great practice! Hienoa, että puhuit englantia.');
+                assessmentCount++;
+                const advice = QuestPhonemeCoach.feedback(safe);
+                if (advice) {
+                    showCoach(advice, true);
+                    status('Great practice! Kokeillaan yhtä äännettä rauhassa.');
+                } else {
+                    $('coach').hidden = true;
+                    status('Great practice! Hienoa, että puhuit englantia.');
+                }
             }
         }
         catch (e) {
@@ -257,42 +271,42 @@
             }
         }
     }
-    function speak(slow) {
-        if (!window.speechSynthesis || !window.SpeechSynthesisUtterance) {
-            status(diagnostic ? 'Speech playback is unavailable.' : 'Puheääni ei ole käytettävissä.');
-            return;
-        }
-        const voices = speechSynthesis.getVoices().filter(v => v.lang.toLowerCase().startsWith('en'));
-        const utterance = new SpeechSynthesisUtterance(current().en);
-        utterance.lang = 'en-US';
-        utterance.rate = slow ? .65 : .9;
-        if (voices.length)
-            utterance.voice = voices.find(v => v.localService && v.lang === 'en-US') || voices.find(v => v.localService) || voices[0];
+    // Display one concrete cue, never a score or a claim that the child failed.
+    function showCoach(advice, fromAssessment) {
+        const panel = $('coach');
+        $('coachTitle').textContent = fromAssessment ? `Hyvä yritys! Harjoitellaan: ${advice.label}` : `Vinkki: ${advice.label}`;
+        $('coachTip').textContent = advice.tip;
+        const available = new Set(QuestVocabulary.catalogue().filter(w => w.level <= QuestRevision.level()).map(w => w.en.toLowerCase()));
+        example = advice.examples.find(w => available.has(w.toLowerCase()) && w.toLowerCase() !== current().en.toLowerCase()) || current().en;
+        $('coachExample').textContent = `Esimerkkisana: ${example}`;
+        $('coachListen').hidden = false;
+        $('coachRetry').textContent = assessmentCount >= 2 ? 'Hienoa harjoittelua! Voit jatkaa seuraavaan sanaan.' : 'Kuuntele ja äänitä uudelleen, jos haluat. Voit myös jatkaa.';
+        panel.hidden = false;
+    }
+    function generalTip() {
+        const word = current().en.toLowerCase();
+        const guide = Object.values(QuestPhonemeCoach.SOUNDS).find(g => g.examples.some(w => w.toLowerCase() === word));
+        showCoach(guide || { label: 'Kuuntele ja toista', tip: 'Kuuntele koko sana hitaasti ja vertaa omaa ääntäsi malliin.', examples: [] }, false);
+    }
+    function speak(slow, text = current().en) {
         const g = generation;
         playing = true;
         controls();
-        const done = () => {
-            if (g === generation) {
-                clearTimeout(timer);
-                playing = false;
-                controls();
-            }
-        };
-        utterance.onend = done;
-        utterance.onerror = () => {
-            done();
-            status(diagnostic ? 'Playback failed.' : 'Kuuntelu ei onnistunut.');
-        };
-        timer = setTimeout(() => {
-            speechSynthesis.cancel();
-            done();
-        }, 12000);
-        speechSynthesis.speak(utterance);
+        QuestVoice.play(text, slow, ok => {
+            if (g !== generation) return;
+            playing = false;
+            if (!ok) status(diagnostic ? 'Playback failed.' : 'Kuuntelu ei onnistunut.');
+            controls();
+        });
     }
     // Beginner note: Display a word or the finish screen. Diagnostic mode does not start a student report.
     function render() {
         cleanup();
         completed = false;
+        assessedClip = false;
+        assessmentCount = 0;
+        example = null;
+        $('coach').hidden = true;
         $('scores').hidden = true;
         const w = current();
         if (!w) {
@@ -330,6 +344,8 @@
     $('assess').onclick = assess;
     $('listen').onclick = () => speak(false);
     $('slow').onclick = () => speak(true);
+    $('coachListen').onclick = () => { if (example) speak(true, example); };
+    $('generalTip').onclick = generalTip;
     $('skip').onclick = () => advance(true);
     $('next').onclick = () => advance(false);
     if (diagnostic) {
@@ -359,7 +375,7 @@
             b.disabled = true;
             try {
                 const r = await QuestSync.authenticatedRequest('/functions/v1/quest-pronunciation', { action: 'status' });
-                $('serviceResult').textContent = r.configured ? 'Function reachable and configured. Actual Azure service not yet tested.' : 'Not configured.';
+                $('serviceResult').textContent = r.configured ? `Function reachable and configured. Neural voice: ${r.neuralVoice ? 'enabled' : 'disabled'}. Actual Azure service not yet tested.` : 'Not configured.';
             }
             catch (e) {
                 $('serviceResult').textContent = 'Not verified: ' + e.message;
@@ -385,12 +401,7 @@
     }
     else {
         const pool = QuestVocabulary.catalogue().filter(w => w.level <= QuestRevision.level() && /^[A-Za-z][A-Za-z '\-]{0,59}$/.test(w.en));
-        // Shuffle without replacement; no future-level material.
-        for (let i = pool.length - 1; i > 0; i--) {
-            const j = Math.floor(Math.random() * (i + 1));
-            [pool[i], pool[j]] = [pool[j], pool[i]];
-        }
-        words = [...new Map(pool.map(w => [w.en.toLowerCase(), w])).values()].slice(0, 5);
+        words = QuestPhonemeCoach.draw(pool, 5);
         QuestTracker.start('training-phoneme', 'The Crystal Voice Room', words.length);
     }
     window.addEventListener('pagehide', cleanup);

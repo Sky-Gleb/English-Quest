@@ -1,0 +1,36 @@
+/* The wardrobe is a calm, optional area, independent of educational grades. */
+.workshop main {max-width:640px;margin:auto;padding:16px 16px 100px;}
+.workshop h1 {margin:8px 0;font-size:30px;}
+.workshop h2 {margin:8px 0;font-size:21px;}
+.workshop p {margin:6px 0;}
+.workshop .panel {padding:12px;margin:12px 0;}
+.workshop .topline,.workshop .row {display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.workshop .topline {justify-content:space-between;}
+.moonstones {display:inline-flex;align-items:center;gap:5px;color:#c3dce0;font-weight:700;white-space:nowrap;}
+.workshop .switch {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;}
+.workshop .switch button[aria-pressed=true] {background:var(--green);color:var(--ink);}
+.workshop .stage {background:#293b34;border:1px solid #53675b;border-radius:8px;text-align:center;padding:8px;}
+.workshop canvas,.quest-character {image-rendering:pixelated;display:block;object-fit:contain;}
+.workshop .stage canvas {width:min(100%,288px);height:auto;margin:auto;}
+.workshop .items {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;}
+.workshop .item {padding:8px;display:grid;gap:5px;align-content:start;min-width:0;}
+.workshop .item canvas {width:100%;height:auto;max-height:105px;background:#293b34;border-radius:5px;}
+.workshop .item strong {font-size:14px;overflow-wrap:anywhere;}
+.workshop button,.workshop select,.workshop input {min-height:44px;padding:8px;max-width:100%;}
+.workshop label {display:block;margin:10px 0 3px;color:var(--muted);font-size:14px;}
+.workshop select,.workshop input {width:100%;color:var(--light);background:#293e34;border:1px solid #718477;border-radius:6px;font:inherit;}
+.workshop .palette-swatch {display:flex;height:13px;border-radius:3px;overflow:hidden;}
+.workshop .palette-swatch span {flex:1;}
+.workshop .item button {font-size:13px;}
+.workshop .outfit {padding:10px 0;border-bottom:1px solid var(--edge);}
+.workshop .outfit .row {display:grid;grid-template-columns:1fr 1fr;}
+.workshop .outfit input {margin-bottom:5px;}
+.workshop .status {min-height:1.6em;color:var(--green);}
+.quest-character-home {width:100%;max-height:154px;}
+.quest-companion {display:flex;align-items:center;justify-content:space-between;gap:8px;margin:4px 0;color:#c1c9bd;font-size:12px;}
+.quest-companion canvas {width:64px;height:53px;}
+.quest-companion .moonstones {font-size:13px;}
+.quest-nav {grid-template-columns:repeat(5,minmax(0,1fr));}
+.quest-nav a[data-tab=shop] span {background-image:url('art-gem.png');}
+.quest-nav a {font-size:clamp(9px,2.6vw,13px);}
+@media(max-width:350px){.workshop main{padding-left:10px;padding-right:10px;}.workshop .item{padding:5px;}}

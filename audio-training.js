@@ -91,14 +91,14 @@
         $('next').disabled = kind === 'listen' && !matched;
         $('skip').hidden = matched;
         $('recognitionHelp').textContent = localReady ? 'Puheentunnistus toimii laitteella.' : providerAllowed() && Speech ? 'Puheentunnistus voi käyttää selaimen verkkopalvelua.' : 'Automaattinen puheentunnistus ei ole käytössä. Voit silti äänittää ja kuunnella tai valita vastauksen.';
-        $('modeInfo').textContent = kind === 'listen' ? 'Tarvitset englanninkielisen puheäänen laitteellasi.' : $('recognitionHelp').textContent;
+        $('modeInfo').textContent = kind === 'listen' ? 'Kuuntele englanninkielinen mallisana.' : $('recognitionHelp').textContent;
     }
     function stopPlayback() {
         playbackRun++;
         clearTimeout(playbackTimer);
         speaking = false;
         try {
-            window.speechSynthesis?.cancel();
+            QuestVoice.stop();
         }
         catch { }
         ;
@@ -150,49 +150,19 @@
     }
     // Beginner note: Play the model pronunciation using the browser’s speech synthesis.
     function say(text, slow = false, onDone = () => { }) {
-        if (!window.speechSynthesis || !window.SpeechSynthesisUtterance) {
-            status('Ääni ei ole käytettävissä. Voit näyttää sanan tai ohittaa.');
-            return false;
-        }
         stopPlayback();
         const run = playbackRun;
-        const u = new SpeechSynthesisUtterance(text);
-        u.lang = LANG;
-        u.rate = slow ? .72 : .92;
-        const english = speechSynthesis.getVoices().filter(v => /^en\b/i.test(v.lang));
-        // Prefer local English voices; only public lesson text may go to a TTS provider.
-        u.voice = english.find(v => v.localService && v.lang === LANG) || english.find(v => v.localService) || english.find(v => v.lang === LANG) || english[0] || null;
         speaking = true;
         updateControls();
-        const done = (ok) => {
-            if (run !== playbackRun)
-                return;
-            playbackRun++;
-            clearTimeout(playbackTimer);
+        return QuestVoice.play(text, slow, (ok) => {
+            if (run !== playbackRun) return;
             speaking = false;
-            if (ok)
-                onDone();
-            else
-                status('Ääni ei käynnistynyt. Voit yrittää uudelleen tai ohittaa.');
+            if (ok) onDone();
+            else status('Ääni ei käynnistynyt. Voit yrittää uudelleen tai ohittaa.');
             updateControls();
-        };
-        u.onend = () => done(true);
-        u.onerror = () => done(false);
-        playbackTimer = setTimeout(() => {
-            if (run === playbackRun) {
-                stopPlayback();
-                status('Ääni ei käynnistynyt. Kokeile uudelleen.');
-                updateControls();
-            }
-        }, 15000);
-        try {
-            speechSynthesis.speak(u);
-        }
-        catch {
-            done(false);
-        }
-        return true;
+        });
     }
+
     function play(slow) {
         if (!current())
             return;
